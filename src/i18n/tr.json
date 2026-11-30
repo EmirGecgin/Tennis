@@ -1,0 +1,121 @@
+{
+  "level": {
+    "beginner": "Yeni başlayan",
+    "intermediate": "Orta",
+    "advanced": "İleri",
+    "pro": "Profesyonel",
+    "elo": "Elo",
+    "a11y": "Seviye {{level}}, Elo {{elo}}"
+  },
+  "levelOnly": {
+    "a11y": "Seviye {{level}}"
+  },
+  "trust": {
+    "reliable": "Güvenilir",
+    "standard": "Güven puanı",
+    "warning": "Düşük güven",
+    "a11y": "Güven puanı {{score}}, {{label}}"
+  },
+  "surface": {
+    "hard": "Sert kort",
+    "clay": "Toprak",
+    "grass": "Çim",
+    "carpet": "Halı"
+  },
+  "score": {
+    "setA11y": "{{set}}. set {{a}}-{{b}}",
+    "tiebreakA11y": "tiebreak {{a}}-{{b}}",
+    "winnerA11y": "Kazanan: {{name}}"
+  },
+  "coach": {
+    "verified": "Doğrulanmış",
+    "featured": "Öne çıkan",
+    "perLesson": "ders",
+    "ratingA11y": "5 üzerinden {{rating}}, {{count}} yorum",
+    "reviewCount": "{{count}} yorum",
+    "noReviews": "Henüz yorum yok"
+  },
+  "home": {
+    "tagline": "Hocanı ve rakibini bulduğun yer.",
+    "openCatalog": "UI kataloğunu aç"
+  },
+  "connection": {
+    "title": "Sunucu bağlantısı",
+    "checking": "Kontrol ediliyor",
+    "ok": "Bağlandı",
+    "error": "Bağlanamadı",
+    "missing": "Ayarlanmadı",
+    "missingHint": ".env dosyasına Supabase adresini ve publishable anahtarı ekle.",
+    "retry": "Tekrar dene"
+  },
+  "notFound": {
+    "title": "Top çizginin dışında",
+    "description": "Aradığın sayfa bulunamadı.",
+    "action": "Ana sayfaya dön"
+  },
+  "catalog": {
+    "title": "UI kataloğu",
+    "back": "Geri",
+    "theme": { "system": "Sistem", "light": "Açık", "dark": "Karanlık" },
+    "sections": {
+      "type": "Tipografi",
+      "colors": "Renkler",
+      "buttons": "Butonlar",
+      "chips": "Çip ve rozet",
+      "form": "Form",
+      "list": "Liste",
+      "score": "Skor tabelası",
+      "player": "Oyuncu kartları",
+      "coach": "Hoca kartı",
+      "surfaces": "Kort zeminleri",
+      "states": "Yükleniyor ve boş durum"
+    },
+    "type": {
+      "hero": "Bu akşam kim oynuyor?",
+      "title": "Rakip arıyorsun, top sende",
+      "heading": "Bu akşam boş olanlar",
+      "subheading": "Örnek Kort, Caddebostan",
+      "body": "Seviyene yakın oyuncular önce listelenir. Teklifini gönder, saat konusunda anlaşın.",
+      "caption": "Kadıköy · 2 saat önce"
+    },
+    "buttons": {
+      "primary": "Teklif gönder",
+      "accent": "Maça davet et",
+      "secondary": "Profili gör",
+      "outline": "Filtrele",
+      "ghost": "Vazgeç",
+      "danger": "Maçı iptal et",
+      "disabled": "Süresi doldu",
+      "loading": "Gönderiliyor"
+    },
+    "chips": { "singles": "Tekler", "doubles": "Çiftler", "tonight": "Bu akşam" },
+    "badges": {
+      "neutral": "Kapalı kort",
+      "accent": "Yeni",
+      "success": "Onaylandı",
+      "warning": "Onay bekliyor",
+      "danger": "İtiraz edildi"
+    },
+    "form": {
+      "name": "Ad soyad",
+      "namePlaceholder": "Adın ve soyadın",
+      "district": "Semt",
+      "districtError": "Semt seçmelisin.",
+      "openSheet": "Filtreleri aç",
+      "sheetTitle": "Kimi arıyorsun?",
+      "apply": "Uygula"
+    },
+    "list": {
+      "match": "Selin Aydın ile maç",
+      "matchDetail": "Cumartesi 10.00 · Maçka",
+      "request": "Gelen teklif",
+      "requestDetail": "Kerem Öztürk çiftlere 4. kişi arıyor"
+    },
+    "player": { "challenge": "Teklif gönder" },
+    "empty": {
+      "title": "Kort şimdilik boş",
+      "description": "Filtrelerini genişlet ya da ilk ilanı sen aç.",
+      "action": "İlan aç"
+    }
+  }
+}
