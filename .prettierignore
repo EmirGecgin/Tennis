@@ -1,0 +1,8 @@
+node_modules
+.expo
+dist
+coverage
+package-lock.json
+docs
+src/types/database.ts
+supabase/.temp
