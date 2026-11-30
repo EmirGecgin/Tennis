@@ -7,11 +7,12 @@ import palette from './src/theme/palette';
 // Bundle ID ve slug bilerek addan bağımsız: mağazaya çıktıktan sonra değiştirilemez.
 const BUNDLE_ID = 'com.emirgecgin.tennis';
 // `eas init` sonrası verilen proje kimliği buraya yazılır (gizli bir değer değildir).
-const EAS_PROJECT_ID: string | undefined = undefined;
+const EAS_PROJECT_ID = 'ca1fc8b0-a139-458c-affd-537f501a77e0';
 
 const config: ExpoConfig = {
   name: identity.appName,
   slug: 'tennis',
+  owner: 'thegecgin',
   scheme: 'tennisapp',
   version: '0.1.0',
   orientation: 'portrait',
@@ -57,7 +58,7 @@ const config: ExpoConfig = {
   experiments: {
     typedRoutes: true,
   },
-  extra: EAS_PROJECT_ID ? { eas: { projectId: EAS_PROJECT_ID } } : {},
+  extra: { eas: { projectId: EAS_PROJECT_ID } },
 };
 
 export default config;
