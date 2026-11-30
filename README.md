@@ -27,17 +27,11 @@ cp .env.example .env
 
 Uygulama **development build** ile çalışır (Expo Go hedeflenmiyor).
 
-İlk kez, EAS hesabını bağla:
+Proje EAS'te `@thegecgin/tennis` olarak bağlı. İlk kez giriş yap:
 
 ```bash
 npx eas-cli@latest login
 ```
-
-```bash
-npx eas-cli@latest init
-```
-
-`init` komutunun verdiği proje kimliğini `app.config.ts` içindeki `EAS_PROJECT_ID`'ye yaz.
 
 Development build al (iOS simülatörü ve Android APK):
 
@@ -53,8 +47,9 @@ npm start
 
 Gerçek iPhone için `development-device` profili kullanılır (Apple Developer hesabı gerekir).
 
-EAS build'leri `.env` dosyasını görmez. `EXPO_PUBLIC_*` değişkenlerini expo.dev üzerinde
-projenin `development`, `preview` ve `production` ortamlarına ekle.
+Development build, JavaScript'i bilgisayarındaki sunucudan alır ve `.env` dosyasını kullanır.
+`preview` ve `production` build'leri ise `.env`'i görmez: `EXPO_PUBLIC_*` değişkenleri expo.dev
+üzerinde projenin ortam değişkenlerinde tutulur (Supabase adresi ve publishable anahtar ekli).
 
 Hızlı arayüz önizlemesi için web de açılabilir (hedef platform değildir):
 

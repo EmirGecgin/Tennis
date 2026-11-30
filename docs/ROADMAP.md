@@ -277,10 +277,10 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 - [x] Tasarım token'ları (`src/theme`) + iki font + karanlık mod
 - [x] React Native Reusables kurulumu, temel bileşenler + imza bileşenleri, hepsi Bölüm 5'e göre yeniden stillenmiş
 - [x] `design/references/` klasörü (README ile: buraya referans ekran görüntüleri konur)
-- [ ] Bileşenleri gösteren geçici bir "UI kataloğu" ekranı (sadece dev modda); açık/karanlık ekran görüntüleri alınıp Bölüm 5.5 kontrol listesiyle incelenir *(katalog hazır, web önizlemesinde incelendi; cihaz/simülatör kontrolü bekliyor)*
-- [ ] Supabase projesi bağlantısı, Supabase CLI, `supabase/migrations` yapısı, tip üretme script'i *(yapı ve script hazır; bulut projesi bekliyor)*
+- [ ] Bileşenleri gösteren geçici bir "UI kataloğu" ekranı (sadece dev modda); açık/karanlık ekran görüntüleri alınıp Bölüm 5.5 kontrol listesiyle incelenir *(iOS simülatöründe karanlık mod ve etkileşimler kontrol edildi; Android bekliyor)*
+- [x] Supabase projesi bağlantısı, Supabase CLI, `supabase/migrations` yapısı, tip üretme script'i *(`npm run db:types` bulut projesiyle `supabase login` sonrası denenecek)*
 - [x] TanStack Query, i18next (tr), Sentry, `.env.example`
-- [ ] EAS yapılandırması: `development`, `preview`, `production` profilleri; iOS + Android development build *(profiller hazır; Expo girişi ve ilk build bekliyor)*
+- [ ] EAS yapılandırması: `development`, `preview`, `production` profilleri; iOS + Android development build *(iOS simülatör build'i alındı ve çalışıyor; Android build'i ve cihaz testi bekliyor)*
 - [x] README: projeyi çalıştırma adımları
 
 **Kabul:** Development build iki platformda açılıyor, UI kataloğu açık/karanlık modda düzgün görünüyor, Supabase'e bağlanıyor.
@@ -446,7 +446,7 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 
 | Faz | Durum |
 |---|---|
-| Faz 0 — Kurulum | 🔄 Devam ediyor (kod hazır; Supabase projesi ve development build bekliyor) |
+| Faz 0 — Kurulum | 🔄 Devam ediyor (iOS tamam, Android doğrulaması bekliyor) |
 | Faz 1 — Giriş & profil | ⬜ |
 | Faz 2 — Kort haritası | ⬜ |
 | Faz 3 — Eşleşme & mesaj | ⬜ |
@@ -472,3 +472,4 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 - **2026-11-30:** Bundle ID / paket adı `com.emirgecgin.tennis`, slug `tennis`; uygulama adından bağımsız.
 - **2026-11-30:** iPad desteği kapalı (`supportsTablet: false`). Sonradan açılabilir.
 - **2026-11-30:** react-hook-form, Zustand, Lottie, expo-blur ve react-native-maps ilk kullanılacakları fazda eklenecek.
+- **2026-11-30:** Supabase projesi `tennis` (Frankfurt, ücretsiz plan) ve EAS projesi `@thegecgin/tennis` açıldı.
