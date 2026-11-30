@@ -1,7 +1,40 @@
-# macOS
-.DS_Store
+# dependencies
+node_modules/
 
-# env
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native (Continuous Native Generation)
+/ios
+/android
+.kotlin/
+
+# Signing & secrets
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
 .env
 .env.*
 !.env.example
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
+
+# Test & debug
+coverage/
+npm-debug.*
+.metro-health-check*
+*.tsbuildinfo
+
+# macOS
+.DS_Store

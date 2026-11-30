@@ -1,0 +1,3 @@
+-- Yerel geliştirme için örnek veriler. `supabase db reset` ile yüklenir.
+-- Faz 0'da tablo yok. Örnek kayıtlar tablolar eklendikçe buraya yazılacak
+-- ve gerçek olmayan bilgiler açıkça "ÖRNEK" diye işaretlenecek.

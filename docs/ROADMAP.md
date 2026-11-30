@@ -272,18 +272,20 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 > Her fazın sonunda: kabul kriterleri sağlanmış, `tsc --noEmit` + lint + testler geçiyor, migration'lar uygulanmış, "Durum" bölümü güncellenmiş olmalı.
 
 ### Faz 0 — Proje kurulumu ve temel
-- [ ] Expo projesi (TypeScript strict, Expo Router), ESLint + Prettier
-- [ ] NativeWind, Reanimated, Gesture Handler, bottom-sheet, expo-image, haptics, fontlar
-- [ ] Tasarım token'ları (`src/theme`) + iki font + karanlık mod
-- [ ] React Native Reusables kurulumu, temel bileşenler + imza bileşenleri, hepsi Bölüm 5'e göre yeniden stillenmiş
-- [ ] `design/references/` klasörü (README ile: buraya referans ekran görüntüleri konur)
-- [ ] Bileşenleri gösteren geçici bir "UI kataloğu" ekranı (sadece dev modda); açık/karanlık ekran görüntüleri alınıp Bölüm 5.5 kontrol listesiyle incelenir
-- [ ] Supabase projesi bağlantısı, Supabase CLI, `supabase/migrations` yapısı, tip üretme script'i
-- [ ] TanStack Query, i18next (tr), Sentry, `.env.example`
-- [ ] EAS yapılandırması: `development`, `preview`, `production` profilleri; iOS + Android development build
-- [ ] README: projeyi çalıştırma adımları
+- [x] Expo projesi (TypeScript strict, Expo Router), ESLint + Prettier
+- [x] NativeWind, Reanimated, Gesture Handler, bottom-sheet, expo-image, haptics, fontlar
+- [x] Tasarım token'ları (`src/theme`) + iki font + karanlık mod
+- [x] React Native Reusables kurulumu, temel bileşenler + imza bileşenleri, hepsi Bölüm 5'e göre yeniden stillenmiş
+- [x] `design/references/` klasörü (README ile: buraya referans ekran görüntüleri konur)
+- [x] Bileşenleri gösteren geçici bir "UI kataloğu" ekranı (sadece dev modda); açık/karanlık ekran görüntüleri alınıp Bölüm 5.5 kontrol listesiyle incelenir *(iOS simülatöründe karanlık mod ve etkileşimler kontrol edildi; Android kontrolü ertelendi)*
+- [x] Supabase projesi bağlantısı, Supabase CLI, `supabase/migrations` yapısı, tip üretme script'i *(`npm run db:types` bulut projesiyle `supabase login` sonrası denenecek)*
+- [x] TanStack Query, i18next (tr), Sentry, `.env.example`
+- [x] EAS yapılandırması: `development`, `preview`, `production` profilleri; iOS + Android development build *(iOS simülatörde çalışıyor; Android APK üretildi, cihazda denenmesi ertelendi)*
+- [x] README: projeyi çalıştırma adımları
 
 **Kabul:** Development build iki platformda açılıyor, UI kataloğu açık/karanlık modda düzgün görünüyor, Supabase'e bağlanıyor.
+
+> **Faz 0 kapanış notu (2026-11-30):** iOS'ta kriterler sağlandı. Android'de "açılıyor" kriteri doğrulanmadı; Emir'in onayıyla ertelendi.
 
 ### Faz 1 — Giriş, onboarding, profil
 - [ ] E-posta (magic link/OTP) + **Apple ile giriş** + Google ile giriş
@@ -446,8 +448,8 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 
 | Faz | Durum |
 |---|---|
-| Faz 0 — Kurulum | ⏳ Sıradaki |
-| Faz 1 — Giriş & profil | ⬜ |
+| Faz 0 — Kurulum | ✅ Tamamlandı (Android cihaz kontrolü ertelendi) |
+| Faz 1 — Giriş & profil | ⏳ Sıradaki |
 | Faz 2 — Kort haritası | ⬜ |
 | Faz 3 — Eşleşme & mesaj | ⬜ |
 | Faz 4 — Maç, Elo, skor kartı | ⬜ |
@@ -467,3 +469,11 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 - **2026-11-30:** İçeriği sadece admin + doğrulanmış hocalar üretir; kullanıcılar soru sorar.
 - **2026-11-30:** iOS ve Android paralel test edilip birlikte yayınlanacak.
 - **2026-11-30:** Bileşen temeli React Native Reusables (kod bizde, tamamen özelleştirilebilir). Tasarım hedefi: "yapay zekâ şablonu" gibi değil, tenisin görsel dilinden beslenen kendine özgü bir spor markası (Bölüm 5).
+- **2026-11-30:** Native build'ler şimdilik EAS bulutunda alınacak (geliştirme Mac'inde Xcode 16.4 var; Expo SDK 58 yerel build için 26.4+ istiyor).
+- **2026-11-30:** NativeWind 4.2 (Tailwind 3) kullanılıyor; 5 henüz aday sürüm. Renklerin tek kaynağı `src/theme/palette.js`; varsayılan Tailwind paleti kapalı.
+- **2026-11-30:** Bundle ID / paket adı `com.emirgecgin.tennis`, slug `tennis`; uygulama adından bağımsız.
+- **2026-11-30:** iPad desteği kapalı (`supportsTablet: false`). Sonradan açılabilir.
+- **2026-11-30:** react-hook-form, Zustand, Lottie, expo-blur ve react-native-maps ilk kullanılacakları fazda eklenecek.
+- **2026-11-30:** Supabase projesi `tennis` (Frankfurt, ücretsiz plan) ve EAS projesi `@thegecgin/tennis` açıldı.
+- **2026-11-30:** Android'de deneme ertelendi (Android cihaz yok, emülatör şimdilik kurulmuyor). APK build'i başarılı. En geç Faz 6'daki Google Play kapalı testinden önce gerçek cihazda kontrol edilecek.
+- **2026-11-30:** Faz 0, Android cihaz kontrolü açık madde olarak kapatıldı ve `main`'e birleştirildi.
