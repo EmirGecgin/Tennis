@@ -290,7 +290,8 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 > **Faz 0 kapanış notu (2026-11-30):** iOS'ta kriterler sağlandı. Android'de "açılıyor" kriteri doğrulanmadı; Emir'in onayıyla ertelendi.
 
 ### Faz 1 — Giriş, onboarding, profil
-- [ ] E-posta (magic link/OTP) + **Apple ile giriş** + Google ile giriş *(e-posta kodu tamam, bulutta SMTP bekliyor; Google girişi bulutta ve yerelde çalışıyor; Apple, Developer hesabı alınınca)*
+- [x] E-posta (magic link/OTP) + Google ile giriş *(e-posta kodu yerelde çalışıyor, bulutta özel SMTP bekliyor; Google bulutta ve yerelde çalışıyor)*
+- [ ] **Apple ile giriş** *(Apple Developer hesabı alınınca; App Store'a Google girişiyle çıkmak için şart, kural 4.8)*
 - [x] Onboarding (adım adım, animasyonlu): ad, fotoğraf, semt, seviye (açıklamalı seçim), tekli/çiftler, müsait günler/saatler, rol (oyuncu / hoca)
 - [x] `profiles` tablosu + RLS + avatar yükleme (Storage, boyut küçültme)
 - [x] Profil görüntüleme ve düzenleme
@@ -301,7 +302,11 @@ Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 
 **Kabul:** Yeni kullanıcı kayıt olup onboarding'i tamamlıyor, profili kalıcı kaydediliyor; başka kullanıcının profilini düzenleyemiyor (RLS testi).
 
-> **Faz 1 ara durumu (2026-12-01):** Kabul kriteri iOS simülatöründe yerel Supabase ile sağlandı (RLS ve hesap akışı testleri geçiyor). Migration'lar ve `delete-account` fonksiyonu buluta uygulandı. Google girişi simülatörde bulut projesiyle doğrulandı. Açık: Apple girişi, bulutta e-posta kodu (SMTP), ekran metinlerinin onayı.
+> **Faz 1 kapanış notu (2026-12-01):** Kabul kriteri iOS simülatöründe sağlandı (yerel Supabase ve bulut; RLS ve hesap akışı testleri geçiyor). Migration'lar ve `delete-account` fonksiyonu buluta uygulandı. Açık maddeler, Emir'in onayıyla Faz 1'den ayrılıp ilgili faza taşındı:
+> - **Apple ile giriş:** Apple Developer hesabı (en geç Faz 6, TestFlight öncesi).
+> - **Bulutta e-posta kodu:** özel SMTP servisi, şablon ve kod uzunluğu 6 (en geç Faz 6, test grubu öncesi).
+> - **Ekran metinlerinin onayı** (`src/i18n/tr.json`), gizlilik politikası ve kullanım şartları metinleri, Google düğmesindeki logo.
+> - **Android ve gerçek iPhone'da deneme.**
 
 ### Faz 2 — Kort haritası
 - [ ] `courts` tablosu + RLS (herkes okur, sadece admin yazar; kullanıcı öneri gönderir → `is_verified=false`)
@@ -455,8 +460,8 @@ Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 | Faz | Durum |
 |---|---|
 | Faz 0 — Kurulum | ✅ Tamamlandı (Android cihaz kontrolü ertelendi) |
-| Faz 1 — Giriş & profil | 🔨 Devam ediyor (Apple girişi, SMTP ve metin onayı bekliyor) |
-| Faz 2 — Kort haritası | ⬜ |
+| Faz 1 — Giriş & profil | ✅ Tamamlandı (Apple girişi, bulutta SMTP ve metin onayı açık) |
+| Faz 2 — Kort haritası | ⏳ Sıradaki |
 | Faz 3 — Eşleşme & mesaj | ⬜ |
 | Faz 4 — Maç, Elo, skor kartı | ⬜ |
 | Faz 5 — Hocalar | ⬜ |
@@ -499,3 +504,4 @@ Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 - **2026-12-01:** Şehir kapsamı genişledi: İstanbul, Ankara, İzmir, Antalya, Bursa (130 ilçe). "Yalnızca İstanbul" kararının yerine geçer. Liste `districts` tablosunda tutulur ve uygulama oradan okur; yeni şehir eklemek tek migration. Yeni kullanıcıda şehir varsayılanı İstanbul. Kort ve hoca verisi şehir başına ayrıca girilecek.
 - **2026-12-01:** `npm run start:local` artık `.env` dosyasını hiç okumuyor (`EXPO_NO_DOTENV`): Expo dosyadaki bulut değerlerini yeniden yükleyip yerel ayarın önüne geçebiliyordu.
 - **2026-12-01:** Google girişi sistem tarayıcısı + PKCE ile (`expo-web-browser`, yerel Google paketi yok): yeni native paket ve yeni build gerekmedi. Dönüş adresi `tennisapp://auth/callback`; Supabase'de izinli adreslere eklenmeli. Düğmede Google logosu yok (lucide dışı ikon kuralı); mağaza öncesi gözden geçirilecek.
+- **2026-12-01:** Faz 1, Apple girişi, bulutta SMTP ve metin onayı açık madde olarak kapatıldı ve `main`'e birleştirildi.

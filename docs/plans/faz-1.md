@@ -1,6 +1,6 @@
 # Faz 1 planı: giriş, onboarding, profil
 
-> Durum: **onaylandı** (2026-12-01).
+> Durum: **tamamlandı** (2026-12-01); açık maddeler için ROADMAP'e bak.
 > Branch: `phase-1-auth-profile`
 
 ## Sıra
