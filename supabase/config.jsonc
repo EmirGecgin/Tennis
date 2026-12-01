@@ -228,7 +228,8 @@
 
     "rate_limit": {
       // Number of emails that can be sent per hour. Requires auth.email.smtp to be enabled.
-      "email_sent": 2,
+      // Yerelde e-postalar gerçekten gönderilmez; test sırasında sınıra takılmamak için yüksek.
+      "email_sent": 100,
       // Number of SMS messages that can be sent per hour. Requires auth.sms to be enabled.
       "sms_sent": 30,
       // Number of anonymous sign-ins that can be made per hour per IP address. Requires enable_anonymous_sign_ins = true.
@@ -281,6 +282,18 @@
       //   "admin_email": "admin@email.com",
       //   "sender_name": "Admin"
       // },
+
+      // Kodla giriş: yeni ve mevcut kullanıcıya 6 haneli kod gider.
+      "template": {
+        "confirmation": {
+          "subject": "Giriş kodun",
+          "content_path": "./supabase/templates/otp.html",
+        },
+        "magic_link": {
+          "subject": "Giriş kodun",
+          "content_path": "./supabase/templates/otp.html",
+        },
+      },
 
       // Uncomment to customize email template
       // "template": {
@@ -446,6 +459,14 @@
       "authorization_url_path": "/oauth/consent",
       // Allow dynamic client registration
       "allow_dynamic_registration": false,
+    },
+  },
+
+  // Yeni API anahtarlarıyla platform JWT kontrolü yerine fonksiyon içinde doğrulanır
+  // (`withSupabase({ auth: 'user' })`): geçerli kullanıcı oturumu olmadan hiçbir şey yapmaz.
+  "functions": {
+    "delete-account": {
+      "verify_jwt": false,
     },
   },
 

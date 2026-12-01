@@ -4,6 +4,8 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
+import * as prettier from 'prettier';
+
 const OUTPUT = 'src/types/database.ts';
 const HEADER = '// Bu dosya `npm run db:types` ile üretildi; elle düzenleme.\n';
 
@@ -29,5 +31,8 @@ if (!types.includes('export type Database')) {
   throw new Error('Beklenmeyen çıktı: Database tipi bulunamadı, dosya güncellenmedi.');
 }
 
-writeFileSync(OUTPUT, HEADER + types);
+// Okunabilir diff için proje biçimiyle yazılır (dosya `format:check` dışında).
+const options = await prettier.resolveConfig(OUTPUT);
+const formatted = await prettier.format(HEADER + types, { ...options, filepath: OUTPUT });
+writeFileSync(OUTPUT, formatted);
 console.log(`${OUTPUT} güncellendi (${ref ? `proje ${ref}` : 'yerel veritabanı'}).`);
