@@ -288,12 +288,14 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 > **Faz 0 kapanış notu (2026-11-30):** iOS'ta kriterler sağlandı. Android'de "açılıyor" kriteri doğrulanmadı; Emir'in onayıyla ertelendi.
 
 ### Faz 1 — Giriş, onboarding, profil
-- [ ] E-posta (magic link/OTP) + **Apple ile giriş** + Google ile giriş
+- [ ] E-posta (magic link/OTP) + **Apple ile giriş** + Google ile giriş *(sıra: önce e-posta kodu; Google, OAuth istemcisi açılınca; Apple, Developer hesabı alınınca)*
 - [ ] Onboarding (adım adım, animasyonlu): ad, fotoğraf, semt, seviye (açıklamalı seçim), tekli/çiftler, müsait günler/saatler, rol (oyuncu / hoca)
 - [ ] `profiles` tablosu + RLS + avatar yükleme (Storage, boyut küçültme)
 - [ ] Profil görüntüleme ve düzenleme
 - [ ] Hesap silme (App Store zorunluluğu) + gizlilik politikası / kullanım şartları sayfaları (metin placeholder)
 - [ ] Alt sekme yapısı (henüz boş sekmeler "yakında" empty state'i ile)
+
+Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 
 **Kabul:** Yeni kullanıcı kayıt olup onboarding'i tamamlıyor, profili kalıcı kaydediliyor; başka kullanıcının profilini düzenleyemiyor (RLS testi).
 
@@ -449,7 +451,7 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 | Faz | Durum |
 |---|---|
 | Faz 0 — Kurulum | ✅ Tamamlandı (Android cihaz kontrolü ertelendi) |
-| Faz 1 — Giriş & profil | ⏳ Sıradaki |
+| Faz 1 — Giriş & profil | 🔨 Devam ediyor |
 | Faz 2 — Kort haritası | ⬜ |
 | Faz 3 — Eşleşme & mesaj | ⬜ |
 | Faz 4 — Maç, Elo, skor kartı | ⬜ |
@@ -477,3 +479,12 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 - **2026-11-30:** Supabase projesi `tennis` (Frankfurt, ücretsiz plan) ve EAS projesi `@thegecgin/tennis` açıldı.
 - **2026-11-30:** Android'de deneme ertelendi (Android cihaz yok, emülatör şimdilik kurulmuyor). APK build'i başarılı. En geç Faz 6'daki Google Play kapalı testinden önce gerçek cihazda kontrol edilecek.
 - **2026-11-30:** Faz 0, Android cihaz kontrolü açık madde olarak kapatıldı ve `main`'e birleştirildi.
+- **2026-12-01:** Faz 1 planı onaylandı. Giriş sırası: önce e-postaya 6 haneli kod; Google, OAuth istemcisi açılınca; Apple, Developer hesabı alınınca (App Store'da Google girişi varsa Apple girişi de gerekir, kural 4.8).
+- **2026-12-01:** Veritabanı işleri yerel Supabase'de (Docker) geliştirilip test edilir, sonra buluta uygulanır.
+- **2026-12-01:** Supabase'in varsayılan e-posta göndericisi yalnızca ekip adreslerine, saatte 2 e-posta yollar ve yeni ücretsiz projelerde şablon değiştirilemez. Test grubundan önce (en geç Faz 6) özel SMTP bağlanacak.
+- **2026-12-01:** Semt seçimi yalnızca İstanbul'un 39 ilçesi. Müsaitlik: 7 gün × sabah (07–12) / öğle (12–17) / akşam (17–23).
+- **2026-12-01:** Zorunlu profil alanları: ad, ilçe, seviye, tekler/çiftler (en az biri), rol. Fotoğraf ve müsaitlik atlanabilir.
+- **2026-12-01:** Profil satırı onboarding bitince oluşur; Faz 1'de herkes yalnızca kendi profilini okur ve yazar. Seviye değişirse Elo ilk maça kadar seviyeye göre güncellenir.
+- **2026-12-01:** Sekmeler: Keşfet, Hocalar, Kortlar, Profil. Pazar sekmesi Faz 8'de eklenecek.
+- **2026-12-01:** Hesap silme onaydan sonra hemen ve kalıcı (Edge Function).
+- **2026-12-01:** Ekran metinleri taslak olarak yazılır, faz sonunda Emir'in onayına sunulur.
