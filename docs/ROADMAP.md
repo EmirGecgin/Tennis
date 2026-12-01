@@ -10,7 +10,7 @@
 
 **Konumlandırma:** "Hocanı ve rakibini bulduğun yer." Bu bir sosyal ağ değil; **eşleşme + ilan platformu**.
 
-**Hedef kitle:** Türkiye'de (başlangıçta İstanbul) tenis oynayan amatörler, yeni başlayanlar ve tenis hocaları.
+**Hedef kitle:** Türkiye'de tenis oynayan amatörler, yeni başlayanlar ve tenis hocaları. Uygulama İstanbul, Ankara, İzmir, Antalya ve Bursa'yı destekler; tanıtım İstanbul'dan başlar.
 
 **Temel değer önerileri:**
 1. Seviyene uygun rakip/partner bul (tekli + çiftler)
@@ -203,6 +203,8 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 ## 6. Veri Modeli (taslak)
 
 > Kolon adları İngilizce, `snake_case`. Tüm tablolarda `id uuid pk default gen_random_uuid()`, `created_at`, gerekiyorsa `updated_at`. Geliştirici gerektikçe detaylandırabilir ama yapıyı değiştirmeden önce sorar.
+
+**districts** — `city`, `name` *(Faz 1; desteklenen şehir ve ilçeler, yalnızca migration ile değişir; `profiles.(city, district)` buraya bağlıdır)*
 
 **profiles** — `id (= auth.users.id)`, `full_name`, `avatar_url`, `bio`, `city`, `district`, `self_level` (enum: beginner / intermediate / advanced / pro), `elo` (int, default seviyeye göre), `trust_score` (int, default 100), `plays_singles` (bool), `plays_doubles` (bool), `availability` (jsonb: gün/saat aralıkları), `role` (enum: player / coach / admin), `is_supporter` (bool), `invite_code`, `invited_by`, `expo_push_token`, `last_active_at`
 
@@ -494,3 +496,5 @@ Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 - **2026-12-01:** Yazı tiplerinde standart ligatür kapatıldı: "fi" birleşimi i'nin noktasını yutuyordu ve React Native bunu ayarla kapatamıyor.
 - **2026-12-01:** Avatar yolu yalnızca `<kullanıcı id>/<dosya>.jpg`; `profiles.avatar_url` bu yolu tutar. Fotoğraf telefonda 512 px'e küçültülür (konum bilgisi yüklenen dosyada kalmaz).
 - **2026-12-01:** Hesap silme `delete-account` Edge Function'ı ile (`@supabase/server`, oturum doğrulaması fonksiyon içinde).
+- **2026-12-01:** Şehir kapsamı genişledi: İstanbul, Ankara, İzmir, Antalya, Bursa (130 ilçe). "Yalnızca İstanbul" kararının yerine geçer. Liste `districts` tablosunda tutulur ve uygulama oradan okur; yeni şehir eklemek tek migration. Yeni kullanıcıda şehir varsayılanı İstanbul. Kort ve hoca verisi şehir başına ayrıca girilecek.
+- **2026-12-01:** `npm run start:local` artık `.env` dosyasını hiç okumuyor (`EXPO_NO_DOTENV`): Expo dosyadaki bulut değerlerini yeniden yükleyip yerel ayarın önüne geçebiliyordu.

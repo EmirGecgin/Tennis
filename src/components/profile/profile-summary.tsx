@@ -39,7 +39,7 @@ export function ProfileSummary({ profile }: { profile: ProfileRow }) {
               {profile.full_name}
             </Text>
             <Text variant="subheading" className="text-on-court">
-              {profile.district}
+              {t('profile.location', { district: profile.district, city: profile.city })}
             </Text>
           </View>
         </View>

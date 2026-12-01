@@ -29,6 +29,7 @@ export function StepContent({
 }: StepContentProps) {
   const { t } = useTranslation();
   const fullName = useController({ control, name: 'fullName' });
+  const city = useController({ control, name: 'city' });
   const district = useController({ control, name: 'district' });
   const level = useController({ control, name: 'selfLevel' });
   const singles = useController({ control, name: 'playsSingles' });
@@ -80,7 +81,16 @@ export function StepContent({
       return (
         <>
           {fieldError(district.fieldState.error?.message)}
-          <DistrictPicker value={district.field.value} onChange={district.field.onChange} />
+          <DistrictPicker
+            city={city.field.value}
+            district={district.field.value}
+            onCityChange={(next) => {
+              city.field.onChange(next);
+              // Önceki şehrin ilçesi geçersizleşir.
+              district.field.onChange('');
+            }}
+            onDistrictChange={district.field.onChange}
+          />
         </>
       );
     case 'level':

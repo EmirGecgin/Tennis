@@ -1,18 +1,20 @@
+import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, ScrollView, View } from 'react-native';
 
 import { DistrictPicker } from '@/components/profile/district-picker';
 import { ScreenHeader } from '@/components/system/screen-header';
-import type { District } from '@/lib/districts';
 
 type DistrictModalProps = {
   visible: boolean;
-  value: District | undefined;
-  onChange: (district: District) => void;
+  city: string;
+  district: string;
+  /** Yalnızca ilçe seçilince çağrılır; şehir tek başına değiştirilemez. */
+  onSelect: (city: string, district: string) => void;
   onClose: () => void;
 };
 
-export function DistrictModal({ visible, value, onChange, onClose }: DistrictModalProps) {
+export function DistrictModal({ visible, onClose, ...props }: DistrictModalProps) {
   const { t } = useTranslation();
 
   return (
@@ -29,15 +31,26 @@ export function DistrictModal({ visible, value, onChange, onClose }: DistrictMod
           automaticallyAdjustKeyboardInsets
           contentContainerStyle={{ paddingHorizontal: 20, paddingVertical: 16 }}
         >
-          <DistrictPicker
-            value={value}
-            onChange={(district) => {
-              onChange(district);
-              onClose();
-            }}
-          />
+          {/* Her açılışta kayıtlı şehirden başlar. */}
+          {visible ? <ModalPicker onClose={onClose} {...props} /> : null}
         </ScrollView>
       </View>
     </Modal>
+  );
+}
+
+function ModalPicker({ city, district, onSelect, onClose }: Omit<DistrictModalProps, 'visible'>) {
+  const [browsing, setBrowsing] = React.useState(city);
+
+  return (
+    <DistrictPicker
+      city={browsing}
+      district={browsing === city ? district : ''}
+      onCityChange={setBrowsing}
+      onDistrictChange={(name) => {
+        onSelect(browsing, name);
+        onClose();
+      }}
+    />
   );
 }

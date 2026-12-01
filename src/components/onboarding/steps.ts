@@ -3,7 +3,7 @@ import type { ProfileFormValues } from '@/lib/validation/profile';
 export const STEPS = [
   { key: 'name', fields: ['fullName'] },
   { key: 'photo', fields: [] },
-  { key: 'district', fields: ['district'] },
+  { key: 'district', fields: ['city', 'district'] },
   { key: 'level', fields: ['selfLevel'] },
   { key: 'plays', fields: ['playsSingles', 'playsDoubles'] },
   { key: 'availability', fields: [] },

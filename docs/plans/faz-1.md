@@ -76,7 +76,7 @@ Kaynaklar: [şablon değişikliği](https://supabase.com/changelog/46599-changes
 |---|---|---|
 | 1 | Giriş yöntemleri | Önce e-posta. Google, OAuth istemcisi açılınca. Apple, Developer hesabı alınınca. |
 | 2 | E-posta yöntemi | 6 haneli kod; bulutta SMTP sonradan bağlanır. |
-| 3 | Semt | Yalnızca İstanbul, 39 ilçelik liste. |
+| 3 | Şehir ve ilçe | ~~Yalnızca İstanbul~~ Sonradan genişledi: İstanbul, Ankara, İzmir, Antalya, Bursa (130 ilçe, `districts` tablosu). |
 | 4 | Müsaitlik | 7 gün × Sabah (07–12), Öğle (12–17), Akşam (17–23). |
 | 5 | Zorunlu alanlar | Ad, ilçe, seviye, tekler/çiftler (en az biri), rol. Fotoğraf ve müsaitlik atlanabilir. |
 | 6 | Seviye sonradan değişirse | İlk maça kadar Elo seviyeye göre güncellenir, sonrasında değişmez. |

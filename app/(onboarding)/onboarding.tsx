@@ -16,11 +16,14 @@ import { useUser } from '@/hooks/use-session';
 import { countSlots } from '@/lib/availability';
 import { haptics } from '@/lib/haptics';
 import type { PickedImage } from '@/lib/image';
+import { DEFAULT_CITY } from '@/lib/locations';
 import { profileFormSchema, type ProfileFormValues } from '@/lib/validation/profile';
 
 const emptyProfile: Partial<ProfileFormValues> = {
   fullName: '',
   bio: '',
+  city: DEFAULT_CITY,
+  district: '',
   playsSingles: false,
   playsDoubles: false,
   availability: {},

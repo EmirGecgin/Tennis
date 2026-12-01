@@ -1,5 +1,4 @@
 import { parseAvailability } from '@/lib/availability';
-import { ISTANBUL_DISTRICTS } from '@/lib/districts';
 import type { ProfileFormValues } from '@/lib/validation/profile';
 import type { ProfileRow } from '@/types/domain';
 
@@ -8,10 +7,8 @@ export function toFormValues(profile: ProfileRow): ProfileFormValues {
   return {
     fullName: profile.full_name,
     bio: profile.bio ?? '',
-    // Veritabanı yalnızca bu listedeki ilçeleri kabul eder.
-    district: ISTANBUL_DISTRICTS.find(
-      (name) => name === profile.district,
-    ) as ProfileFormValues['district'],
+    city: profile.city,
+    district: profile.district,
     selfLevel: profile.self_level,
     playsSingles: profile.plays_singles,
     playsDoubles: profile.plays_doubles,

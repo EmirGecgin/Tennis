@@ -45,9 +45,9 @@ function EditProfileForm({ profile }: { profile: ProfileRow }) {
     resolver: zodResolver(profileFormSchema),
     defaultValues: toFormValues(profile),
   });
-  const [fullName, bio, district, singles, doubles] = useWatch({
+  const [fullName, bio, city, district, singles, doubles] = useWatch({
     control,
-    name: ['fullName', 'bio', 'district', 'playsSingles', 'playsDoubles'],
+    name: ['fullName', 'bio', 'city', 'district', 'playsSingles', 'playsDoubles'],
   });
 
   const { errors } = useFormState({ control });
@@ -136,16 +136,20 @@ function EditProfileForm({ profile }: { profile: ProfileRow }) {
       />
 
       <View>
-        <Text variant="label">{t('profileForm.district')}</Text>
+        <Text variant="label">{t('profileForm.location')}</Text>
         <ListItem
-          title={district ?? t('profileForm.districtPick')}
+          title={t('profile.location', { district, city })}
           onPress={() => setDistrictOpen(true)}
         />
       </View>
       <DistrictModal
         visible={districtOpen}
-        value={district}
-        onChange={(value) => setValue('district', value, { shouldDirty: true })}
+        city={city}
+        district={district}
+        onSelect={(nextCity, nextDistrict) => {
+          setValue('city', nextCity, { shouldDirty: true });
+          setValue('district', nextDistrict, { shouldDirty: true });
+        }}
         onClose={() => setDistrictOpen(false)}
       />
 

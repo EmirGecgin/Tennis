@@ -59,14 +59,18 @@ const a = await signIn('a');
 const b = await signIn('b');
 step('iki kullanıcı e-posta koduyla giriş yaptı');
 
-for (const [user, name] of [
-  [a, 'Elif Test'],
-  [b, 'Kerem Test'],
+const districts = await a.client.from('districts').select('city, name');
+assert.equal(districts.error, null);
+assert.equal(districts.data.length, 130);
+for (const [user, name, city, district] of [
+  [a, 'Elif Test', 'İstanbul', 'Kadıköy'],
+  [b, 'Kerem Test', 'Ankara', 'Çankaya'],
 ]) {
   const { error } = await user.client.from('profiles').insert({
     id: user.id,
     full_name: name,
-    district: 'Kadıköy',
+    city,
+    district,
     self_level: 'intermediate',
     plays_singles: true,
   });

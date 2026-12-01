@@ -3,7 +3,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(32);
+select plan(34);
 
 -- İki test kullanıcısı (A ve B).
 insert into auth.users (id, instance_id, aud, role, email)
@@ -13,8 +13,8 @@ values
   ('00000000-0000-0000-0000-00000000000b', '00000000-0000-0000-0000-000000000000',
    'authenticated', 'authenticated', 'b@test.local');
 
-insert into public.profiles (id, full_name, district, self_level, plays_singles)
-values ('00000000-0000-0000-0000-00000000000b', 'Kerem Test', 'Beşiktaş', 'advanced', true);
+insert into public.profiles (id, full_name, city, district, self_level, plays_singles)
+values ('00000000-0000-0000-0000-00000000000b', 'Kerem Test', 'İstanbul', 'Beşiktaş', 'advanced', true);
 
 select ok(
   (select relrowsecurity from pg_class where oid = 'public.profiles'::regclass),
@@ -41,26 +41,26 @@ set local request.jwt.claims to
   '{"sub": "00000000-0000-0000-0000-00000000000a", "role": "authenticated"}';
 
 select throws_ok(
-  $$insert into public.profiles (id, full_name, district, self_level, plays_singles)
-    values ('00000000-0000-0000-0000-00000000000b', 'Sahte', 'Kadıköy', 'pro', true)$$,
+  $$insert into public.profiles (id, full_name, city, district, self_level, plays_singles)
+    values ('00000000-0000-0000-0000-00000000000b', 'Sahte', 'İstanbul', 'Kadıköy', 'pro', true)$$,
   '42501', null,
   'başkasının kimliğiyle profil oluşturulamaz'
 );
 select throws_ok(
-  $$insert into public.profiles (id, full_name, district, self_level, plays_singles, elo)
-    values ('00000000-0000-0000-0000-00000000000a', 'Elif Test', 'Kadıköy', 'beginner', true, 3000)$$,
+  $$insert into public.profiles (id, full_name, city, district, self_level, plays_singles, elo)
+    values ('00000000-0000-0000-0000-00000000000a', 'Elif Test', 'İstanbul', 'Kadıköy', 'beginner', true, 3000)$$,
   '42501', null,
   'Elo istemciden belirlenemez'
 );
 select throws_ok(
-  $$insert into public.profiles (id, full_name, district, self_level, plays_singles, role)
-    values ('00000000-0000-0000-0000-00000000000a', 'Elif Test', 'Kadıköy', 'beginner', true, 'admin')$$,
+  $$insert into public.profiles (id, full_name, city, district, self_level, plays_singles, role)
+    values ('00000000-0000-0000-0000-00000000000a', 'Elif Test', 'İstanbul', 'Kadıköy', 'beginner', true, 'admin')$$,
   '42501', null,
   'admin rolüyle profil oluşturulamaz'
 );
 select lives_ok(
-  $$insert into public.profiles (id, full_name, district, self_level, plays_singles, availability)
-    values ('00000000-0000-0000-0000-00000000000a', 'Elif Test', 'Kadıköy', 'intermediate', true,
+  $$insert into public.profiles (id, full_name, city, district, self_level, plays_singles, availability)
+    values ('00000000-0000-0000-0000-00000000000a', 'Elif Test', 'İstanbul', 'Kadıköy', 'intermediate', true,
             '{"mon": ["evening"], "sat": ["morning", "afternoon"]}')$$,
   'kullanıcı kendi profilini oluşturur'
 );
@@ -100,7 +100,19 @@ select results_eq(
 
 -- Alan kuralları.
 select throws_ok(
-  $$update public.profiles set district = 'Çankaya'$$, '23514', null, 'İstanbul dışı ilçe reddedilir');
+  $$update public.profiles set district = 'Çankaya'$$,
+  '23503', null,
+  'başka şehrin ilçesi reddedilir'
+);
+select throws_ok(
+  $$update public.profiles set city = 'Konya', district = 'Selçuklu'$$,
+  '23503', null,
+  'desteklenmeyen şehir reddedilir'
+);
+select lives_ok(
+  $$update public.profiles set city = 'Ankara', district = 'Çankaya'$$,
+  'desteklenen başka bir şehre geçilebilir'
+);
 select throws_ok(
   $$update public.profiles set full_name = ' a '$$, '23514', null, 'tek harflik ad reddedilir');
 select throws_ok(

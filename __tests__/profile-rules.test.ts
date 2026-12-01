@@ -4,7 +4,13 @@ import { join } from 'node:path';
 
 import tr from '@/i18n/tr.json';
 import { countSlots, hasSlot, parseAvailability, toggleSlot } from '@/lib/availability';
-import { foldTurkish, ISTANBUL_DISTRICTS, searchDistricts } from '@/lib/districts';
+import {
+  compareTurkish,
+  foldTurkish,
+  listCities,
+  searchDistricts,
+  type District,
+} from '@/lib/locations';
 import { squareCrop } from '@/lib/image';
 import { toFormValues } from '@/lib/profile-form';
 import {
@@ -17,6 +23,7 @@ import type { ProfileRow } from '@/types/domain';
 const valid: ProfileFormValues = {
   fullName: 'Elif Şahin',
   bio: '',
+  city: 'İstanbul',
   district: 'Kadıköy',
   selfLevel: 'intermediate',
   playsSingles: true,
@@ -43,7 +50,9 @@ describe('profil formu kuralları', () => {
     [{ fullName: ' a ' }, 'fullName', 'nameShort'],
     [{ fullName: 'a'.repeat(61) }, 'fullName', 'nameLong'],
     [{ bio: 'a'.repeat(281) }, 'bio', 'bioLong'],
-    [{ district: 'Çankaya' }, 'district', 'districtRequired'],
+    [{ district: '' }, 'district', 'districtRequired'],
+    [{ district: undefined }, 'district', 'districtRequired'],
+    [{ city: '' }, 'city', 'districtRequired'],
     [{ selfLevel: undefined }, 'selfLevel', 'levelRequired'],
     [{ playsSingles: false }, 'playsSingles', 'playRequired'],
     [{ role: 'admin' }, 'role', 'roleRequired'],
@@ -66,7 +75,8 @@ describe('profil formu kuralları', () => {
     const row = {
       full_name: 'Kerem Öztürk',
       bio: null,
-      district: 'Beşiktaş',
+      city: 'Ankara',
+      district: 'Çankaya',
       self_level: 'advanced',
       plays_singles: false,
       plays_doubles: true,
@@ -74,32 +84,62 @@ describe('profil formu kuralları', () => {
       role: 'admin',
     } as unknown as ProfileRow;
     expect(profileFormSchema.safeParse(toFormValues(row)).success).toBe(true);
-    expect(toFormValues(row)).toMatchObject({ bio: '', role: 'player', district: 'Beşiktaş' });
+    expect(toFormValues(row)).toMatchObject({
+      bio: '',
+      role: 'player',
+      city: 'Ankara',
+      district: 'Çankaya',
+    });
   });
 });
 
-describe('ilçeler', () => {
-  it('veritabanı kısıtındaki listeyle birebir aynı', () => {
-    const sql = readFileSync(
-      join(__dirname, '../supabase/migrations/20261201090000_profiles.sql'),
-      'utf8',
-    );
-    const list = sql.match(/district in \(([\s\S]*?)\)\s*\n\s*\)/)?.[1] ?? '';
-    const inDatabase = [...list.matchAll(/'([^']+)'/g)].map((match) => match[1]);
-    expect(inDatabase).toEqual([...ISTANBUL_DISTRICTS]);
-    expect(inDatabase).toHaveLength(39);
+describe('şehir ve ilçeler', () => {
+  /** Veritabanına yazılan satırlar: uygulama listeyi oradan okur. */
+  const sql = readFileSync(
+    join(__dirname, '../supabase/migrations/20261201220000_districts.sql'),
+    'utf8',
+  );
+  const districts: District[] = [...sql.matchAll(/^ {2}\('([^']+)', '([^']+)'\)/gm)].map(
+    (match) => ({ city: match[1] ?? '', name: match[2] ?? '' }),
+  );
+
+  it('beş şehir ve 130 ilçe içerir', () => {
+    expect(districts).toHaveLength(130);
+    expect(listCities(districts)).toEqual(['İstanbul', 'Ankara', 'İzmir', 'Antalya', 'Bursa']);
   });
 
-  it('aksan ve büyük/küçük harften bağımsız arar', () => {
+  it('yeni eklenen şehri sona, alfabetik koyar', () => {
+    const extra = [
+      { city: 'Muğla', name: 'Bodrum' },
+      { city: 'Adana', name: 'Seyhan' },
+    ];
+    expect(listCities([...districts, ...extra]).slice(5)).toEqual(['Adana', 'Muğla']);
+  });
+
+  it('Türk alfabesine göre sıralar', () => {
+    const sorted = ['Şile', 'Sarıyer', 'Çatalca', 'Ceyhan', 'Isparta', 'İzmit', 'Ümraniye', 'Urla'];
+    expect([...sorted].sort(compareTurkish)).toEqual([
+      'Ceyhan',
+      'Çatalca',
+      'Isparta',
+      'İzmit',
+      'Sarıyer',
+      'Şile',
+      'Urla',
+      'Ümraniye',
+    ]);
+  });
+
+  it('yalnızca seçili şehirde, aksan ve harf büyüklüğünden bağımsız arar', () => {
     expect(foldTurkish('IŞIK İĞNE')).toBe('isik igne');
-    expect(searchDistricts('kadikoy')).toEqual(['Kadıköy']);
-    expect(searchDistricts('ŞİŞLİ')).toEqual(['Şişli']);
-    expect(searchDistricts('')).toHaveLength(39);
-    expect(searchDistricts('ankara')).toEqual([]);
+    expect(searchDistricts(districts, 'İstanbul', 'kadikoy')).toEqual(['Kadıköy']);
+    expect(searchDistricts(districts, 'Ankara', 'kadikoy')).toEqual([]);
+    expect(searchDistricts(districts, 'Bursa', 'NİLÜFER')).toEqual(['Nilüfer']);
+    expect(searchDistricts(districts, 'Antalya', '')).toHaveLength(19);
   });
 
-  it('baştan eşleşenleri öne alır', () => {
-    expect(searchDistricts('kar')[0]).toBe('Kartal');
+  it('adı aramayla başlayanları öne alır', () => {
+    expect(searchDistricts(districts, 'İstanbul', 'kar')[0]).toBe('Kartal');
   });
 });
 

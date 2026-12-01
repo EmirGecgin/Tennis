@@ -196,7 +196,6 @@
     "bio": "Hakkında",
     "bioPlaceholder": "Oyun tarzın, sevdiğin kort",
     "bioCount": "{{count}}/{{max}}",
-    "district": "İlçe",
     "districtSearch": "İlçe ara",
     "districtEmpty": "Böyle bir ilçe bulunamadı.",
     "districtPick": "İlçe seç",
@@ -217,7 +216,10 @@
       "levelRequired": "Seviyeni seçmelisin.",
       "playRequired": "En az birini seç.",
       "roleRequired": "Rolünü seçmelisin."
-    }
+    },
+    "location": "Şehir ve ilçe",
+    "city": "Şehir",
+    "districtsError": "İlçeler yüklenemedi. Bağlantını kontrol edip tekrar dene."
   },
   "levelDescription": {
     "beginner": "Raketi yeni tanıyorum, ralli kurmaya çalışıyorum.",
@@ -298,7 +300,8 @@
     "save": "Kaydet",
     "saveError": "Değişiklikler kaydedilemedi. Tekrar dene.",
     "loadErrorTitle": "Profil yüklenemedi",
-    "loadErrorDescription": "Bağlantını kontrol edip tekrar dene."
+    "loadErrorDescription": "Bağlantını kontrol edip tekrar dene.",
+    "location": "{{district}}, {{city}}"
   },
   "settings": {
     "title": "Ayarlar",

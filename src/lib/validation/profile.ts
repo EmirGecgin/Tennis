@@ -1,7 +1,6 @@
 import { z } from 'zod';
 
 import { availabilitySchema } from '@/lib/availability';
-import { ISTANBUL_DISTRICTS } from '@/lib/districts';
 
 export const NAME_MIN = 2;
 export const NAME_MAX = 60;
@@ -19,7 +18,9 @@ export const profileFormSchema = z
   .object({
     fullName: z.string().trim().min(NAME_MIN, 'nameShort').max(NAME_MAX, 'nameLong'),
     bio: z.string().trim().max(BIO_MAX, 'bioLong'),
-    district: z.enum(ISTANBUL_DISTRICTS, 'districtRequired'),
+    // Şehir-ilçe çiftinin geçerliliği veritabanında denetlenir (`districts` tablosu).
+    city: z.string().min(1, 'districtRequired'),
+    district: z.string('districtRequired').min(1, 'districtRequired'),
     selfLevel: z.enum(SELF_LEVELS, 'levelRequired'),
     playsSingles: z.boolean(),
     playsDoubles: z.boolean(),

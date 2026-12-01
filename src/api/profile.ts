@@ -1,7 +1,6 @@
 import * as Crypto from 'expo-crypto';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 
-import { DEFAULT_CITY } from '@/lib/districts';
 import { squareCrop, type PickedImage } from '@/lib/image';
 import { getSupabase } from '@/lib/supabase';
 import type { ProfileInput } from '@/lib/validation/profile';
@@ -13,7 +12,7 @@ const AVATAR_SIZE = 512;
 const toColumns = (input: ProfileInput) => ({
   full_name: input.fullName,
   bio: input.bio || null,
-  city: DEFAULT_CITY,
+  city: input.city,
   district: input.district,
   self_level: input.selfLevel,
   plays_singles: input.playsSingles,

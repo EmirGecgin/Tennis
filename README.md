@@ -70,7 +70,7 @@ npm run db:start
 npm run start:local
 ```
 
-`start:local`, `.env` dosyasına dokunmadan uygulamayı yerel Supabase'e bağlar (yalnızca bu
+`start:local`, `.env` dosyasını okumadan uygulamayı yerel Supabase'e bağlar (yalnızca bu
 bilgisayardaki simülatör için). E-postalar gerçekten gönderilmez; kodlar
 <http://127.0.0.1:54324> adresindeki test posta kutusuna düşer.
 

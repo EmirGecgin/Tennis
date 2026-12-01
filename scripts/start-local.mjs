@@ -1,4 +1,4 @@
-// Metro'yu yerel Supabase'e bağlı başlatır (.env dosyasına dokunmadan): `npm run start:local`.
+// Metro'yu yerel Supabase'e bağlı başlatır (.env dosyasını okumadan ve değiştirmeden): `npm run start:local`.
 // Yalnızca bu bilgisayardaki simülatör içindir; gerçek cihaz 127.0.0.1'e erişemez.
 import { execFileSync, spawn } from 'node:child_process';
 
@@ -19,9 +19,11 @@ console.log(`Yerel Supabase: ${status.API_URL}\nTest e-postaları: ${status.MAIL
 
 const child = spawn('npx', ['expo', 'start', '--dev-client', ...process.argv.slice(2)], {
   stdio: 'inherit',
-  // Ortamda tanımlı değişkenler .env dosyasındakilerden önceliklidir.
+  // .env hiç okunmaz: Expo, dosyadaki (bulut) değerleri geliştirme sırasında yeniden yükleyip
+  // ortamdakilerin önüne geçebiliyor ve uygulama bulut projesine bağlanıyor.
   env: {
     ...process.env,
+    EXPO_NO_DOTENV: '1',
     EXPO_PUBLIC_SUPABASE_URL: status.API_URL,
     EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: status.PUBLISHABLE_KEY,
   },

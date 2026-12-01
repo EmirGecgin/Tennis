@@ -56,6 +56,7 @@ describe('onboarding adımları', () => {
 
   it('gönderimde hatalı ilk adıma döner', () => {
     expect(firstInvalidStep(['role', 'district'])).toBe(2);
+    expect(firstInvalidStep(['city'])).toBe(2);
     expect(firstInvalidStep(['playsSingles'])).toBe(4);
     expect(firstInvalidStep([])).toBe(0);
   });
