@@ -56,7 +56,11 @@
   "catalog": {
     "title": "UI kataloğu",
     "back": "Geri",
-    "theme": { "system": "Sistem", "light": "Açık", "dark": "Karanlık" },
+    "theme": {
+      "system": "Sistem",
+      "light": "Açık",
+      "dark": "Karanlık"
+    },
     "sections": {
       "type": "Tipografi",
       "colors": "Renkler",
@@ -88,7 +92,11 @@
       "disabled": "Süresi doldu",
       "loading": "Gönderiliyor"
     },
-    "chips": { "singles": "Tekler", "doubles": "Çiftler", "tonight": "Bu akşam" },
+    "chips": {
+      "singles": "Tekler",
+      "doubles": "Çiftler",
+      "tonight": "Bu akşam"
+    },
     "badges": {
       "neutral": "Kapalı kort",
       "accent": "Yeni",
@@ -111,11 +119,16 @@
       "request": "Gelen teklif",
       "requestDetail": "Kerem Öztürk çiftlere 4. kişi arıyor"
     },
-    "player": { "challenge": "Teklif gönder" },
+    "player": {
+      "challenge": "Teklif gönder"
+    },
     "empty": {
       "title": "Kort şimdilik boş",
       "description": "Filtrelerini genişlet ya da ilk ilanı sen aç.",
       "action": "İlan aç"
     }
+  },
+  "permissions": {
+    "photos": "Profil fotoğrafını seçebilmen için fotoğraflarına erişmemiz gerekiyor."
   }
 }
