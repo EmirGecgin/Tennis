@@ -1,6 +1,7 @@
 import { firstInvalidStep, STEPS } from '@/components/onboarding/steps';
 import tr from '@/i18n/tr.json';
 import { authErrorKey } from '@/lib/auth-errors';
+import { parseAuthCallback } from '@/lib/oauth';
 import { entryState } from '@/lib/entry-state';
 import { codeSchema, emailSchema } from '@/lib/validation/auth';
 
@@ -59,5 +60,31 @@ describe('onboarding adımları', () => {
     expect(firstInvalidStep(['city'])).toBe(2);
     expect(firstInvalidStep(['playsSingles'])).toBe(4);
     expect(firstInvalidStep([])).toBe(0);
+  });
+});
+
+describe('Google dönüş adresi', () => {
+  const base = 'tennisapp://auth/callback';
+
+  it('sorgudaki kodu okur', () => {
+    expect(parseAuthCallback(`${base}?code=abc123`)).toEqual({ kind: 'code', code: 'abc123' });
+  });
+
+  it('parçadaki hatayı okur ve açıklamayı öne alır', () => {
+    expect(
+      parseAuthCallback(`${base}#error=access_denied&error_description=Kullanici+reddetti`),
+    ).toEqual({ kind: 'error', message: 'Kullanici reddetti' });
+  });
+
+  it('sorgudaki hata koddan önce gelir', () => {
+    expect(parseAuthCallback(`${base}?error=server_error&code=x`)).toEqual({
+      kind: 'error',
+      message: 'server_error',
+    });
+  });
+
+  it('kod ya da hata yoksa "none" döner', () => {
+    expect(parseAuthCallback(base)).toEqual({ kind: 'none' });
+    expect(parseAuthCallback(`${base}?foo=bar#baz=1`)).toEqual({ kind: 'none' });
   });
 });

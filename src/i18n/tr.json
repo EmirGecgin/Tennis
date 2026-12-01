@@ -157,7 +157,10 @@
       "invalidEmail": "Geçerli bir e-posta yaz.",
       "network": "Bağlantı kurulamadı. İnternetini kontrol et.",
       "generic": "Bir şeyler ters gitti. Tekrar dene."
-    }
+    },
+    "google": "Google ile devam et",
+    "or": "ya da",
+    "googleError": "Google ile giriş yapılamadı. Tekrar dene."
   },
   "onboarding": {
     "progressA11y": "Adım {{current}} / {{total}}",

@@ -290,7 +290,7 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 > **Faz 0 kapanış notu (2026-11-30):** iOS'ta kriterler sağlandı. Android'de "açılıyor" kriteri doğrulanmadı; Emir'in onayıyla ertelendi.
 
 ### Faz 1 — Giriş, onboarding, profil
-- [ ] E-posta (magic link/OTP) + **Apple ile giriş** + Google ile giriş *(e-posta kodu tamam, bulutta SMTP bekliyor; Google, OAuth istemcisi açılınca; Apple, Developer hesabı alınınca)*
+- [ ] E-posta (magic link/OTP) + **Apple ile giriş** + Google ile giriş *(e-posta kodu tamam, bulutta SMTP bekliyor; Google kodu hazır, Google Cloud anahtarları bekliyor; Apple, Developer hesabı alınınca)*
 - [x] Onboarding (adım adım, animasyonlu): ad, fotoğraf, semt, seviye (açıklamalı seçim), tekli/çiftler, müsait günler/saatler, rol (oyuncu / hoca)
 - [x] `profiles` tablosu + RLS + avatar yükleme (Storage, boyut küçültme)
 - [x] Profil görüntüleme ve düzenleme
@@ -498,3 +498,4 @@ Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 - **2026-12-01:** Hesap silme `delete-account` Edge Function'ı ile (`@supabase/server`, oturum doğrulaması fonksiyon içinde).
 - **2026-12-01:** Şehir kapsamı genişledi: İstanbul, Ankara, İzmir, Antalya, Bursa (130 ilçe). "Yalnızca İstanbul" kararının yerine geçer. Liste `districts` tablosunda tutulur ve uygulama oradan okur; yeni şehir eklemek tek migration. Yeni kullanıcıda şehir varsayılanı İstanbul. Kort ve hoca verisi şehir başına ayrıca girilecek.
 - **2026-12-01:** `npm run start:local` artık `.env` dosyasını hiç okumuyor (`EXPO_NO_DOTENV`): Expo dosyadaki bulut değerlerini yeniden yükleyip yerel ayarın önüne geçebiliyordu.
+- **2026-12-01:** Google girişi sistem tarayıcısı + PKCE ile (`expo-web-browser`, yerel Google paketi yok): yeni native paket ve yeni build gerekmedi. Dönüş adresi `tennisapp://auth/callback`; Supabase'de izinli adreslere eklenmeli. Düğmede Google logosu yok (lucide dışı ikon kuralı); mağaza öncesi gözden geçirilecek.

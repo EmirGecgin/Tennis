@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { ConnectionStatus } from '@/components/system/connection-status';
 import { Screen } from '@/components/system/screen';
 import { Button, CourtLines, Input, Text } from '@/components/ui';
-import { useRequestEmailCode } from '@/hooks/use-auth';
+import { useGoogleSignIn, useRequestEmailCode } from '@/hooks/use-auth';
 import { authErrorKey } from '@/lib/auth-errors';
 import { APP_NAME } from '@/lib/constants';
 import { isSupabaseConfigured } from '@/lib/supabase-config';
@@ -17,6 +17,7 @@ export default function SignInScreen() {
   const { t } = useTranslation();
   const colors = useThemeColors();
   const requestCode = useRequestEmailCode();
+  const google = useGoogleSignIn();
   const [email, setEmail] = React.useState('');
   const [invalid, setInvalid] = React.useState(false);
 
@@ -80,6 +81,28 @@ export default function SignInScreen() {
           disabled={!isSupabaseConfigured}
           onPress={submit}
         />
+      </View>
+
+      <View className="gap-4">
+        <View className="flex-row items-center gap-3">
+          <View className="h-px flex-1 bg-line" />
+          <Text variant="caption">{t('auth.or')}</Text>
+          <View className="h-px flex-1 bg-line" />
+        </View>
+        <Button
+          variant="outline"
+          size="lg"
+          label={t('auth.google')}
+          loading={google.isPending}
+          disabled={!isSupabaseConfigured || requestCode.isPending}
+          onPress={() => google.mutate()}
+        />
+        {/* Kullanıcı tarayıcıyı kapatırsa hata gösterilmez. */}
+        {google.error && google.error.name !== 'SignInCancelled' ? (
+          <Text variant="caption" accessibilityLiveRegion="polite" className="text-danger">
+            {t('auth.googleError')}
+          </Text>
+        ) : null}
       </View>
 
       {isSupabaseConfigured ? null : <ConnectionStatus />}

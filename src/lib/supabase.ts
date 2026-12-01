@@ -17,6 +17,8 @@ export function getSupabase(): SupabaseClient<Database> {
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: false,
+      // Tarayıcıyla girişte kod değişimi (PKCE): oturum bilgisi adres çubuğunda dolaşmaz.
+      flowType: 'pkce',
     },
   });
   return client;

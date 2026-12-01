@@ -57,6 +57,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           <Stack.Screen name="profile/edit" />
           <Stack.Screen name="settings" />
         </Stack.Protected>
+        <Stack.Screen name="auth/callback" />
         <Stack.Screen name="legal/privacy" />
         <Stack.Screen name="legal/terms" />
         <Stack.Protected guard={__DEV__}>

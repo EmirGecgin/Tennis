@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 
 import { deleteAccount } from '@/api/account';
-import { requestEmailCode, signOut, verifyEmailCode } from '@/api/auth';
+import { requestEmailCode, signInWithGoogle, signOut, verifyEmailCode } from '@/api/auth';
 
 export function useRequestEmailCode() {
   return useMutation({ mutationFn: (email: string) => requestEmailCode(email) });
@@ -19,4 +19,8 @@ export function useSignOut() {
 
 export function useDeleteAccount() {
   return useMutation({ mutationFn: deleteAccount });
+}
+
+export function useGoogleSignIn() {
+  return useMutation({ mutationFn: signInWithGoogle });
 }
