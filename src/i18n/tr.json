@@ -130,5 +130,192 @@
   },
   "permissions": {
     "photos": "Profil fotoğrafını seçebilmen için fotoğraflarına erişmemiz gerekiyor."
+  },
+  "common": {
+    "back": "Geri",
+    "loading": "Yükleniyor",
+    "retry": "Tekrar dene",
+    "cancel": "Vazgeç"
+  },
+  "auth": {
+    "emailLabel": "E-posta",
+    "emailPlaceholder": "ornek@eposta.com",
+    "sendCode": "Kod gönder",
+    "legalNote": "Devam ederek şartları kabul etmiş olursun.",
+    "codeTitle": "Kodu yaz",
+    "codeSent": "{{email}} adresine 6 haneli bir kod gönderdik.",
+    "codeLabel": "Giriş kodu",
+    "verify": "Giriş yap",
+    "resend": "Yeni kod gönder",
+    "resendIn": "Yeni kod için {{seconds}} sn",
+    "resent": "Yeni kod gönderildi.",
+    "changeEmail": "E-postayı değiştir",
+    "errors": {
+      "rateLimited": "Çok sık denedin. Biraz bekleyip tekrar dene.",
+      "invalidCode": "Kod yanlış ya da süresi dolmuş.",
+      "emailNotAllowed": "Bu adrese şu an kod gönderilemiyor.",
+      "invalidEmail": "Geçerli bir e-posta yaz.",
+      "network": "Bağlantı kurulamadı. İnternetini kontrol et.",
+      "generic": "Bir şeyler ters gitti. Tekrar dene."
+    }
+  },
+  "onboarding": {
+    "progressA11y": "Adım {{current}} / {{total}}",
+    "next": "Devam",
+    "finish": "Profili oluştur",
+    "skip": "Şimdilik geç",
+    "signOut": "Çıkış yap",
+    "saveError": "Profil kaydedilemedi. Tekrar dene.",
+    "name": {
+      "title": "Adın ne?",
+      "hint": "Diğer oyuncular seni bu adla görecek."
+    },
+    "photo": {
+      "title": "Fotoğrafını ekle"
+    },
+    "district": {
+      "title": "Hangi ilçede oynuyorsun?"
+    },
+    "level": {
+      "title": "Seviyen ne?"
+    },
+    "plays": {
+      "title": "Tekler mi, çiftler mi?",
+      "hint": "İkisini de seçebilirsin."
+    },
+    "availability": {
+      "title": "Ne zaman müsaitsin?"
+    },
+    "role": {
+      "title": "Kortta rolün ne?"
+    }
+  },
+  "profileForm": {
+    "fullName": "Ad soyad",
+    "namePlaceholder": "Adın ve soyadın",
+    "bio": "Hakkında",
+    "bioPlaceholder": "Oyun tarzın, sevdiğin kort",
+    "bioCount": "{{count}}/{{max}}",
+    "district": "İlçe",
+    "districtSearch": "İlçe ara",
+    "districtEmpty": "Böyle bir ilçe bulunamadı.",
+    "districtPick": "İlçe seç",
+    "level": "Seviye",
+    "plays": "Oyun tipi",
+    "availability": "Müsaitlik",
+    "role": "Rol",
+    "photoChoose": "Fotoğraf seç",
+    "photoChange": "Fotoğrafı değiştir",
+    "photoRemove": "Fotoğrafı kaldır",
+    "photoA11y": "Profil fotoğrafı",
+    "photoError": "Fotoğraf açılamadı. Başka bir fotoğraf dene.",
+    "errors": {
+      "nameShort": "Adın en az 2 harf olmalı.",
+      "nameLong": "Adın 60 karakteri geçemez.",
+      "bioLong": "En fazla 280 karakter yazabilirsin.",
+      "districtRequired": "İlçe seçmelisin.",
+      "levelRequired": "Seviyeni seçmelisin.",
+      "playRequired": "En az birini seç.",
+      "roleRequired": "Rolünü seçmelisin."
+    }
+  },
+  "levelDescription": {
+    "beginner": "Raketi yeni tanıyorum, ralli kurmaya çalışıyorum.",
+    "intermediate": "Ralli tutuyorum, servis atıp maç yapabiliyorum.",
+    "advanced": "Yön ve spin kontrolüm var, düzenli maç oynuyorum.",
+    "pro": "Lisanslı oynadım ya da turnuva seviyesindeyim."
+  },
+  "plays": {
+    "singles": "Tekler",
+    "doubles": "Çiftler",
+    "singlesDescription": "Bire bir maç",
+    "doublesDescription": "İkiye iki maç"
+  },
+  "availability": {
+    "slot": {
+      "morning": "Sabah",
+      "afternoon": "Öğle",
+      "evening": "Akşam"
+    },
+    "hours": {
+      "morning": "07–12",
+      "afternoon": "12–17",
+      "evening": "17–23"
+    },
+    "day": {
+      "mon": "Pzt",
+      "tue": "Sal",
+      "wed": "Çar",
+      "thu": "Per",
+      "fri": "Cum",
+      "sat": "Cmt",
+      "sun": "Paz"
+    },
+    "dayLong": {
+      "mon": "Pazartesi",
+      "tue": "Salı",
+      "wed": "Çarşamba",
+      "thu": "Perşembe",
+      "fri": "Cuma",
+      "sat": "Cumartesi",
+      "sun": "Pazar"
+    },
+    "cellA11y": "{{day}} {{slot}}",
+    "empty": "Müsaitlik eklenmemiş."
+  },
+  "role": {
+    "player": "Oyuncu",
+    "coach": "Hoca",
+    "admin": "Yönetici",
+    "playerChoice": "Oyuncuyum",
+    "playerDescription": "Rakip ve partner arıyorum.",
+    "coachChoice": "Hocayım",
+    "coachDescription": "Ders veriyorum. Hoca ilanı yakında açılacak."
+  },
+  "tabs": {
+    "discover": "Keşfet",
+    "coaches": "Hocalar",
+    "courts": "Kortlar",
+    "profile": "Profil"
+  },
+  "soon": {
+    "discover": {
+      "title": "Rakipler yolda",
+      "description": "Seviyene yakın oyuncuları burada göreceksin."
+    },
+    "coaches": {
+      "title": "Hocalar yakında",
+      "description": "Doğrulanmış hocaları semtine göre burada bulacaksın."
+    },
+    "courts": {
+      "title": "Kort haritası yakında",
+      "description": "Yakınındaki kortları haritada göreceksin."
+    }
+  },
+  "profile": {
+    "edit": "Profili düzenle",
+    "settings": "Ayarlar",
+    "save": "Kaydet",
+    "saveError": "Değişiklikler kaydedilemedi. Tekrar dene.",
+    "loadErrorTitle": "Profil yüklenemedi",
+    "loadErrorDescription": "Bağlantını kontrol edip tekrar dene."
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "account": "Hesap",
+    "legal": "Yasal",
+    "signOut": "Çıkış yap",
+    "signOutError": "Çıkış yapılamadı. Tekrar dene.",
+    "delete": "Hesabı sil",
+    "deleteTitle": "Hesabın silinsin mi?",
+    "deleteBody": "Profilin ve fotoğrafın kalıcı olarak silinir. Bu işlem geri alınamaz.",
+    "deleteConfirm": "Hesabı kalıcı olarak sil",
+    "deleteError": "Hesap silinemedi. Tekrar dene.",
+    "developer": "Geliştirici"
+  },
+  "legal": {
+    "privacy": "Gizlilik politikası",
+    "terms": "Kullanım şartları",
+    "draft": "Bu metin henüz hazırlanıyor. Yayından önce burada yer alacak."
   }
 }

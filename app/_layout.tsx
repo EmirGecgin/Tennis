@@ -7,7 +7,12 @@ import { StatusBar } from 'expo-status-bar';
 import * as React from 'react';
 
 import { AppProviders } from '@/components/system/app-providers';
+import { ProfileLoadError } from '@/components/system/profile-load-error';
+import { useSignOut } from '@/hooks/use-auth';
+import { useProfile } from '@/hooks/use-profile';
+import { useSession } from '@/hooks/use-session';
 import '@/lib/i18n';
+import { entryState } from '@/lib/entry-state';
 import { initSentry, Sentry } from '@/lib/sentry';
 import { appFonts } from '@/theme/fonts';
 
@@ -16,27 +21,70 @@ void SplashScreen.preventAutoHideAsync();
 
 export { ErrorBoundary } from 'expo-router';
 
-function RootLayout() {
-  const [fontsLoaded, fontError] = useFonts(appFonts);
-  // Font yüklenemezse uygulama sistem fontuyla açılmaya devam eder.
-  const ready = fontsLoaded || fontError !== null;
+/** Oturum ve profil durumuna göre hangi ekran grubunun açık olduğunu belirler. */
+function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
+  const session = useSession();
+  const user = session.status === 'ready' ? session.user : null;
+  const profile = useProfile(user?.id);
+  const signOut = useSignOut();
+  const state = entryState({
+    sessionReady: session.status === 'ready',
+    signedIn: Boolean(user),
+    profile: profile.data,
+    profileFailed: profile.isError,
+  });
 
+  // Açılış ekranı yalnızca ilk karar verilene kadar kalır.
+  const ready = fontsReady && state !== 'loading';
   React.useEffect(() => {
-    if (fontError) Sentry.captureException(fontError);
     if (ready) SplashScreen.hide();
-  }, [ready, fontError]);
+  }, [ready]);
 
-  if (!ready) return null;
+  // Profil beklenirken giriş ekranları açık kalır; kod ekranı yükleniyor gösterir.
+  const showAuth = state !== 'onboarding' && state !== 'member';
 
   return (
-    <AppProviders>
-      <StatusBar style="auto" />
+    <>
       <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="index" />
+        <Stack.Protected guard={showAuth}>
+          <Stack.Screen name="(auth)" />
+        </Stack.Protected>
+        <Stack.Protected guard={state === 'onboarding'}>
+          <Stack.Screen name="(onboarding)" />
+        </Stack.Protected>
+        <Stack.Protected guard={state === 'member'}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="profile/edit" />
+          <Stack.Screen name="settings" />
+        </Stack.Protected>
+        <Stack.Screen name="legal/privacy" />
+        <Stack.Screen name="legal/terms" />
         <Stack.Protected guard={__DEV__}>
           <Stack.Screen name="dev/catalog" />
         </Stack.Protected>
       </Stack>
+      {state === 'error' ? (
+        <ProfileLoadError onRetry={() => profile.refetch()} onSignOut={() => signOut.mutate()} />
+      ) : null}
+    </>
+  );
+}
+
+function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts(appFonts);
+  // Font yüklenemezse uygulama sistem fontuyla açılmaya devam eder.
+  const fontsReady = fontsLoaded || fontError !== null;
+
+  React.useEffect(() => {
+    if (fontError) Sentry.captureException(fontError);
+  }, [fontError]);
+
+  if (!fontsReady) return null;
+
+  return (
+    <AppProviders>
+      <StatusBar style="auto" />
+      <RootNavigator fontsReady={fontsReady} />
     </AppProviders>
   );
 }

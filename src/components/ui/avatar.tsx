@@ -9,6 +9,7 @@ const sizes = {
   sm: { box: 'h-9 w-9', text: 'text-[15px] leading-[18px]' },
   md: { box: 'h-12 w-12', text: 'text-[19px] leading-[22px]' },
   lg: { box: 'h-20 w-20', text: 'text-[30px] leading-[34px]' },
+  xl: { box: 'h-36 w-36', text: 'text-[56px] leading-[60px]' },
 } as const;
 
 type AvatarProps = {

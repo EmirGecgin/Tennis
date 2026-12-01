@@ -5,6 +5,7 @@
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start --dev-client",
+    "start:local": "node scripts/start-local.mjs",
     "start:go": "expo start --go",
     "web": "expo start --web",
     "ios": "expo run:ios",
@@ -18,11 +19,10 @@
     "db:types": "node scripts/gen-types.mjs",
     "test:db": "supabase test db",
     "test:e2e": "node supabase/tests/e2e/account-flow.mjs",
-    "db:start": "supabase start -x studio,logflare,vector,imgproxy"
+    "db:start": "supabase start -x studio,logflare,vector,imgproxy",
+    "fonts": "node scripts/patch-fonts.mjs"
   },
   "dependencies": {
-    "@expo-google-fonts/barlow-condensed": "^0.4.1",
-    "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
     "@gorhom/bottom-sheet": "^5.2.14",
     "@hookform/resolvers": "^7.0.10",
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -51,7 +51,6 @@
     "expo-web-browser": "~58.1.0",
     "i18next": "^27.2.10",
     "lucide-react-native": "^1.84.0",
-    "moti": "^0.30.0",
     "nativewind": "^4.2.7",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -69,8 +68,11 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@expo-google-fonts/barlow-condensed": "^0.4.1",
+    "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
     "@testing-library/react-native": "^14.1.0",
     "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.7",
     "@types/react": "~19.3.0",
     "babel-preset-expo": "^58.0.27",
     "eslint": "^9.39.5",

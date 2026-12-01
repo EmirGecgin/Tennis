@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
-import * as prettier from 'prettier';
+import prettier from 'prettier';
 
 const OUTPUT = 'src/types/database.ts';
 const HEADER = '// Bu dosya `npm run db:types` ile üretildi; elle düzenleme.\n';
