@@ -1,6 +1,6 @@
 # 🎾 Tenis Uygulaması — Geliştirme Yol Haritası
 
-> **Not:** Bu dosya projenin tek doğru kaynağıdır. Her oturumun başında bu dosyayı oku, "Durum" bölümünden hangi fazda olduğumuzu bul ve sadece o fazın işlerini yap. Kurallar için "Çalışma Kuralları" bölümüne bak.
+> **Not:** Bu dosya projenin tek doğru kaynağıdır. Her oturumun başında önce [DEVIR.md](DEVIR.md)'yi (şu anki durum, tuzaklar, komutlar), sonra bu dosyayı oku, "Durum" bölümünden hangi fazda olduğumuzu bul ve sadece o fazın işlerini yap. Kurallar için "Çalışma Kuralları" bölümüne bak.
 
 **Çalışma adı:** Kort *(geçici — App Store'da "Kort: Find Tennis Partners" adlı bir uygulama zaten var, yayından önce isim değişecek. İsmi kod içinde tek bir sabitte tut: `APP_NAME`)*
 
@@ -438,6 +438,7 @@ Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 8. **Tüm metinler** `src/i18n/tr.json` içinde; koda sabit Türkçe metin yazma.
 9. **Paket eklerken** Expo SDK uyumluluğunu kontrol et (`npx expo install`).
 10. Bir kararı değiştirirsen (şema, kütüphane, akış) bu dosyanın ilgili bölümünü de güncelle ve "Karar Günlüğü"ne ekle.
+11. **Devir notunu güncel tut:** Faz bitince ve uzun bir oturum kapanmadan önce [DEVIR.md](DEVIR.md) güncellenir (durum, açık maddeler, tuzaklar, altyapı). Yeni oturum oradan devam eder.
 
 ---
 
