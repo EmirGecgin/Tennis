@@ -54,7 +54,7 @@
 | Stil | **NativeWind** (Tailwind) + tasarım token'ları |
 | Bileşen temeli | **React Native Reusables** (shadcn/ui'ın RN karşılığı; bileşen kodu projeye kopyalanır, tamamen bizim stilimize göre değiştirilir) |
 | İkonlar | **lucide-react-native** (tek ikon seti, karışık set kullanma) |
-| Giriş animasyonları | **Moti** (Reanimated üstünde) |
+| Giriş animasyonları | **react-native-reanimated** (layout animasyonları) |
 | Animasyon | **react-native-reanimated**, **react-native-gesture-handler**, Lottie |
 | UI parçaları | **@gorhom/bottom-sheet**, **expo-image**, **expo-blur**, **expo-haptics** |
 | Veri | **TanStack Query** (önbellek, optimistic update) |
@@ -187,7 +187,7 @@ Kort türü renkleri: `courtHard` `#2E6F8E`, `courtClay` = `clay`, `courtGrass` 
 **Tipografi (iki font):**
 - **Display / sayılar:** `Barlow Condensed` (600–800): büyük başlıklar, skorlar, Elo, fiyatlar, sayaçlar. Rakamlarda `fontVariant: ['tabular-nums']`.
 - **Gövde:** `Plus Jakarta Sans` (400–600): metinler, butonlar, formlar.
-- İkisi de `@expo-google-fonts` ile yüklenir. Büyük başlıklarda sıkı satır aralığı ve hafif negatif harf aralığı.
+- Kaynak `@expo-google-fonts`; uygulama `assets/fonts` içindeki ligatürü kapalı kopyaları yükler (`npm run fonts`), çünkü "fi" birleşimi Türkçede "fı" gibi okunur. Büyük başlıklarda sıkı satır aralığı ve hafif negatif harf aralığı.
 
 **Köşe yuvarlaklığı:** büyük kartlar 24, küçük kartlar 16, butonlar 14, çipler tam yuvarlak. Hepsi aynı değil; hiyerarşiye göre.
 **Boşluk ölçeği:** 4'ün katları (4, 8, 12, 16, 24, 32).
@@ -288,16 +288,18 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 > **Faz 0 kapanış notu (2026-11-30):** iOS'ta kriterler sağlandı. Android'de "açılıyor" kriteri doğrulanmadı; Emir'in onayıyla ertelendi.
 
 ### Faz 1 — Giriş, onboarding, profil
-- [ ] E-posta (magic link/OTP) + **Apple ile giriş** + Google ile giriş *(sıra: önce e-posta kodu; Google, OAuth istemcisi açılınca; Apple, Developer hesabı alınınca)*
-- [ ] Onboarding (adım adım, animasyonlu): ad, fotoğraf, semt, seviye (açıklamalı seçim), tekli/çiftler, müsait günler/saatler, rol (oyuncu / hoca)
-- [ ] `profiles` tablosu + RLS + avatar yükleme (Storage, boyut küçültme)
-- [ ] Profil görüntüleme ve düzenleme
-- [ ] Hesap silme (App Store zorunluluğu) + gizlilik politikası / kullanım şartları sayfaları (metin placeholder)
-- [ ] Alt sekme yapısı (henüz boş sekmeler "yakında" empty state'i ile)
+- [ ] E-posta (magic link/OTP) + **Apple ile giriş** + Google ile giriş *(e-posta kodu tamam, bulutta SMTP bekliyor; Google, OAuth istemcisi açılınca; Apple, Developer hesabı alınınca)*
+- [x] Onboarding (adım adım, animasyonlu): ad, fotoğraf, semt, seviye (açıklamalı seçim), tekli/çiftler, müsait günler/saatler, rol (oyuncu / hoca)
+- [x] `profiles` tablosu + RLS + avatar yükleme (Storage, boyut küçültme)
+- [x] Profil görüntüleme ve düzenleme
+- [x] Hesap silme (App Store zorunluluğu) + gizlilik politikası / kullanım şartları sayfaları (metin placeholder)
+- [x] Alt sekme yapısı (henüz boş sekmeler "yakında" empty state'i ile)
 
 Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 
 **Kabul:** Yeni kullanıcı kayıt olup onboarding'i tamamlıyor, profili kalıcı kaydediliyor; başka kullanıcının profilini düzenleyemiyor (RLS testi).
+
+> **Faz 1 ara durumu (2026-12-01):** Kabul kriteri iOS simülatöründe yerel Supabase ile sağlandı (RLS ve hesap akışı testleri geçiyor). Migration'lar ve `delete-account` fonksiyonu buluta uygulandı. Açık: Google ve Apple girişi, bulutta e-posta kodu (SMTP), ekran metinlerinin onayı.
 
 ### Faz 2 — Kort haritası
 - [ ] `courts` tablosu + RLS (herkes okur, sadece admin yazar; kullanıcı öneri gönderir → `is_verified=false`)
@@ -451,7 +453,7 @@ Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 | Faz | Durum |
 |---|---|
 | Faz 0 — Kurulum | ✅ Tamamlandı (Android cihaz kontrolü ertelendi) |
-| Faz 1 — Giriş & profil | 🔨 Devam ediyor |
+| Faz 1 — Giriş & profil | 🔨 Devam ediyor (Google ve Apple girişi bekliyor) |
 | Faz 2 — Kort haritası | ⬜ |
 | Faz 3 — Eşleşme & mesaj | ⬜ |
 | Faz 4 — Maç, Elo, skor kartı | ⬜ |
@@ -488,3 +490,7 @@ Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 - **2026-12-01:** Sekmeler: Keşfet, Hocalar, Kortlar, Profil. Pazar sekmesi Faz 8'de eklenecek.
 - **2026-12-01:** Hesap silme onaydan sonra hemen ve kalıcı (Edge Function).
 - **2026-12-01:** Ekran metinleri taslak olarak yazılır, faz sonunda Emir'in onayına sunulur.
+- **2026-12-01:** Moti kaldırıldı (Reanimated 4 ile tip uyumsuzluğu); onboarding geçişleri Reanimated layout animasyonlarıyla yapılıyor.
+- **2026-12-01:** Yazı tiplerinde standart ligatür kapatıldı: "fi" birleşimi i'nin noktasını yutuyordu ve React Native bunu ayarla kapatamıyor.
+- **2026-12-01:** Avatar yolu yalnızca `<kullanıcı id>/<dosya>.jpg`; `profiles.avatar_url` bu yolu tutar. Fotoğraf telefonda 512 px'e küçültülür (konum bilgisi yüklenen dosyada kalmaz).
+- **2026-12-01:** Hesap silme `delete-account` Edge Function'ı ile (`@supabase/server`, oturum doğrulaması fonksiyon içinde).
