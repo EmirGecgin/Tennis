@@ -1,6 +1,7 @@
 import type { ExpoConfig } from 'expo/config';
 
 import identity from './src/config/app-identity.json';
+import tr from './src/i18n/tr.json';
 import palette from './src/theme/palette';
 
 // Uygulama adı geçici (bkz. docs/ROADMAP.md). Tek kaynak: src/config/app-identity.json.
@@ -42,6 +43,16 @@ const config: ExpoConfig = {
     'expo-font',
     'expo-image',
     'expo-localization',
+    'expo-web-browser',
+    [
+      'expo-image-picker',
+      // Yalnızca galeri kullanılıyor; kamera ve mikrofon izni istenmez.
+      {
+        photosPermission: tr.permissions.photos,
+        cameraPermission: false,
+        microphonePermission: false,
+      },
+    ],
     [
       'expo-splash-screen',
       {

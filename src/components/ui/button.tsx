@@ -18,6 +18,8 @@ const buttonVariants = cva('flex-row items-center justify-center gap-2 rounded-b
       outline: 'border border-line bg-transparent',
       ghost: 'bg-transparent active:bg-surface-muted',
       danger: 'bg-danger',
+      /** Geri dönüşü olmayan eyleme götüren ikincil bağlantı. */
+      ghostDanger: 'bg-transparent active:bg-surface-muted',
     },
     size: {
       sm: 'h-11 px-4',
@@ -37,6 +39,7 @@ const foreground: Record<ButtonVariant, { className: string; color: keyof ThemeC
   outline: { className: 'text-text', color: 'text' },
   ghost: { className: 'text-text', color: 'text' },
   danger: { className: 'text-on-danger', color: 'onDanger' },
+  ghostDanger: { className: 'text-danger', color: 'danger' },
 };
 
 type ButtonProps = Omit<PressableScaleProps, 'children'> &

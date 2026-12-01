@@ -190,7 +190,8 @@
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-    "additional_redirect_urls": ["https://127.0.0.1:3000"],
+    // `tennisapp://auth/callback`: Google girişinden uygulamaya dönüş adresi.
+    "additional_redirect_urls": ["https://127.0.0.1:3000", "tennisapp://auth/callback"],
     // How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
     "jwt_expiry": 3600,
     // JWT issuer URL. If not set, defaults to auth.external_url.
@@ -228,7 +229,8 @@
 
     "rate_limit": {
       // Number of emails that can be sent per hour. Requires auth.email.smtp to be enabled.
-      "email_sent": 2,
+      // Yerelde e-postalar gerçekten gönderilmez; test sırasında sınıra takılmamak için yüksek.
+      "email_sent": 100,
       // Number of SMS messages that can be sent per hour. Requires auth.sms to be enabled.
       "sms_sent": 30,
       // Number of anonymous sign-ins that can be made per hour per IP address. Requires enable_anonymous_sign_ins = true.
@@ -281,6 +283,18 @@
       //   "admin_email": "admin@email.com",
       //   "sender_name": "Admin"
       // },
+
+      // Kodla giriş: yeni ve mevcut kullanıcıya 6 haneli kod gider.
+      "template": {
+        "confirmation": {
+          "subject": "Giriş kodun",
+          "content_path": "./supabase/templates/otp.html",
+        },
+        "magic_link": {
+          "subject": "Giriş kodun",
+          "content_path": "./supabase/templates/otp.html",
+        },
+      },
 
       // Uncomment to customize email template
       // "template": {
@@ -379,6 +393,16 @@
     // `discord`, `facebook`, `github`, `gitlab`, `google`, `keycloak`, `linkedin_oidc`, `notion`, `twitch`,
     // `twitter`, `x`, `slack_oidc`, `spotify`, `workos`, `zoom`.
     "external": {
+      // Google ile giriş. Anahtarlar `supabase/.env` dosyasından okunur (repoya girmez):
+      //   SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID=...
+      //   SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET=...
+      // `supabase/.env` yoksa `npm run db:start` hata verir: dosyayı oluşturup anahtarları yaz.
+      "google": {
+        "enabled": true,
+        "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
+        "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
+        "skip_nonce_check": false,
+      },
       "apple": {
         "enabled": false,
         "client_id": "",
@@ -446,6 +470,14 @@
       "authorization_url_path": "/oauth/consent",
       // Allow dynamic client registration
       "allow_dynamic_registration": false,
+    },
+  },
+
+  // Yeni API anahtarlarıyla platform JWT kontrolü yerine fonksiyon içinde doğrulanır
+  // (`withSupabase({ auth: 'user' })`): geçerli kullanıcı oturumu olmadan hiçbir şey yapmaz.
+  "functions": {
+    "delete-account": {
+      "verify_jwt": false,
     },
   },
 

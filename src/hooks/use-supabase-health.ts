@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { checkSupabaseHealth } from '@/api/health';
-import { isSupabaseConfigured } from '@/lib/supabase';
+import { isSupabaseConfigured } from '@/lib/supabase-config';
 
 export type ConnectionState = 'missing' | 'checking' | 'ok' | 'error';
 

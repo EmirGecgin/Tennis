@@ -10,7 +10,7 @@
 
 **Konumlandırma:** "Hocanı ve rakibini bulduğun yer." Bu bir sosyal ağ değil; **eşleşme + ilan platformu**.
 
-**Hedef kitle:** Türkiye'de (başlangıçta İstanbul) tenis oynayan amatörler, yeni başlayanlar ve tenis hocaları.
+**Hedef kitle:** Türkiye'de tenis oynayan amatörler, yeni başlayanlar ve tenis hocaları. Uygulama İstanbul, Ankara, İzmir, Antalya ve Bursa'yı destekler; tanıtım İstanbul'dan başlar.
 
 **Temel değer önerileri:**
 1. Seviyene uygun rakip/partner bul (tekli + çiftler)
@@ -54,7 +54,7 @@
 | Stil | **NativeWind** (Tailwind) + tasarım token'ları |
 | Bileşen temeli | **React Native Reusables** (shadcn/ui'ın RN karşılığı; bileşen kodu projeye kopyalanır, tamamen bizim stilimize göre değiştirilir) |
 | İkonlar | **lucide-react-native** (tek ikon seti, karışık set kullanma) |
-| Giriş animasyonları | **Moti** (Reanimated üstünde) |
+| Giriş animasyonları | **react-native-reanimated** (layout animasyonları) |
 | Animasyon | **react-native-reanimated**, **react-native-gesture-handler**, Lottie |
 | UI parçaları | **@gorhom/bottom-sheet**, **expo-image**, **expo-blur**, **expo-haptics** |
 | Veri | **TanStack Query** (önbellek, optimistic update) |
@@ -187,7 +187,7 @@ Kort türü renkleri: `courtHard` `#2E6F8E`, `courtClay` = `clay`, `courtGrass` 
 **Tipografi (iki font):**
 - **Display / sayılar:** `Barlow Condensed` (600–800): büyük başlıklar, skorlar, Elo, fiyatlar, sayaçlar. Rakamlarda `fontVariant: ['tabular-nums']`.
 - **Gövde:** `Plus Jakarta Sans` (400–600): metinler, butonlar, formlar.
-- İkisi de `@expo-google-fonts` ile yüklenir. Büyük başlıklarda sıkı satır aralığı ve hafif negatif harf aralığı.
+- Kaynak `@expo-google-fonts`; uygulama `assets/fonts` içindeki ligatürü kapalı kopyaları yükler (`npm run fonts`), çünkü "fi" birleşimi Türkçede "fı" gibi okunur. Büyük başlıklarda sıkı satır aralığı ve hafif negatif harf aralığı.
 
 **Köşe yuvarlaklığı:** büyük kartlar 24, küçük kartlar 16, butonlar 14, çipler tam yuvarlak. Hepsi aynı değil; hiyerarşiye göre.
 **Boşluk ölçeği:** 4'ün katları (4, 8, 12, 16, 24, 32).
@@ -203,6 +203,8 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 ## 6. Veri Modeli (taslak)
 
 > Kolon adları İngilizce, `snake_case`. Tüm tablolarda `id uuid pk default gen_random_uuid()`, `created_at`, gerekiyorsa `updated_at`. Geliştirici gerektikçe detaylandırabilir ama yapıyı değiştirmeden önce sorar.
+
+**districts** — `city`, `name` *(Faz 1; desteklenen şehir ve ilçeler, yalnızca migration ile değişir; `profiles.(city, district)` buraya bağlıdır)*
 
 **profiles** — `id (= auth.users.id)`, `full_name`, `avatar_url`, `bio`, `city`, `district`, `self_level` (enum: beginner / intermediate / advanced / pro), `elo` (int, default seviyeye göre), `trust_score` (int, default 100), `plays_singles` (bool), `plays_doubles` (bool), `availability` (jsonb: gün/saat aralıkları), `role` (enum: player / coach / admin), `is_supporter` (bool), `invite_code`, `invited_by`, `expo_push_token`, `last_active_at`
 
@@ -288,14 +290,23 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 > **Faz 0 kapanış notu (2026-11-30):** iOS'ta kriterler sağlandı. Android'de "açılıyor" kriteri doğrulanmadı; Emir'in onayıyla ertelendi.
 
 ### Faz 1 — Giriş, onboarding, profil
-- [ ] E-posta (magic link/OTP) + **Apple ile giriş** + Google ile giriş
-- [ ] Onboarding (adım adım, animasyonlu): ad, fotoğraf, semt, seviye (açıklamalı seçim), tekli/çiftler, müsait günler/saatler, rol (oyuncu / hoca)
-- [ ] `profiles` tablosu + RLS + avatar yükleme (Storage, boyut küçültme)
-- [ ] Profil görüntüleme ve düzenleme
-- [ ] Hesap silme (App Store zorunluluğu) + gizlilik politikası / kullanım şartları sayfaları (metin placeholder)
-- [ ] Alt sekme yapısı (henüz boş sekmeler "yakında" empty state'i ile)
+- [x] E-posta (magic link/OTP) + Google ile giriş *(e-posta kodu yerelde çalışıyor, bulutta özel SMTP bekliyor; Google bulutta ve yerelde çalışıyor)*
+- [ ] **Apple ile giriş** *(Apple Developer hesabı alınınca; App Store'a Google girişiyle çıkmak için şart, kural 4.8)*
+- [x] Onboarding (adım adım, animasyonlu): ad, fotoğraf, semt, seviye (açıklamalı seçim), tekli/çiftler, müsait günler/saatler, rol (oyuncu / hoca)
+- [x] `profiles` tablosu + RLS + avatar yükleme (Storage, boyut küçültme)
+- [x] Profil görüntüleme ve düzenleme
+- [x] Hesap silme (App Store zorunluluğu) + gizlilik politikası / kullanım şartları sayfaları (metin placeholder)
+- [x] Alt sekme yapısı (henüz boş sekmeler "yakında" empty state'i ile)
+
+Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 
 **Kabul:** Yeni kullanıcı kayıt olup onboarding'i tamamlıyor, profili kalıcı kaydediliyor; başka kullanıcının profilini düzenleyemiyor (RLS testi).
+
+> **Faz 1 kapanış notu (2026-12-01):** Kabul kriteri iOS simülatöründe sağlandı (yerel Supabase ve bulut; RLS ve hesap akışı testleri geçiyor). Migration'lar ve `delete-account` fonksiyonu buluta uygulandı. Açık maddeler, Emir'in onayıyla Faz 1'den ayrılıp ilgili faza taşındı:
+> - **Apple ile giriş:** Apple Developer hesabı (en geç Faz 6, TestFlight öncesi).
+> - **Bulutta e-posta kodu:** özel SMTP servisi, şablon ve kod uzunluğu 6 (en geç Faz 6, test grubu öncesi).
+> - **Ekran metinlerinin onayı** (`src/i18n/tr.json`), gizlilik politikası ve kullanım şartları metinleri, Google düğmesindeki logo.
+> - **Android ve gerçek iPhone'da deneme.**
 
 ### Faz 2 — Kort haritası
 - [ ] `courts` tablosu + RLS (herkes okur, sadece admin yazar; kullanıcı öneri gönderir → `is_verified=false`)
@@ -449,8 +460,8 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 | Faz | Durum |
 |---|---|
 | Faz 0 — Kurulum | ✅ Tamamlandı (Android cihaz kontrolü ertelendi) |
-| Faz 1 — Giriş & profil | ⏳ Sıradaki |
-| Faz 2 — Kort haritası | ⬜ |
+| Faz 1 — Giriş & profil | ✅ Tamamlandı (Apple girişi, bulutta SMTP ve metin onayı açık) |
+| Faz 2 — Kort haritası | ⏳ Sıradaki |
 | Faz 3 — Eşleşme & mesaj | ⬜ |
 | Faz 4 — Maç, Elo, skor kartı | ⬜ |
 | Faz 5 — Hocalar | ⬜ |
@@ -477,3 +488,20 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 - **2026-11-30:** Supabase projesi `tennis` (Frankfurt, ücretsiz plan) ve EAS projesi `@thegecgin/tennis` açıldı.
 - **2026-11-30:** Android'de deneme ertelendi (Android cihaz yok, emülatör şimdilik kurulmuyor). APK build'i başarılı. En geç Faz 6'daki Google Play kapalı testinden önce gerçek cihazda kontrol edilecek.
 - **2026-11-30:** Faz 0, Android cihaz kontrolü açık madde olarak kapatıldı ve `main`'e birleştirildi.
+- **2026-12-01:** Faz 1 planı onaylandı. Giriş sırası: önce e-postaya 6 haneli kod; Google, OAuth istemcisi açılınca; Apple, Developer hesabı alınınca (App Store'da Google girişi varsa Apple girişi de gerekir, kural 4.8).
+- **2026-12-01:** Veritabanı işleri yerel Supabase'de (Docker) geliştirilip test edilir, sonra buluta uygulanır.
+- **2026-12-01:** Supabase'in varsayılan e-posta göndericisi yalnızca ekip adreslerine, saatte 2 e-posta yollar ve yeni ücretsiz projelerde şablon değiştirilemez. Test grubundan önce (en geç Faz 6) özel SMTP bağlanacak.
+- **2026-12-01:** Semt seçimi yalnızca İstanbul'un 39 ilçesi. Müsaitlik: 7 gün × sabah (07–12) / öğle (12–17) / akşam (17–23).
+- **2026-12-01:** Zorunlu profil alanları: ad, ilçe, seviye, tekler/çiftler (en az biri), rol. Fotoğraf ve müsaitlik atlanabilir.
+- **2026-12-01:** Profil satırı onboarding bitince oluşur; Faz 1'de herkes yalnızca kendi profilini okur ve yazar. Seviye değişirse Elo ilk maça kadar seviyeye göre güncellenir.
+- **2026-12-01:** Sekmeler: Keşfet, Hocalar, Kortlar, Profil. Pazar sekmesi Faz 8'de eklenecek.
+- **2026-12-01:** Hesap silme onaydan sonra hemen ve kalıcı (Edge Function).
+- **2026-12-01:** Ekran metinleri taslak olarak yazılır, faz sonunda Emir'in onayına sunulur.
+- **2026-12-01:** Moti kaldırıldı (Reanimated 4 ile tip uyumsuzluğu); onboarding geçişleri Reanimated layout animasyonlarıyla yapılıyor.
+- **2026-12-01:** Yazı tiplerinde standart ligatür kapatıldı: "fi" birleşimi i'nin noktasını yutuyordu ve React Native bunu ayarla kapatamıyor.
+- **2026-12-01:** Avatar yolu yalnızca `<kullanıcı id>/<dosya>.jpg`; `profiles.avatar_url` bu yolu tutar. Fotoğraf telefonda 512 px'e küçültülür (konum bilgisi yüklenen dosyada kalmaz).
+- **2026-12-01:** Hesap silme `delete-account` Edge Function'ı ile (`@supabase/server`, oturum doğrulaması fonksiyon içinde).
+- **2026-12-01:** Şehir kapsamı genişledi: İstanbul, Ankara, İzmir, Antalya, Bursa (130 ilçe). "Yalnızca İstanbul" kararının yerine geçer. Liste `districts` tablosunda tutulur ve uygulama oradan okur; yeni şehir eklemek tek migration. Yeni kullanıcıda şehir varsayılanı İstanbul. Kort ve hoca verisi şehir başına ayrıca girilecek.
+- **2026-12-01:** `npm run start:local` artık `.env` dosyasını hiç okumuyor (`EXPO_NO_DOTENV`): Expo dosyadaki bulut değerlerini yeniden yükleyip yerel ayarın önüne geçebiliyordu.
+- **2026-12-01:** Google girişi sistem tarayıcısı + PKCE ile (`expo-web-browser`, yerel Google paketi yok): yeni native paket ve yeni build gerekmedi. Dönüş adresi `tennisapp://auth/callback`; Supabase'de izinli adreslere eklenmeli. Düğmede Google logosu yok (lucide dışı ikon kuralı); mağaza öncesi gözden geçirilecek.
+- **2026-12-01:** Faz 1, Apple girişi, bulutta SMTP ve metin onayı açık madde olarak kapatıldı ve `main`'e birleştirildi.

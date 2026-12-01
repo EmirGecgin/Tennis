@@ -57,9 +57,32 @@ Hızlı arayüz önizlemesi için web de açılabilir (hedef platform değildir)
 npm run web
 ```
 
+## Yerel Supabase ile geliştirme
+
+Giriş kodları bulutta henüz gönderilemiyor (aşağıdaki nota bak), bu yüzden geliştirme yerelde yapılır.
+Docker Desktop açıkken:
+
+```bash
+npm run db:start
+```
+
+```bash
+npm run start:local
+```
+
+`start:local`, `.env` dosyasını okumadan uygulamayı yerel Supabase'e bağlar (yalnızca bu
+bilgisayardaki simülatör için). E-postalar gerçekten gönderilmez; kodlar
+<http://127.0.0.1:54324> adresindeki test posta kutusuna düşer.
+
+İlk açılışta e-posta şablonu birkaç saniye geç yüklenebilir; kod yerine bağlantı gelirse tekrar iste.
+
+**Bulut notu:** Supabase'in varsayılan e-posta göndericisi yalnızca ekip adreslerine, saatte 2
+e-posta yollar ve kod şablonu kullandırmaz. Kodla giriş bulutta, özel SMTP bağlanıp
+`supabase/templates/otp.html` şablonu girildikten ve kod uzunluğu 6 yapıldıktan sonra çalışır.
+
 ## UI kataloğu
 
-Geliştirme modunda açılış ekranındaki "UI kataloğunu aç" butonu (`/dev/catalog`).
+Geliştirme modunda Profil → Ayarlar → "UI kataloğunu aç" (`/dev/catalog`).
 Açık/karanlık mod oradan değiştirilir.
 
 ## Kontroller
@@ -70,13 +93,30 @@ npm run check
 
 Sırasıyla tip kontrolü, lint, format kontrolü ve testleri çalıştırır.
 
+Yerel Supabase açıkken veritabanı kuralları (RLS) ve hesap akışı ayrıca denetlenir:
+
+```bash
+npm run test:db
+```
+
+```bash
+npm run test:e2e
+```
+
 ## Supabase
 
 - Şema yalnızca `supabase/migrations/` içindeki SQL dosyalarıyla değişir.
 - Yeni migration: `npx supabase migration new <ad>`
-- Yerel veritabanı: `npx supabase start`, `npx supabase db reset`
-- Tip üretimi: `npm run db:types` (bulut için önce `npx supabase login` ve
-  `.env` içinde `SUPABASE_PROJECT_ID`)
+- Yerel veritabanı: `npm run db:start`, `npx supabase db reset` (yerel veriyi siler)
+- Buluta uygulama: `npx supabase db push`, `npx supabase functions deploy delete-account`
+  (`supabase config push` kullanma: yerel auth ayarları buluta yazılır)
+- Tip üretimi: `npm run db:types` (`.env` içinde `SUPABASE_PROJECT_ID` varsa buluttan, `-- --local`
+  ile yerelden; bulut için önce `npx supabase login`)
+
+## Yazı tipleri
+
+`assets/fonts/` içindeki dosyalar `npm run fonts` ile üretilir: "fi" birleşimi Türkçede "fı" gibi
+göründüğü için ligatür kapalıdır.
 
 ## Klasörler
 
@@ -88,7 +128,7 @@ Sırasıyla tip kontrolü, lint, format kontrolü ve testleri çalıştırır.
 | `src/components/ui/` | Tasarım sistemi ve imza bileşenleri                      |
 | `src/theme/`         | Renk ve yazı tipi token'ları (hex yalnızca `palette.js`) |
 | `src/i18n/tr.json`   | Tüm arayüz metinleri                                     |
-| `supabase/`          | Migration, Edge Function, seed                           |
+| `supabase/`          | Migration, Edge Function, testler, seed                  |
 | `design/references/` | Referans ekran görüntüleri                               |
 
 Uygulama adı geçicidir ve yalnızca `src/config/app-identity.json` içinde tanımlıdır.

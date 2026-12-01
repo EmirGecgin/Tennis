@@ -1,18 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { View, type ViewProps } from 'react-native';
 
+import { LevelBars } from '@/components/ui/level-bars';
 import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 import type { SelfLevel } from '@/types/domain';
-
-const LEVEL_STEPS: Record<SelfLevel, number> = {
-  beginner: 1,
-  intermediate: 2,
-  advanced: 3,
-  pro: 4,
-};
-
-const BAR_HEIGHTS = ['h-1.5', 'h-2.5', 'h-3.5', 'h-[18px]'] as const;
 
 type LevelBadgeProps = ViewProps & { level: SelfLevel; elo?: number };
 
@@ -32,18 +24,7 @@ function LevelBadge({ level, elo, className, ...props }: LevelBadgeProps) {
       className={cn('flex-row items-center gap-2 self-start', className)}
       {...props}
     >
-      <View className="h-[18px] flex-row items-end gap-[3px]">
-        {BAR_HEIGHTS.map((height, index) => (
-          <View
-            key={height}
-            className={cn(
-              'w-1 rounded-[1px]',
-              height,
-              index < LEVEL_STEPS[level] ? 'bg-primary' : 'bg-line',
-            )}
-          />
-        ))}
-      </View>
+      <LevelBars level={level} />
       <Text variant="label" className="text-text">
         {name}
       </Text>
