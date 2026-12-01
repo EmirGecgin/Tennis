@@ -396,9 +396,9 @@
       // Google ile giriş. Anahtarlar `supabase/.env` dosyasından okunur (repoya girmez):
       //   SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID=...
       //   SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET=...
-      // Anahtarlar hazır olunca "enabled" true yapılır.
+      // `supabase/.env` yoksa `npm run db:start` hata verir: dosyayı oluşturup anahtarları yaz.
       "google": {
-        "enabled": false,
+        "enabled": true,
         "client_id": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)",
         "secret": "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)",
         "skip_nonce_check": false,
