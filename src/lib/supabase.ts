@@ -6,8 +6,6 @@ import type { Database } from '@/types/database';
 
 let client: SupabaseClient<Database> | undefined;
 
-export const isSupabaseConfigured = Boolean(env.supabaseUrl && env.supabasePublishableKey);
-
 /** Yalnızca `src/api/` içinden kullanılır; ekranlar Supabase'i doğrudan çağırmaz. */
 export function getSupabase(): SupabaseClient<Database> {
   if (!env.supabaseUrl || !env.supabasePublishableKey) {

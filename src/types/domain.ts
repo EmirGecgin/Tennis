@@ -1,10 +1,12 @@
-/**
- * Arayüz bileşenlerinin kullandığı geçici alan tipleri.
- * İlgili tablolar eklendiğinde (Faz 1, 2, 4) bunlar `types/database.ts` içindeki
- * üretilmiş enum'lardan türetilecek; elle ikinci bir tanım tutulmayacak.
- */
-export type SelfLevel = 'beginner' | 'intermediate' | 'advanced' | 'pro';
+/** Uygulamanın kullandığı alan tipleri. Veritabanında karşılığı olanlar üretilen tiplerden türer. */
+import type { Database } from '@/types/database';
 
+export type SelfLevel = Database['public']['Enums']['self_level'];
+export type UserRole = Database['public']['Enums']['user_role'];
+
+export type ProfileRow = Database['public']['Tables']['profiles']['Row'];
+
+/** Kort türü Faz 2'de `courts` tablosuyla birlikte üretilen enum'a bağlanacak. */
 export type CourtSurface = 'hard' | 'clay' | 'grass' | 'carpet';
 
 /** `a` ve `b` setteki oyun sayıları; `tiebreak` oynandıysa tiebreak sayıları. */

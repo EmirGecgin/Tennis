@@ -3,7 +3,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(30);
+select plan(32);
 
 -- İki test kullanıcısı (A ve B).
 insert into auth.users (id, instance_id, aud, role, email)
@@ -141,6 +141,18 @@ select throws_ok(
     values ('avatars', '00000000-0000-0000-0000-00000000000b/foto.jpg')$$,
   '42501', null,
   'başkasının klasörüne yükleyemez'
+);
+select throws_ok(
+  $$insert into storage.objects (bucket_id, name)
+    values ('avatars', '00000000-0000-0000-0000-00000000000a/alt/foto.jpg')$$,
+  '42501', null,
+  'iç içe klasöre yükleyemez'
+);
+select throws_ok(
+  $$insert into storage.objects (bucket_id, name)
+    values ('avatars', '00000000-0000-0000-0000-00000000000a/belge.pdf')$$,
+  '42501', null,
+  'jpg dışı dosya adı kullanamaz'
 );
 reset role;
 

@@ -4,6 +4,34 @@ import { withSupabase } from 'npm:@supabase/server@1.10.0';
 
 const BUCKET = 'avatars';
 
+type Bucket = {
+  list(
+    path: string,
+    options: { limit: number },
+  ): Promise<{ data: { name: string }[] | null; error: { message: string } | null }>;
+  remove(paths: string[]): Promise<{ data: unknown[] | null; error: { message: string } | null }>;
+};
+
+/** Kullanıcının klasöründeki tüm dosyaları siler; tamamlanamazsa `false`. */
+async function removeFolder(bucket: Bucket, folder: string): Promise<boolean> {
+  for (;;) {
+    const { data: files, error: listError } = await bucket.list(folder, { limit: 100 });
+    if (listError) {
+      console.error('avatar list failed', listError.message);
+      return false;
+    }
+    if (!files || files.length === 0) return true;
+
+    const { data: removed, error } = await bucket.remove(
+      files.map((file) => `${folder}/${file.name}`),
+    );
+    if (error || !removed || removed.length === 0) {
+      console.error('avatar remove failed', error?.message ?? 'nothing removed');
+      return false;
+    }
+  }
+}
+
 export default {
   fetch: withSupabase({ auth: 'user' }, async (req, ctx) => {
     if (req.method !== 'POST') {
@@ -18,29 +46,20 @@ export default {
 
     // Dosyalar veritabanı cascade'ine dahil değil; önce onlar silinir.
     // Silme başarısız olursa hesap korunur ve kullanıcı tekrar deneyebilir.
-    for (;;) {
-      const { data: files, error: listError } = await storage.list(userId, { limit: 100 });
-      if (listError) {
-        console.error('avatar list failed', listError.message);
-        return Response.json({ error: 'delete_failed' }, { status: 500 });
-      }
-      if (!files || files.length === 0) break;
-
-      const { data: removed, error: removeError } = await storage.remove(
-        files.map((file) => `${userId}/${file.name}`),
-      );
-      if (removeError || !removed || removed.length === 0) {
-        console.error('avatar remove failed', removeError?.message ?? 'nothing removed');
-        return Response.json({ error: 'delete_failed' }, { status: 500 });
-      }
+    if (!(await removeFolder(storage, userId))) {
+      return Response.json({ error: 'delete_failed' }, { status: 500 });
     }
 
     // profiles satırı auth.users üzerinden cascade ile silinir.
+    // 404: hesap zaten silinmiş (ör. yanıtı kaybolan istek tekrarlandı); başarı sayılır.
     const { error } = await ctx.supabaseAdmin.auth.admin.deleteUser(userId);
-    if (error) {
+    if (error && error.status !== 404) {
       console.error('delete user failed', error.message);
       return Response.json({ error: 'delete_failed' }, { status: 500 });
     }
+
+    // Silme sürerken yüklenmiş bir dosya kalmasın.
+    await removeFolder(storage, userId);
 
     return Response.json({ ok: true });
   }),

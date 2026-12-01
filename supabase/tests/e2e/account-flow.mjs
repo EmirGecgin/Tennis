@@ -97,6 +97,10 @@ const intoOther = await b.client.storage
   .from('avatars')
   .upload(`${a.id}/b.jpg`, JPEG, { contentType: 'image/jpeg' });
 assert.ok(intoOther.error, 'başkasının klasörüne yükleme reddedilmeli');
+const nested = await a.client.storage
+  .from('avatars')
+  .upload(`${a.id}/alt/c.jpg`, JPEG, { contentType: 'image/jpeg' });
+assert.ok(nested.error, 'iç içe klasöre yükleme reddedilmeli');
 await b.client.storage.from('avatars').remove([path]);
 assert.equal((await fetch(publicUrl)).status, 200, 'başkası fotoğrafı silememeli');
 const peek = await b.client.from('profiles').select('id').eq('id', a.id);
@@ -111,14 +115,27 @@ const anonymous = await fetch(`${API_URL}/functions/v1/delete-account`, {
   headers: { apikey: PUBLISHABLE_KEY },
 });
 assert.equal(anonymous.status, 401);
+for (const token of [PUBLISHABLE_KEY, 'gecersiz.jeton.degeri']) {
+  const forged = await fetch(`${API_URL}/functions/v1/delete-account`, {
+    method: 'POST',
+    headers: { apikey: PUBLISHABLE_KEY, authorization: `Bearer ${token}` },
+  });
+  assert.equal(forged.status, 401);
+}
 step('oturumsuz hesap silme reddedildi');
 
+const accessToken = (await a.client.auth.getSession()).data.session.access_token;
 const deleted = await a.client.functions.invoke('delete-account', { method: 'POST' });
 assert.equal(deleted.error, null, deleted.error?.message);
 assert.notEqual((await fetch(publicUrl, { cache: 'no-store' })).status, 200);
 assert.ok((await a.client.auth.getUser()).error, 'silinen kullanıcı doğrulanamamalı');
 const other = await b.client.from('profiles').select('full_name').eq('id', b.id).single();
 assert.equal(other.data.full_name, 'Kerem Test');
+const again = await fetch(`${API_URL}/functions/v1/delete-account`, {
+  method: 'POST',
+  headers: { apikey: PUBLISHABLE_KEY, authorization: `Bearer ${accessToken}` },
+});
+assert.equal(again.status, 200, 'tekrarlanan silme isteği başarı dönmeli');
 step('hesap, profil ve fotoğraf silindi; diğer kullanıcı etkilenmedi');
 
 await b.client.functions.invoke('delete-account', { method: 'POST' });
