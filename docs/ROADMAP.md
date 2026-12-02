@@ -309,16 +309,22 @@ Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 > - **Android ve gerçek iPhone'da deneme.**
 
 ### Faz 2 — Kort haritası
-- [ ] `courts` tablosu + RLS (herkes okur, sadece admin yazar; kullanıcı öneri gönderir → `is_verified=false`)
-- [ ] Harita + liste görünümü arası geçiş, filtreler (açık/kapalı, zemin, semt)
-- [ ] Kort detay: fotoğraflar, iletişim, "Ara", "Yol tarifi" (Apple/Google Maps'e yönlendirme)
-- [ ] Konum izni (izin verilmezse semt bazlı çalışır)
-- [ ] `seed.sql` içinde İstanbul'dan örnek kortlar *(gerçek veri Emir tarafından sonra girilecek; örnek veride gerçek olmayan bilgi uydurma, açıkça "ÖRNEK" diye işaretle)*
-- [ ] "Kort öner" formu
+- [x] `courts` tablosu + RLS (herkes okur, sadece admin yazar; kullanıcı öneri gönderir → `is_verified=false`)
+- [x] Harita + liste görünümü arası geçiş, filtreler (açık/kapalı, zemin, semt)
+- [x] Kort detay: fotoğraflar, iletişim, "Ara", "Yol tarifi" (Apple/Google Maps'e yönlendirme)
+- [x] Konum izni (izin verilmezse semt bazlı çalışır)
+- [x] `seed.sql` içinde İstanbul'dan örnek kortlar *(8 "ÖRNEK" kort, yalnızca yerelde; gerçek veri Emir'den gelecek)*
+- [x] "Kort öner" formu
 
 Ayrıntılı plan: [docs/plans/faz-2.md](plans/faz-2.md)
 
 **Kabul:** Kortlar haritada ve listede görünüyor, filtreler çalışıyor, öneri formu kayıt oluşturuyor.
+
+> **Faz 2 kapanış notu (2026-12-02):** Kabul kriteri iOS simülatöründe yerel Supabase ile sağlandı (harita, liste, filtreler, detay, yol tarifi, öneri gönderme; açık ve karanlık mod). Migration'lar buluta uygulandı; bulutta kort yok, gerçek veri gelene kadar boş şehir ekranı ("Kort öner") görünür. Açık maddeler:
+> - **Gerçek kort verisi** (Emir): tablo halinde gelince migration'a çevrilecek; fotoğraflar `court-photos`'a yüklenecek.
+> - **Öneri onayı ve fotoğraf yükleme ekranı** Faz 6'daki admin bölümünde; o zamana kadar öneriler SQL ile incelenir.
+> - **Android Google Maps anahtarı** (`GOOGLE_MAPS_ANDROID_API_KEY`, EAS ortam değişkeni): Android testinden önce.
+> - **Ekran metinleri** (`courts`, `courtDetail`, `courtSuggest`) Faz 1 metinleriyle birlikte onaya sunulacak.
 
 ### Faz 3 — Rakip/partner bulma ve mesajlaşma
 - [ ] Keşfet ekranı: oyuncu kartları (seviye, Elo, güven rozeti, semt, ortak müsaitlik)
@@ -464,8 +470,8 @@ Ayrıntılı plan: [docs/plans/faz-2.md](plans/faz-2.md)
 |---|---|
 | Faz 0 — Kurulum | ✅ Tamamlandı (Android cihaz kontrolü ertelendi) |
 | Faz 1 — Giriş & profil | ✅ Tamamlandı (Apple girişi, bulutta SMTP ve metin onayı açık) |
-| Faz 2 — Kort haritası | 🔨 Devam ediyor ([plan](plans/faz-2.md)) |
-| Faz 3 — Eşleşme & mesaj | ⬜ |
+| Faz 2 — Kort haritası | ✅ Tamamlandı (gerçek kort verisi ve Android harita anahtarı açık) |
+| Faz 3 — Eşleşme & mesaj | ⏳ Sıradaki |
 | Faz 4 — Maç, Elo, skor kartı | ⬜ |
 | Faz 5 — Hocalar | ⬜ |
 | Faz 6 — Bildirim, moderasyon, MVP | ⬜ |
@@ -509,3 +515,6 @@ Ayrıntılı plan: [docs/plans/faz-2.md](plans/faz-2.md)
 - **2026-12-01:** Google girişi sistem tarayıcısı + PKCE ile (`expo-web-browser`, yerel Google paketi yok): yeni native paket ve yeni build gerekmedi. Dönüş adresi `tennisapp://auth/callback`; Supabase'de izinli adreslere eklenmeli. Düğmede Google logosu yok (lucide dışı ikon kuralı); mağaza öncesi gözden geçirilecek.
 - **2026-12-01:** Faz 1, Apple girişi, bulutta SMTP ve metin onayı açık madde olarak kapatıldı ve `main`'e birleştirildi.
 - **2026-12-02:** Faz 2 planı onaylandı ([plans/faz-2.md](plans/faz-2.md)). `courts` tablosunda tek `surface` yerine `surfaces` dizisi, `is_indoor` yerine `has_indoor` + `has_outdoor`; `city` + `district` `districts` tablosuna bağlı; `court_count` eklendi. Harita iOS'ta Apple Maps; Android Google Maps anahtarı Android testine (en geç Faz 6) ertelendi. Konum yalnızca uygulama açıkken, ilk "Bana yakın" dokunuşunda istenir ve sunucuya gönderilmez. Kortları yalnızca giriş yapmış kullanıcılar görür. Örnek kortlar yalnızca yerelde (`seed.sql`); gerçek veri Emir'in tablosundan migration ile girilir. Kullanıcı başına en fazla 5 bekleyen kort önerisi.
+- **2026-12-02:** Kullanıcı şehrin en yakın kortuna 100 km'den uzaksa konumu sıralamada ve uzaklıkta kullanılmaz ("şehir dışındasın" notu). Pin ve öne çıkan kartın rengi filtrelenen zemine göre seçilir.
+- **2026-12-02:** "Kort öner"de konum, ortada sabit iğneli haritayı kaydırarak seçilir; açılış bölgesi konum sayılmaz. Telefon `+90` ve 10 hane, web sitesi yalnızca `https` olarak saklanır.
+- **2026-12-02:** Faz 2 tamamlandı; migration'lar (`courts`, `court-photos`) buluta uygulandı.

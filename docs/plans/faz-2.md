@@ -1,7 +1,7 @@
 # Faz 2 planı: kort haritası
 
-> Durum: **onaylandı, devam ediyor** (2026-12-02)
-> Branch: `phase-2-courts` (plan onaylanınca açılır)
+> Durum: **tamamlandı** (2026-12-02); açık maddeler için ROADMAP'e bak.
+> Branch: `phase-2-courts`
 
 ## Sıra
 
