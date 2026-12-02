@@ -1,6 +1,6 @@
 import { getSupabase } from '@/lib/supabase';
 
-type Table = 'match_requests' | 'messages' | 'conversation_members';
+type Table = 'match_requests' | 'matches' | 'messages' | 'conversation_members';
 
 /**
  * Tablodaki değişiklikleri dinler; RLS'ye tabidir (yalnızca görebildiğin satırlar gelir).

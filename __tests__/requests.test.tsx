@@ -27,6 +27,10 @@ jest.mock('@/hooks/use-requests', () => ({
   useRespondToRequest: jest.fn(),
 }));
 jest.mock('@/api/requests', () => ({ RequestError: class extends Error {} }));
+jest.mock('@/hooks/use-matches', () => ({
+  useMatches: () => ({ data: [], isPending: false, isError: false, refetch: jest.fn() }),
+  useMatchesRealtime: jest.fn(),
+}));
 jest.mock('@/hooks/use-chat', () => ({
   useConversationIdForRequest: () => ({ data: 'c1' }),
   useConversations: () => ({ data: [], isPending: false, isError: false }),
@@ -191,6 +195,9 @@ describe('Maçlar sekmesi', () => {
       refetch: jest.fn(),
     } as unknown as ReturnType<typeof useRequests>);
     await render(<MatchesScreen />, { wrapper });
+    // Açılışta Maçlar bölümü; gelen teklif sayısı sekme adında.
+    expect(screen.getByText('Henüz maç yok')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Teklifler (1)'));
     expect(screen.getByText('Gelen teklifler')).toBeTruthy();
     expect(screen.getByText('Açık ilanlar')).toBeTruthy();
     expect(screen.getByText('Gönderdiklerin')).toBeTruthy();
@@ -209,6 +216,7 @@ describe('Maçlar sekmesi', () => {
       refetch: jest.fn(),
     } as unknown as ReturnType<typeof useRequests>);
     await render(<MatchesScreen />, { wrapper });
+    await fireEvent.press(screen.getByText('Teklifler'));
     await fireEvent.press(screen.getAllByRole('button', { name: 'Açık ilan ver' })[0]!);
     expect(router.push).toHaveBeenCalledWith('/request/new');
   });

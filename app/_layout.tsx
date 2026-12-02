@@ -65,6 +65,8 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           <Stack.Screen name="request/new" />
           <Stack.Screen name="request/[id]" />
           <Stack.Screen name="chat/[id]" />
+          <Stack.Screen name="match/[id]/index" />
+          <Stack.Screen name="match/[id]/score" />
           <Stack.Screen name="report" />
           <Stack.Screen name="blocked" />
         </Stack.Protected>
