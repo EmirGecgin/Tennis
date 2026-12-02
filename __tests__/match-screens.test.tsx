@@ -2,6 +2,7 @@ import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import * as Sharing from 'expo-sharing';
 import type { ReactNode } from 'react';
+import { PixelRatio } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { captureRef } from 'react-native-view-shot';
 
@@ -255,7 +256,12 @@ describe('skor kartı', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Paylaş' }));
     expect(captureRef).toHaveBeenCalledWith(
       expect.anything(),
-      expect.objectContaining({ width: 1080, height: 1920, format: 'png' }),
+      // Piksel karşılığı 1080×1920 olsun diye boyut ekran oranına bölünür.
+      expect.objectContaining({
+        width: 1080 / PixelRatio.get(),
+        height: 1920 / PixelRatio.get(),
+        format: 'png',
+      }),
     );
     expect(Sharing.shareAsync).toHaveBeenCalled();
   });

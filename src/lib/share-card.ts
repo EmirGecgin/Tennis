@@ -1,6 +1,6 @@
 import * as Sharing from 'expo-sharing';
 import type { ComponentRef, RefObject } from 'react';
-import type { View } from 'react-native';
+import { PixelRatio, type View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
 import { SCORE_CARD_EXPORT } from '@/components/matches/score-card';
@@ -26,8 +26,10 @@ export async function shareScoreCard(
     format: 'png',
     quality: 1,
     result: 'tmpfile',
-    width: SCORE_CARD_EXPORT.width,
-    height: SCORE_CARD_EXPORT.height,
+    // view-shot boyutu nokta olarak alır ve ekranın piksel oranıyla çarpar (3x'te 3240 px
+    // çıkıyordu); piksel karşılığı tam 1080×1920 olsun diye orana bölünür.
+    width: SCORE_CARD_EXPORT.width / PixelRatio.get(),
+    height: SCORE_CARD_EXPORT.height / PixelRatio.get(),
   });
   await Sharing.shareAsync(uri, { mimeType: 'image/png', UTI: 'public.png', dialogTitle });
 }
