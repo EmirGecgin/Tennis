@@ -54,6 +54,25 @@ const config: ExpoConfig = {
       },
     ],
     [
+      'expo-location',
+      // Yalnızca uygulama açıkken konum; arka plan konumu ve hareket izni istenmez.
+      {
+        locationWhenInUsePermission: tr.permissions.location,
+        locationAlwaysAndWhenInUsePermission: false,
+        locationAlwaysPermission: false,
+        motionUsagePermission: false,
+        isIosBackgroundLocationEnabled: false,
+        isAndroidBackgroundLocationEnabled: false,
+        isAndroidForegroundServiceEnabled: false,
+      },
+    ],
+    [
+      'react-native-maps',
+      // iOS'ta Apple Maps (anahtar gerekmez). Android'de Google Maps anahtarı Android testinden önce
+      // EAS ortam değişkeni olarak girilir; yoksa Android'de harita boş görünür.
+      { androidGoogleMapsApiKey: process.env.GOOGLE_MAPS_ANDROID_API_KEY },
+    ],
+    [
       'expo-splash-screen',
       {
         backgroundColor: palette.light.court,

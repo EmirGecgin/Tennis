@@ -129,7 +129,8 @@
     }
   },
   "permissions": {
-    "photos": "Profil fotoğrafını seçebilmen için fotoğraflarına erişmemiz gerekiyor."
+    "photos": "Profil fotoğrafını seçebilmen için fotoğraflarına erişmemiz gerekiyor.",
+    "location": "Yakınındaki kortları göstermek için konumunu kullanıyoruz. Konumun kaydedilmez."
   },
   "common": {
     "back": "Geri",
