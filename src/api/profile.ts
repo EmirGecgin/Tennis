@@ -12,7 +12,7 @@ const BUCKET = 'avatars';
  * Profilin bütün kolonları açıkça yazılır (`*` değil): tablo herkese okunur olduğu için yeni
  * eklenen bir kolon fark edilmeden ekranlara ve önbelleğe akmasın.
  */
-const PROFILE_COLUMNS =
+export const PROFILE_COLUMNS =
   'id, full_name, avatar_url, bio, city, district, self_level, elo, trust_score, plays_singles, plays_doubles, availability, role, is_supporter, last_active_at, created_at, updated_at';
 const AVATAR_SIZE = 512;
 

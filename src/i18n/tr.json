@@ -436,5 +436,53 @@
       "websiteInvalid": "Geçerli bir https adresi yaz.",
       "noteLong": "Not en fazla 500 karakter olabilir."
     }
+  },
+  "discover": {
+    "title": "Keşfet",
+    "summary": "{{city}} · {{count}} oyuncu",
+    "tonight": "Bu akşam boş olanlar",
+    "bestMatch": "Sana en uygun",
+    "viewProfile": "Profili gör",
+    "common": "Ortak: {{slots}}",
+    "commonMore": "+{{count}}",
+    "noCommon": "Ortak boş zaman yok",
+    "activity": {
+      "today": "Bugün aktif",
+      "week": "Bu hafta aktif"
+    },
+    "filters": "Filtreler",
+    "filtersA11y": "Filtreler, {{count}} seçili",
+    "filter": {
+      "level": "Seviye",
+      "play": "Oyun türü",
+      "playAny": "Hepsi",
+      "days": "Günler",
+      "slots": "Saat dilimi",
+      "district": "İlçe",
+      "clear": "Temizle",
+      "show": "{{count}} oyuncuyu göster"
+    },
+    "empty": {
+      "city": {
+        "title": "Burada henüz kimse yok",
+        "description": "{{city}} için oyuncular yolda. Arkadaşlarını getir, kortta görüşelim."
+      },
+      "filtered": {
+        "title": "Bu filtrelere uyan oyuncu yok",
+        "description": "Seviye ya da gün seçimini biraz gevşet.",
+        "action": "Filtreleri temizle"
+      }
+    },
+    "error": {
+      "title": "Oyuncular yüklenemedi",
+      "description": "Bağlantını kontrol edip tekrar dene."
+    }
+  },
+  "player": {
+    "commonTitle": "Ortak boş zamanınız",
+    "notFound": {
+      "title": "Oyuncu bulunamadı",
+      "description": "Hesabını kapatmış ya da artık görünmüyor olabilir."
+    }
   }
 }

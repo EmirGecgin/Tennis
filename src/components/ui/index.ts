@@ -8,6 +8,7 @@ export * from './coach-card';
 export * from './code-input';
 export * from './court-lines';
 export * from './empty-state';
+export * from './filter-button';
 export * from './icon';
 export * from './input';
 export * from './level-badge';
