@@ -34,6 +34,24 @@ export function matchesFilters(court: CourtSummary, filters: CourtFilters): bool
   return true;
 }
 
+/** Kullanıcı şehrin kortlarına bundan uzaksa konumu sıralamada kullanılmaz. */
+export const NEARBY_LIMIT_KM = 100;
+
+/**
+ * Konum yalnızca şehirdeki en yakın kort makul uzaklıktaysa anlamlıdır; kullanıcı başka
+ * şehirdeyse "10.000 km" gibi uzaklıklar göstermek yerine `null` döner.
+ */
+export function relevantOrigin(
+  courts: readonly CourtSummary[],
+  origin: Coordinates | null,
+): Coordinates | null {
+  if (!origin || courts.length === 0) return null;
+  const nearest = Math.min(
+    ...courts.map((court) => distanceKm(origin, { latitude: court.lat, longitude: court.lng })),
+  );
+  return nearest <= NEARBY_LIMIT_KM ? origin : null;
+}
+
 export type RankedCourt = CourtSummary & {
   distanceKm: number | null;
   /** Pin ve öne çıkan kartta gösterilecek zemin: filtrelenen zemin varsa o, yoksa ilki. */

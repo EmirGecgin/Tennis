@@ -9,7 +9,10 @@ import { haptics } from '@/lib/haptics';
 import { cn } from '@/lib/utils';
 
 /** "Kapalı", "Açık" ya da "Açık ve kapalı". */
-export function settingLabel(court: RankedCourt, t: TFunction): string {
+export function settingLabel(
+  court: Pick<RankedCourt, 'has_indoor' | 'has_outdoor'>,
+  t: TFunction,
+): string {
   if (court.has_indoor && court.has_outdoor) return t('courts.indoorOutdoor');
   return court.has_indoor ? t('courts.indoor') : t('courts.outdoor');
 }

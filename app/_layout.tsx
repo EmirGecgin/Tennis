@@ -56,6 +56,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="profile/edit" />
           <Stack.Screen name="settings" />
+          <Stack.Screen name="court/[id]" />
         </Stack.Protected>
         <Stack.Screen name="auth/callback" />
         <Stack.Screen name="legal/privacy" />

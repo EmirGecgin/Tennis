@@ -376,7 +376,26 @@
       "denied": "Konum izni kapalı, kortları ilçeye göre sıralıyoruz.",
       "openSettings": "Ayarları aç",
       "servicesOff": "Telefonun konum servisi kapalı.",
-      "unavailable": "Konumun şu an alınamadı."
+      "unavailable": "Konumun şu an alınamadı.",
+      "outsideCity": "{{city}} dışındasın gibi görünüyor, kortları ilçeye göre sıralıyoruz."
     }
+  },
+  "courtDetail": {
+    "directions": "Yol tarifi",
+    "call": "Ara",
+    "website": "Web sitesi",
+    "address": "Adres",
+    "surfaces": "Zemin",
+    "setting": "Açık / kapalı",
+    "courtCount": "Kort sayısı",
+    "contact": "İletişim",
+    "pendingNote": "Bu kort senin önerin. İnceleyip onaylayınca herkes görecek.",
+    "photoA11y": "{{name}} fotoğrafı, {{index}} / {{total}}",
+    "photoCounter": "{{index}} / {{total}}",
+    "notFound": {
+      "title": "Kort bulunamadı",
+      "description": "Kaldırılmış ya da henüz onaylanmamış olabilir."
+    },
+    "openError": "Bağlantı açılamadı."
   }
 }

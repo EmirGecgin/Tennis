@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 
 import CourtsScreen from '@/../app/(tabs)/courts';
 import { useCourts } from '@/hooks/use-courts';
@@ -10,11 +11,13 @@ import {
   courtDistricts,
   EMPTY_FILTERS,
   rankCourts,
+  relevantOrigin,
   toggle,
 } from '@/lib/court-filters';
 import { cityRegion, distanceKm, formatDistance, regionForPoints } from '@/lib/geo';
 import type { CourtSummary } from '@/types/domain';
 
+jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn() } }));
 jest.mock('@/hooks/use-session', () => ({ useUser: () => ({ id: 'kullanici' }) }));
 jest.mock('@/hooks/use-profile', () => ({ useProfile: () => ({ data: { city: 'İstanbul' } }) }));
 jest.mock('@/hooks/use-districts', () => ({
@@ -133,6 +136,14 @@ describe('kort filtreleri', () => {
     expect(district.map((c) => c.id)).toEqual(['k']);
   });
 
+  it('şehir dışındaki konum yok sayılır', () => {
+    const cupertino = { latitude: 37.33, longitude: -122.03 };
+    expect(relevantOrigin(all, cupertino)).toBeNull();
+    const nearby = { latitude: 40.99, longitude: 29.03 };
+    expect(relevantOrigin(all, nearby)).toEqual(nearby);
+    expect(relevantOrigin([], nearby)).toBeNull();
+  });
+
   it('pin rengi filtrelenen zemini öne alır', () => {
     const plain = rankCourts([besiktas], EMPTY_FILTERS, null);
     expect(plain[0]?.primarySurface).toBe('hard');
@@ -198,6 +209,8 @@ describe('Kortlar ekranı', () => {
     expect(screen.getByText('ÖRNEK Beşiktaş')).toBeTruthy();
     expect(screen.getByText('ÖRNEK Kadıköy')).toBeTruthy();
     expect(screen.queryByLabelText('Kort haritası')).toBeNull();
+    await fireEvent.press(screen.getByText('ÖRNEK Kadıköy'));
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/court/[id]', params: { id: 'k' } });
   });
 
   it('"Bana yakın" konum izni ister; red edilince uyarı gösterir', async () => {

@@ -18,3 +18,18 @@ export async function listCourts(city: string): Promise<CourtSummary[]> {
   if (error) throw error;
   return data;
 }
+
+/** Tek kort; yoksa ya da kullanıcı göremiyorsa (başkasının önerisi) `null`. */
+export async function getCourt(id: string): Promise<CourtSummary | null> {
+  const { data, error } = await getSupabase()
+    .from('courts')
+    .select(SUMMARY_COLUMNS)
+    .eq('id', id)
+    .maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+export function getCourtPhotoUrl(path: string): string {
+  return getSupabase().storage.from('court-photos').getPublicUrl(path).data.publicUrl;
+}

@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { LocateFixed, X } from 'lucide-react-native';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -33,6 +34,7 @@ import {
   courtDistricts,
   EMPTY_FILTERS,
   rankCourts,
+  relevantOrigin,
   type CourtFilters,
 } from '@/lib/court-filters';
 import { cityRegion, nearbyRegion, regionForPoints } from '@/lib/geo';
@@ -62,27 +64,34 @@ export default function CourtsScreen() {
   const sheetRef = React.useRef<CourtFilterSheetHandle>(null);
 
   const courts = React.useMemo(() => courtsQuery.data ?? [], [courtsQuery.data]);
-  const ranked = React.useMemo(
-    () => rankCourts(courts, filters, location.coords),
-    [courts, filters, location.coords],
+  const origin = React.useMemo(
+    () => relevantOrigin(courts, location.coords),
+    [courts, location.coords],
   );
+  const ranked = React.useMemo(
+    () => rankCourts(courts, filters, origin),
+    [courts, filters, origin],
+  );
+  const outsideCity = Boolean(location.coords) && !origin && courts.length > 0;
   const cities = React.useMemo(() => listCities(allDistricts ?? []), [allDistricts]);
   const districtOptions = React.useMemo(() => courtDistricts(courts), [courts]);
 
   const region = React.useMemo(() => {
-    if (focusOnMe && location.coords) return nearbyRegion(location.coords);
+    if (focusOnMe && origin) return nearbyRegion(origin);
     return (
       regionForPoints(ranked.map((court) => ({ latitude: court.lat, longitude: court.lng }))) ??
       cityRegion(city ?? '')
     );
-  }, [focusOnMe, location.coords, ranked, city]);
+  }, [focusOnMe, origin, ranked, city]);
 
   const selected = ranked.find((court) => court.id === selectedId) ?? null;
+
+  const openCourt = (id: string) => router.push({ pathname: '/court/[id]', params: { id } });
 
   const nearMe = async () => {
     setAskedForLocation(true);
     const coords = await location.request();
-    if (coords) setFocusOnMe(true);
+    if (coords && relevantOrigin(courts, coords)) setFocusOnMe(true);
   };
 
   const applyFilters = (nextCity: string, next: CourtFilters) => {
@@ -102,19 +111,20 @@ export default function CourtsScreen() {
     }
     if (location.problem)
       return { text: t(`courts.location.${location.problem}`), settings: false };
+    if (outsideCity) return { text: t('courts.location.outsideCity', { city }), settings: false };
     return null;
   })();
 
   const nearMeChip = (
     <Chip
       label={t('courts.nearMe')}
-      selected={focusOnMe && Boolean(location.coords)}
+      selected={focusOnMe && Boolean(origin)}
       disabled={location.locating}
       leading={
         <Icon
           as={LocateFixed}
           size={18}
-          className={focusOnMe && location.coords ? 'text-on-primary' : 'text-text'}
+          className={focusOnMe && origin ? 'text-on-primary' : 'text-text'}
         />
       }
       onPress={nearMe}
@@ -176,7 +186,11 @@ export default function CourtsScreen() {
             {selected ? (
               <Card padded={false} className="flex-row items-center pl-4">
                 <View className="flex-1">
-                  <CourtRow court={selected} divider={false} />
+                  <CourtRow
+                    court={selected}
+                    divider={false}
+                    onPress={() => openCourt(selected.id)}
+                  />
                 </View>
                 <PressableScale
                   accessibilityRole="button"
@@ -203,11 +217,15 @@ export default function CourtsScreen() {
         ListHeaderComponent={
           <View className="gap-4 pb-2">
             <View className="items-start">{nearMeChip}</View>
-            {first ? <CourtFeatureCard court={first} /> : null}
+            {first ? <CourtFeatureCard court={first} onPress={() => openCourt(first.id)} /> : null}
           </View>
         }
         renderItem={({ item, index }) => (
-          <CourtRow court={item} divider={index < rest.length - 1} />
+          <CourtRow
+            court={item}
+            divider={index < rest.length - 1}
+            onPress={() => openCourt(item.id)}
+          />
         )}
       />
     );
