@@ -10,6 +10,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import type { ColorValue } from 'react-native';
 
+import { useConversations } from '@/hooks/use-chat';
 import { useRequests } from '@/hooks/use-requests';
 import { useUser } from '@/hooks/use-session';
 import { groupRequests } from '@/lib/request-groups';
@@ -25,8 +26,11 @@ export default function TabsLayout() {
   const colors = useThemeColors();
   const user = useUser();
   const requests = useRequests(Boolean(user));
-  // Rozet: yanıt bekleyen gelen teklifler.
+  // Rozet: yanıt bekleyen gelen teklifler ve okunmamış mesajlar.
+  const conversations = useConversations(Boolean(user));
   const incoming = groupRequests(requests.data ?? [], user?.id ?? '').incoming.length;
+  const unread = (conversations.data ?? []).reduce((sum, c) => sum + c.unread_count, 0);
+  const badge = incoming + unread;
 
   return (
     <Tabs
@@ -51,7 +55,7 @@ export default function TabsLayout() {
         options={{
           title: t('tabs.matches'),
           tabBarIcon: tabIcon(Handshake),
-          tabBarBadge: incoming > 0 ? incoming : undefined,
+          tabBarBadge: badge > 0 ? badge : undefined,
           tabBarBadgeStyle: { backgroundColor: colors.accent, color: colors.onAccent },
         }}
       />

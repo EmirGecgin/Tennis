@@ -129,7 +129,7 @@
     }
   },
   "permissions": {
-    "photos": "Profil fotoğrafını seçebilmen için fotoğraflarına erişmemiz gerekiyor.",
+    "photos": "Profil fotoğrafını ve sohbette paylaşacağın fotoğrafları seçebilmen için fotoğraflarına erişmemiz gerekiyor.",
     "location": "Yakınındaki kortları göstermek için konumunu kullanıyoruz. Konumun kaydedilmez."
   },
   "common": {
@@ -613,5 +613,35 @@
       "title": "Teklifler yüklenemedi",
       "description": "Bağlantını kontrol edip tekrar dene."
     }
+  },
+  "chat": {
+    "system": {
+      "request_accepted": "Teklif kabul edildi. Kortta görüşürüz!"
+    },
+    "photo": "Fotoğraf",
+    "photoA11y": "Gönderilen fotoğraf",
+    "you": "Sen: {{text}}",
+    "unreadA11y": "{{count}} okunmamış mesaj",
+    "placeholder": "Mesaj yaz",
+    "send": "Gönder",
+    "attach": "Fotoğraf ekle",
+    "read": "Okundu",
+    "sent": "Gönderildi",
+    "matchAt": "Maç: {{time}}",
+    "loadOlder": "Önceki mesajlar",
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "blocked": "Bu sohbete artık mesaj gönderilemiyor.",
+    "error": {
+      "rateLimit": "Çok hızlı yazıyorsun, biraz bekle.",
+      "blocked": "Bu sohbete artık mesaj gönderilemiyor.",
+      "unknown": "Mesaj gönderilemedi. Tekrar dene.",
+      "photo": "Fotoğraf açılamadı."
+    },
+    "notFound": {
+      "title": "Sohbet bulunamadı",
+      "description": "Kaldırılmış ya da artık görünmüyor olabilir."
+    },
+    "goToChat": "Sohbete git"
   }
 }

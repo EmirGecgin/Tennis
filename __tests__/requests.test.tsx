@@ -27,6 +27,11 @@ jest.mock('@/hooks/use-requests', () => ({
   useRespondToRequest: jest.fn(),
 }));
 jest.mock('@/api/requests', () => ({ RequestError: class extends Error {} }));
+jest.mock('@/hooks/use-chat', () => ({
+  useConversationIdForRequest: () => ({ data: 'c1' }),
+  useConversations: () => ({ data: [], isPending: false, isError: false }),
+  useConversationsRealtime: jest.fn(),
+}));
 
 // 2026-12-02 Çarşamba, İstanbul 10:00.
 const now = new Date('2026-12-02T07:00:00Z');
@@ -262,5 +267,7 @@ describe('Teklif detayı', () => {
     await render(<RequestDetailScreen />, { wrapper });
     expect(screen.getByText('Maç saati')).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Kabul et' })).toBeNull();
+    await fireEvent.press(screen.getByRole('button', { name: 'Sohbete git' }));
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/chat/[id]', params: { id: 'c1' } });
   });
 });

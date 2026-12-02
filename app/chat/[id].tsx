@@ -1,0 +1,150 @@
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import * as React from 'react';
+import { useTranslation } from 'react-i18next';
+import { AppState, FlatList, View } from 'react-native';
+
+import { MessageError } from '@/api/chat';
+import { Composer } from '@/components/chat/composer';
+import { MessageBubble } from '@/components/chat/message-bubble';
+import { formatProposedTime } from '@/components/requests/format';
+import { Screen } from '@/components/system/screen';
+import { ScreenHeader } from '@/components/system/screen-header';
+import { Button, EmptyState, Skeleton, Text } from '@/components/ui';
+import {
+  useChatRealtime,
+  useConversation,
+  useConversations,
+  useMarkRead,
+  useMessages,
+  useSendMessage,
+} from '@/hooks/use-chat';
+import { useUser } from '@/hooks/use-session';
+
+export default function ChatScreen() {
+  const { t } = useTranslation();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const user = useUser();
+  const me = user?.id;
+  const conversation = useConversation(id);
+  const conversations = useConversations();
+  const messages = useMessages(id);
+  const send = useSendMessage(id ?? '');
+  const markRead = useMarkRead(id, me);
+
+  useChatRealtime(id, markRead);
+  // Ekran öndeyken ve uygulama öne gelince okundu sayılır.
+  useFocusEffect(markRead);
+  React.useEffect(() => {
+    const subscription = AppState.addEventListener('change', (status) => {
+      if (status === 'active') markRead();
+    });
+    return () => subscription.remove();
+  }, [markRead]);
+
+  const summary = conversations.data?.find((item) => item.conversation_id === id);
+  const name = summary?.other?.full_name ?? t('request.detail.hiddenPerson');
+  const header = <ScreenHeader title={name} onBack={() => router.back()} />;
+
+  if (conversation.isPending || messages.isPending) {
+    return (
+      <Screen header={header}>
+        <View className="gap-3" testID="chat-loading">
+          <Skeleton className="h-12 w-2/3" />
+          <Skeleton className="h-12 w-1/2 self-end" />
+        </View>
+      </Screen>
+    );
+  }
+  if (!conversation.data) {
+    return (
+      <Screen header={header}>
+        <EmptyState
+          title={t('chat.notFound.title')}
+          description={t('chat.notFound.description')}
+          action={{ label: t('common.back'), variant: 'outline', onPress: () => router.back() }}
+        />
+      </Screen>
+    );
+  }
+
+  const items = messages.data?.pages.flat() ?? [];
+  const other = conversation.data.members.find((member) => member.user_id !== me);
+  const otherReadAt = other ? Date.parse(other.last_read_at) : 0;
+  // Okundu bilgisi yalnızca son gönderdiğim mesajın altında.
+  const lastMine = items.find((item) => item.sender_id === me && !item.is_system);
+  const request = conversation.data.request;
+  const blocked =
+    Boolean(summary?.is_blocked) ||
+    (send.error instanceof MessageError && send.error.reason === 'blocked');
+
+  const sendError =
+    send.error instanceof MessageError
+      ? t(`chat.error.${send.error.reason}`)
+      : send.error
+        ? t('chat.error.unknown')
+        : null;
+
+  return (
+    <Screen
+      header={header}
+      className="gap-3"
+      style={{ paddingTop: 8, paddingBottom: 0 }}
+      footer={
+        blocked ? (
+          <Text variant="caption" className="text-center">
+            {t('chat.blocked')}
+          </Text>
+        ) : (
+          <Composer
+            sending={send.isPending}
+            error={sendError}
+            onSend={(content) => send.mutateAsync(content)}
+          />
+        )
+      }
+    >
+      {request?.accepted_time ? (
+        <View className="flex-row items-center justify-between gap-3 rounded-card bg-court px-4 py-3">
+          <Text variant="bodyStrong" className="flex-1 text-on-court" numberOfLines={1}>
+            {t('chat.matchAt', { time: formatProposedTime(request.accepted_time, t) })}
+          </Text>
+          {request.court ? (
+            <Button
+              size="sm"
+              variant="secondary"
+              label={request.court.name}
+              onPress={() =>
+                router.push({ pathname: '/court/[id]', params: { id: request.court!.id } })
+              }
+            />
+          ) : null}
+        </View>
+      ) : null}
+      <FlatList
+        inverted
+        className="-mx-5 flex-1"
+        contentContainerClassName="px-5 py-2"
+        data={items}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <MessageBubble
+            message={item}
+            mine={item.sender_id === me}
+            receipt={
+              item.id === lastMine?.id
+                ? otherReadAt >= Date.parse(item.created_at)
+                  ? 'read'
+                  : 'sent'
+                : undefined
+            }
+          />
+        )}
+        onEndReached={() => {
+          if (messages.hasNextPage && !messages.isFetchingNextPage) void messages.fetchNextPage();
+        }}
+        onEndReachedThreshold={0.3}
+        keyboardShouldPersistTaps="handled"
+      />
+    </Screen>
+  );
+}

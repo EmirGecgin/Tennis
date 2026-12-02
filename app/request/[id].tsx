@@ -19,6 +19,7 @@ import {
   Text,
 } from '@/components/ui';
 import { useAvatarUrl } from '@/hooks/use-avatar-url';
+import { useConversationIdForRequest } from '@/hooks/use-chat';
 import { useRequest, useRespondToRequest } from '@/hooks/use-requests';
 import { useUser } from '@/hooks/use-session';
 import { haptics } from '@/lib/haptics';
@@ -40,6 +41,7 @@ export default function RequestDetailScreen() {
   const me = user?.id ?? '';
   const { data: request, isPending, isError, refetch } = useRequest(id);
   const respond = useRespondToRequest();
+  const chatId = useConversationIdForRequest(id, request?.status === 'accepted');
   const [chosen, setChosen] = React.useState<string | null>(null);
 
   const header = <ScreenHeader title={t('request.detail.title')} onBack={() => router.back()} />;
@@ -103,11 +105,27 @@ export default function RequestDetailScreen() {
         action,
         chosenTime: action === 'accept' ? (chosen ?? undefined) : undefined,
       },
-      { onSuccess: () => (action === 'accept' ? haptics.success() : haptics.tap()) },
+      {
+        onSuccess: (conversation) => {
+          if (action !== 'accept') return haptics.tap();
+          haptics.success();
+          if (conversation) openChat(conversation);
+        },
+      },
     );
 
+  const openChat = (conversation: string) =>
+    router.push({ pathname: '/chat/[id]', params: { id: conversation } });
+
   const footer =
-    canAccept || canCancel ? (
+    status === 'accepted' && chatId.data ? (
+      <Button
+        variant="accent"
+        size="lg"
+        label={t('chat.goToChat')}
+        onPress={() => openChat(chatId.data as string)}
+      />
+    ) : canAccept || canCancel ? (
       <>
         {failure ? (
           <Text variant="caption" accessibilityLiveRegion="polite" className="text-danger">

@@ -400,8 +400,9 @@ create trigger blocks_after_change
 
 revoke execute on function public.blocks_after_change() from public, anon, authenticated;
 
--- Realtime: yeni mesaj ve teklif değişiklikleri anında gelsin (RLS'ye tabi).
-alter publication supabase_realtime add table public.messages, public.match_requests;
+-- Realtime: yeni mesaj, okundu bilgisi ve teklif değişiklikleri anında gelsin (RLS'ye tabi).
+alter publication supabase_realtime
+  add table public.messages, public.conversation_members, public.match_requests;
 
 -- Mesaj fotoğrafları -----------------------------------------------------------
 

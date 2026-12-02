@@ -2,9 +2,10 @@ import { router, useIsFocused } from 'expo-router';
 import { Plus } from 'lucide-react-native';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import { SectionList, View } from 'react-native';
+import { FlatList, SectionList, View } from 'react-native';
 
 import type { MatchRequest } from '@/api/requests';
+import { ConversationRow } from '@/components/chat/conversation-row';
 import { RequestCard } from '@/components/requests/request-card';
 import { Screen } from '@/components/system/screen';
 import {
@@ -15,6 +16,7 @@ import {
   Skeleton,
   Text,
 } from '@/components/ui';
+import { useConversations, useConversationsRealtime } from '@/hooks/use-chat';
 import { useRequests, useRequestsRealtime } from '@/hooks/use-requests';
 import { useUser } from '@/hooks/use-session';
 import { groupRequests } from '@/lib/request-groups';
@@ -27,7 +29,9 @@ export default function MatchesScreen() {
   const focused = useIsFocused();
   const [segment, setSegment] = React.useState<Segment>('requests');
   const requests = useRequests();
+  const conversations = useConversations();
   useRequestsRealtime(focused);
+  useConversationsRealtime(focused);
 
   const groups = React.useMemo(
     () => groupRequests(requests.data ?? [], user?.id ?? ''),
@@ -44,14 +48,52 @@ export default function MatchesScreen() {
     .filter((section) => section.data.length > 0)
     .map((section) => ({ ...section, data: [...section.data] as MatchRequest[] }));
 
+  const unreadChats = (conversations.data ?? []).reduce((sum, c) => sum + c.unread_count, 0);
   const openRequest = (id: string) => router.push({ pathname: '/request/[id]', params: { id } });
 
   const body = (() => {
     if (segment === 'chats') {
+      if (conversations.isPending) {
+        return (
+          <View className="gap-3" testID="chats-loading">
+            <Skeleton className="h-16" />
+            <Skeleton className="h-16" />
+          </View>
+        );
+      }
+      if (conversations.isError) {
+        return (
+          <EmptyState
+            title={t('matches.error.title')}
+            description={t('matches.error.description')}
+            action={{ label: t('common.retry'), onPress: () => void conversations.refetch() }}
+          />
+        );
+      }
+      if (!conversations.data?.length) {
+        return (
+          <EmptyState
+            title={t('matches.chatsEmpty.title')}
+            description={t('matches.chatsEmpty.description')}
+          />
+        );
+      }
       return (
-        <EmptyState
-          title={t('matches.chatsEmpty.title')}
-          description={t('matches.chatsEmpty.description')}
+        <FlatList
+          className="-mx-5"
+          contentContainerClassName="px-5 pb-6"
+          data={conversations.data}
+          keyExtractor={(item) => item.conversation_id}
+          renderItem={({ item }) => (
+            <ConversationRow
+              conversation={item}
+              onPress={() =>
+                router.push({ pathname: '/chat/[id]', params: { id: item.conversation_id } })
+              }
+            />
+          )}
+          refreshing={conversations.isRefetching}
+          onRefresh={() => void conversations.refetch()}
         />
       );
     }
@@ -124,7 +166,13 @@ export default function MatchesScreen() {
       <SegmentedControl
         segments={[
           { value: 'requests', label: t('matches.segment.requests') },
-          { value: 'chats', label: t('matches.segment.chats') },
+          {
+            value: 'chats',
+            label:
+              unreadChats > 0
+                ? `${t('matches.segment.chats')} (${unreadChats})`
+                : t('matches.segment.chats'),
+          },
         ]}
         value={segment}
         onChange={setSegment}

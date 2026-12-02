@@ -1,6 +1,6 @@
 import { getSupabase } from '@/lib/supabase';
 
-type Table = 'match_requests' | 'messages';
+type Table = 'match_requests' | 'messages' | 'conversation_members';
 
 /**
  * Tablodaki değişiklikleri dinler; RLS'ye tabidir (yalnızca görebildiğin satırlar gelir).
@@ -9,7 +9,9 @@ type Table = 'match_requests' | 'messages';
 export function subscribeToTable(
   table: Table,
   onChange: () => void,
-  options: { channel: string; filter?: string; event?: 'INSERT' | '*' } = { channel: table },
+  options: { channel: string; filter?: string; event?: 'INSERT' | 'UPDATE' | '*' } = {
+    channel: table,
+  },
 ): () => void {
   const supabase = getSupabase();
   // Ad her abonelikte benzersiz: aynı adlı kanal kapanırken yeniden açılırsa (ör. efekt iki
