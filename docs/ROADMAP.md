@@ -483,7 +483,7 @@ Ayrıntılı plan: [docs/plans/faz-3.md](plans/faz-3.md)
 | Faz 1 — Giriş & profil | ✅ Tamamlandı (Apple girişi, bulutta SMTP ve metin onayı açık) |
 | Faz 2 — Kort haritası | ✅ Tamamlandı (gerçek kort verisi ve Android harita anahtarı açık) |
 | Faz 3 — Eşleşme & mesaj | ✅ Tamamlandı (push bildirimleri ve admin şikâyet ekranı Faz 6'da) |
-| Faz 4 — Maç, Elo, skor kartı | ⏳ Sıradaki |
+| Faz 4 — Maç, Elo, skor kartı | 🔄 Devam ediyor ([plan](plans/faz-4.md)) |
 | Faz 5 — Hocalar | ⬜ |
 | Faz 6 — Bildirim, moderasyon, MVP | ⬜ |
 | Faz 7 — Para kazanma | ⬜ |
@@ -533,3 +533,4 @@ Ayrıntılı plan: [docs/plans/faz-3.md](plans/faz-3.md)
 - **2026-12-02:** Keşfet sırası: Elo farkı 100'lük dilimlerle karşılaştırılır, aynı dilimde ortak müsaitlik ve son aktiflik öne geçer; büyük kartın başlığı bu yüzden "Sana en uygun". Son aktiflik İstanbul gün başına yuvarlanır.
 - **2026-12-02:** Mesajlar silinmez ve düzenlenmez (şikâyet kanıtı). Engellenenlerin adı yalnızca engelleyene `my_blocked_users()` ile gösterilir. Kullanıcıya özel bilgi veren yardımcı fonksiyonlar yalnızca çağıranın kendi ilişkisini söyler.
 - **2026-12-02:** Faz 3 tamamlandı; migration'lar (`profile_private`, `blocks_reports`, `match_requests`, `conversations`, `conversation_has_block_member_only`) buluta uygulandı.
+- **2026-12-02:** Faz 4 planı onaylandı ([plans/faz-4.md](plans/faz-4.md)). Teklif kabul anında `matches` satırı oluşur. Elo'yu yalnızca tekler etkiler; çiftlere 4. kişi ve antrenman kayda geçer, tamamlanınca güven +2. En iyi 3 set, 6–6'da 7'lik tiebreak, 3. set yerine 10'luk maç tiebreak'i seçilebilir; "Yarım kaldı" Elo'ya girmez. Skoru ilk giren girer, karşı taraf onaylar ya da nedenle itiraz eder; 72 saatte otomatik onay. Gelmeme 72 saat içinde itiraz edilmezse −15. Hiç sonuç girilmeyen maç 7 gün sonra cezasız iptal. Instagram Stories'e doğrudan paylaşım yok, sistem paylaşımı var. Yeni paketler: `react-native-view-shot`, `expo-sharing`, `lottie-react-native` (yeni EAS build). `matches`'e `type`, `submitted_at`, `cancelled_by`, `cancelled_at`, `dispute_reason` eklendi. Başkasının profilinde W/L ve son 10 maç görünür, Elo grafiği yalnızca sahibine.
