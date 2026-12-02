@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { getPlayer, listPlayers } from '@/api/players';
+import { getPlayer, getPlayersByIds, listPlayers } from '@/api/players';
 import type { ProfileRow } from '@/types/domain';
 
 export const playersKey = (city: string) => ['players', city] as const;
@@ -28,5 +28,17 @@ export function usePlayer(id: string | undefined) {
         .getQueriesData<ProfileRow[]>({ queryKey: ['players'] })
         .flatMap(([, players]) => players ?? [])
         .find((player) => player.id === id),
+  });
+}
+
+/** Birden çok oyuncu, kimliğe göre sözlük olarak (maç geçmişindeki rakip adları için). */
+export function usePlayersByIds(ids: readonly string[]) {
+  const sorted = [...new Set(ids)].sort();
+  return useQuery({
+    queryKey: ['players-by-id', ...sorted],
+    queryFn: () => getPlayersByIds(sorted),
+    enabled: sorted.length > 0,
+    staleTime: 5 * 60 * 1000,
+    select: (players) => new Map(players.map((player) => [player.id, player])),
   });
 }

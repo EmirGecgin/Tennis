@@ -5,8 +5,14 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import MatchDetailScreen from '@/../app/match/[id]/index';
 import MatchScoreScreen from '@/../app/match/[id]/score';
+import { MatchRecord } from '@/components/matches/match-record';
 import type { Match } from '@/api/matches';
-import { useMatch, useRespondToResult, useSubmitResult } from '@/hooks/use-matches';
+import {
+  useMatch,
+  useMyEloHistory,
+  useRespondToResult,
+  useSubmitResult,
+} from '@/hooks/use-matches';
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), back: jest.fn(), replace: jest.fn() },
@@ -15,13 +21,37 @@ jest.mock('expo-router', () => ({
 jest.mock('@/hooks/use-session', () => ({ useUser: () => ({ id: 'me' }) }));
 jest.mock('@/hooks/use-avatar-url', () => ({ useAvatarUrl: () => null }));
 jest.mock('@/hooks/use-chat', () => ({ useConversationIdForRequest: () => ({ data: null }) }));
+jest.mock('@/hooks/use-players', () => ({
+  usePlayersByIds: () => ({
+    data: new Map([['other', { id: 'other', full_name: 'Deniz Kaplan' }]]),
+  }),
+}));
 jest.mock('@/api/matches', () => ({ MatchError: class extends Error {} }));
 
 const mutation = () => ({ mutate: jest.fn(), reset: jest.fn(), isPending: false, error: null });
 jest.mock('@/hooks/use-matches', () => ({
   useMatch: jest.fn(),
   useMatchesRealtime: jest.fn(),
-  useMyEloHistory: () => ({ data: [] }),
+  useMyEloHistory: jest.fn(() => ({ data: [] })),
+  usePlayerStats: () => ({ data: { wins: 3, losses: 2, played: 6 }, isPending: false }),
+  useRecentMatches: () => ({
+    data: [
+      {
+        match_id: 'r1',
+        played_at: '2026-11-24T17:00:00Z',
+        type: 'singles',
+        opponent_id: 'other',
+        score: [
+          { a: 6, b: 4 },
+          { a: 6, b: 3 },
+        ],
+        unfinished: false,
+        won: true,
+      },
+    ],
+    isPending: false,
+    isError: false,
+  }),
   useSubmitResult: jest.fn(),
   useRespondToResult: jest.fn(),
   useReportNoShow: () => mutation(),
@@ -176,5 +206,29 @@ describe('maç detayı', () => {
       .mockReturnValue(mutation() as unknown as ReturnType<typeof useSubmitResult>);
     await render(<MatchScoreScreen />, { wrapper });
     expect(screen.getByText('Maç bulunamadı')).toBeTruthy();
+  });
+});
+
+describe('profildeki maç özeti', () => {
+  it('başkasının profilinde istatistik ve son maçlar var, Elo grafiği yok', async () => {
+    await render(<MatchRecord userId="other" />, { wrapper });
+    expect(screen.getByText('Galibiyet')).toBeTruthy();
+    expect(
+      screen.getByText('Galibiyet ve mağlubiyet yalnızca tekler maçlarından sayılır.'),
+    ).toBeTruthy();
+    expect(screen.getByText('Deniz Kaplan')).toBeTruthy();
+    expect(screen.getByText('6-4 6-3')).toBeTruthy();
+    expect(screen.queryByText('Elo')).toBeNull();
+  });
+
+  it('kendi profilinde Elo grafiği çizilir', async () => {
+    jest.mocked(useMyEloHistory).mockReturnValue({
+      data: [
+        { match_id: 'r1', elo_before: 1200, elo_after: 1220, created_at: '2026-11-24T18:00:00Z' },
+      ],
+      isPending: false,
+    } as unknown as ReturnType<typeof useMyEloHistory>);
+    await render(<MatchRecord userId="me" own />, { wrapper });
+    expect(screen.getByLabelText('Elo, 1 maçta 1200 puandan 1220 puana')).toBeTruthy();
   });
 });

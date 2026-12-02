@@ -5,6 +5,7 @@ import { View } from 'react-native';
 
 import { Screen } from '@/components/system/screen';
 import { ScreenHeader } from '@/components/system/screen-header';
+import { MatchRecord } from '@/components/matches/match-record';
 import { ProfileSummary } from '@/components/profile/profile-summary';
 import { Button, Icon, PressableScale } from '@/components/ui';
 import { useProfile } from '@/hooks/use-profile';
@@ -37,7 +38,7 @@ export default function ProfileScreen() {
         />
       }
     >
-      <ProfileSummary profile={profile} />
+      <ProfileSummary profile={profile} afterBadges={<MatchRecord userId={profile.id} own />} />
       <View>
         <Button
           variant="outline"

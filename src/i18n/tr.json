@@ -818,5 +818,24 @@
       },
       "hint": "Her oyuncunun set skoruna dokun; 7-6'da tiebreak satırı açılır."
     }
+  },
+  "record": {
+    "title": "Maçlar",
+    "wins": "Galibiyet",
+    "losses": "Mağlubiyet",
+    "played": "Maç",
+    "eloTitle": "Elo",
+    "eloA11y": "Elo, {{count}} maçta {{from}} puandan {{to}} puana",
+    "eloEmpty": "İlk onaylı tekler maçından sonra Elo grafiğin burada çizilir.",
+    "recent": "Son maçlar",
+    "empty": "Henüz tamamlanmış maç yok.",
+    "emptyOwn": "Henüz tamamlanmış maçın yok. Rakip arıyorsun, top sende.",
+    "won": "G",
+    "lost": "M",
+    "wonA11y": "Kazandı",
+    "lostA11y": "Kaybetti",
+    "noScore": "Skorsuz",
+    "singlesOnly": "Galibiyet ve mağlubiyet yalnızca tekler maçlarından sayılır.",
+    "error": "Maç geçmişi yüklenemedi."
   }
 }
