@@ -19,7 +19,7 @@
 | | |
 |---|---|
 | Aktif faz | **Faz 2 tamamlandı**; sıradaki **Faz 3 — Rakip/partner bulma ve mesajlaşma** (henüz başlanmadı, onay yok) |
-| Git | Faz 2 işi `phase-2-courts` branch'inde; **`main`'e birleştirme ve push Emir'in onayını bekliyor**. `main` = `origin/main` (Faz 1 merge `195c16b`). Eski faz branch'leri GitHub'da duruyor |
+| Git | Faz 2 `main`'e birleştirildi ve pushlandı (2026-12-02); `main` = `origin/main`. Faz branch'leri (`phase-0-setup`, `phase-1-auth-profile`, `phase-2-courts`) GitHub'da duruyor, silinmedi |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör `/Users/emirgecgin/Desktop/Tennis/Tennis` |
 | Testler | `npm run check` → 127 test, tip, lint, format geçiyor; `npm run test:db` 80 (profiles 34, districts 8, courts 38); `npm run test:e2e` 8 adım; `expo-doctor` 20/20 |
 
