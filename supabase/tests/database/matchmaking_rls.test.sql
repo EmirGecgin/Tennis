@@ -23,6 +23,9 @@ values
   ('00000000-0000-0000-0000-0000000003c1', 'Can Test', 'İstanbul', 'Şişli', 'beginner', true),
   ('00000000-0000-0000-0000-0000000003d1', 'Deniz Test', 'Ankara', 'Çankaya', 'intermediate', true);
 
+-- Testler seed verisinden bağımsız olsun (işlem sonunda geri alınır).
+delete from public.match_requests;
+
 select ok(
   (select bool_and(relrowsecurity) from pg_class
    where oid in ('public.blocks'::regclass, 'public.reports'::regclass,
