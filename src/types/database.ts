@@ -1,14 +1,85 @@
 // Bu dosya `npm run db:types` ile üretildi; elle düzenleme.
+
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: '17.1';
-  };
   public: {
     Tables: {
+      courts: {
+        Row: {
+          address: string | null;
+          city: string;
+          court_count: number | null;
+          created_at: string;
+          district: string;
+          has_indoor: boolean;
+          has_outdoor: boolean;
+          id: string;
+          is_verified: boolean;
+          lat: number;
+          lng: number;
+          name: string;
+          phone: string | null;
+          photos: string[];
+          submission_note: string | null;
+          submitted_by: string | null;
+          surfaces: Database['public']['Enums']['court_surface'][];
+          updated_at: string;
+          website: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          address?: string | null;
+          city: string;
+          court_count?: number | null;
+          created_at?: string;
+          district: string;
+          has_indoor?: boolean;
+          has_outdoor?: boolean;
+          id?: string;
+          is_verified?: boolean;
+          lat: number;
+          lng: number;
+          name: string;
+          phone?: string | null;
+          photos?: string[];
+          submission_note?: string | null;
+          submitted_by?: string | null;
+          surfaces: Database['public']['Enums']['court_surface'][];
+          updated_at?: string;
+          website?: string | null;
+        };
+        Update: {
+          address?: string | null;
+          city?: string;
+          court_count?: number | null;
+          created_at?: string;
+          district?: string;
+          has_indoor?: boolean;
+          has_outdoor?: boolean;
+          id?: string;
+          is_verified?: boolean;
+          lat?: number;
+          lng?: number;
+          name?: string;
+          phone?: string | null;
+          photos?: string[];
+          submission_note?: string | null;
+          submitted_by?: string | null;
+          surfaces?: Database['public']['Enums']['court_surface'][];
+          updated_at?: string;
+          website?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'courts_district_fkey';
+            columns: ['city', 'district'];
+            isOneToOne: false;
+            referencedRelation: 'districts';
+            referencedColumns: ['city', 'name'];
+          },
+        ];
+      };
       districts: {
         Row: {
           city: string;
@@ -121,13 +192,12 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_valid_availability: { Args: { value: Json }; Returns: boolean };
-      starting_elo: {
-        Args: { level: Database['public']['Enums']['self_level'] };
-        Returns: number;
-      };
+      starting_elo: { Args: { level: Database['public']['Enums']['self_level'] }; Returns: number };
     };
     Enums: {
+      court_surface: 'hard' | 'clay' | 'grass' | 'carpet';
       self_level: 'beginner' | 'intermediate' | 'advanced' | 'pro';
       user_role: 'player' | 'coach' | 'admin';
     };
@@ -151,9 +221,7 @@ export type Tables<
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
       Row: infer R;
@@ -176,9 +244,7 @@ export type TablesInsert<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Insert: infer I;
     }
@@ -200,9 +266,7 @@ export type TablesUpdate<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Update: infer U;
     }
@@ -224,9 +288,7 @@ export type Enums<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
     : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
     ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
@@ -240,9 +302,7 @@ export type CompositeTypes<
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
     : never) = never,
-> = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
     ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
@@ -251,6 +311,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      court_surface: ['hard', 'clay', 'grass', 'carpet'],
       self_level: ['beginner', 'intermediate', 'advanced', 'pro'],
       user_role: ['player', 'coach', 'admin'],
     },
