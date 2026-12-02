@@ -8,8 +8,12 @@ jest.mock('react-native-worklets', () => jest.requireActual('react-native-workle
 jest.mock('react-native-maps', () => {
   const React = jest.requireActual<typeof import('react')>('react');
   const { View } = jest.requireActual<typeof import('react-native')>('react-native');
-  const MapView = (props: Record<string, unknown>) =>
-    React.createElement(View, { testID: 'map-view', ...props });
+  class MapView extends React.Component<Record<string, unknown>> {
+    animateToRegion = jest.fn();
+    render() {
+      return React.createElement(View, { testID: 'map-view', ...this.props });
+    }
+  }
   const Marker = (props: Record<string, unknown>) => React.createElement(View, props);
   return { __esModule: true, default: MapView, Marker, PROVIDER_DEFAULT: undefined };
 });

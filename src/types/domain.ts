@@ -9,6 +9,11 @@ export type ProfileRow = Database['public']['Tables']['profiles']['Row'];
 export type CourtSurface = Database['public']['Enums']['court_surface'];
 export type CourtRow = Database['public']['Tables']['courts']['Row'];
 export type CourtInsert = Database['public']['Tables']['courts']['Insert'];
+/** Liste ve haritada kullanılan kort bilgisi (öneri notu ve zaman damgaları hariç). */
+export type CourtSummary = Omit<
+  CourtRow,
+  'submission_note' | 'submitted_by' | 'created_at' | 'updated_at'
+>;
 
 /** `a` ve `b` setteki oyun sayıları; `tiebreak` oynandıysa tiebreak sayıları. */
 export type SetScore = {

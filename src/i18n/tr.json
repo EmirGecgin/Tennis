@@ -324,5 +324,59 @@
     "privacy": "Gizlilik politikası",
     "terms": "Kullanım şartları",
     "draft": "Bu metin henüz hazırlanıyor. Yayından önce burada yer alacak."
+  },
+  "courts": {
+    "title": "Kortlar",
+    "view": {
+      "map": "Harita",
+      "list": "Liste"
+    },
+    "nearMe": "Bana yakın",
+    "filters": "Filtreler",
+    "filtersA11y": "Filtreler, {{count}} seçili",
+    "filter": {
+      "surface": "Zemin",
+      "setting": "Açık / kapalı",
+      "settingAny": "Hepsi",
+      "city": "Şehir",
+      "district": "İlçe",
+      "clear": "Temizle",
+      "show": "{{count}} kortu göster",
+      "apply": "Uygula"
+    },
+    "indoor": "Kapalı",
+    "outdoor": "Açık",
+    "indoorOutdoor": "Açık ve kapalı",
+    "courtCount": "{{count}} kort",
+    "distance": {
+      "m": "{{value}} m",
+      "km": "{{value}} km"
+    },
+    "pending": "İnceleniyor",
+    "nearest": "En yakın kort",
+    "mapA11y": "Kort haritası",
+    "pinA11y": "{{name}}, {{district}}",
+    "closePreview": "Kapat",
+    "empty": {
+      "city": {
+        "title": "Burada henüz kort yok",
+        "description": "{{city}} kortlarını eklemeye devam ediyoruz."
+      },
+      "filtered": {
+        "title": "Bu filtrelere uyan kort yok",
+        "description": "Zemin ya da ilçe seçimini biraz gevşet.",
+        "action": "Filtreleri temizle"
+      }
+    },
+    "error": {
+      "title": "Kortlar yüklenemedi",
+      "description": "Bağlantını kontrol edip tekrar dene."
+    },
+    "location": {
+      "denied": "Konum izni kapalı, kortları ilçeye göre sıralıyoruz.",
+      "openSettings": "Ayarları aç",
+      "servicesOff": "Telefonun konum servisi kapalı.",
+      "unavailable": "Konumun şu an alınamadı."
+    }
   }
 }
