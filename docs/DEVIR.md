@@ -23,6 +23,8 @@
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör `/Users/emirgecgin/Desktop/Tennis/Tennis` |
 | Testler | `npm run check` → 165 test, tip, lint, format geçiyor; `npm run test:db` 150 (profiles 41, districts 8, courts 38, matchmaking 63); `npm run test:e2e` iki akış, 16 adım; `expo-doctor` 20/20 |
 
+**Son oturumun bıraktığı yerel durum:** Docker'da yerel Supabase açık; veritabanı Faz 3 kapanışında `db reset` ile sıfırlandı (seed: 8 kort, 10 ÖRNEK oyuncu, 1 açık ilan, Mert'in Zeynep'e bir teklifi). Simülatör "Adın ne?" onboarding ekranında, eski (silinmiş) oturumla: önce "Çıkış yap" (Tuzak 25). Metro `metro-local` ile çalışıyordu.
+
 Faz 4'e başlamadan önce: ROADMAP Bölüm 9, kural 2 gereği **kısa plan yaz** (`docs/plans/faz-4.md`), belirsiz noktaları sor, onay al, sonra `phase-4-matches` branch'i aç.
 Faz 4 için muhtemel sorular: kabul edilen teklif (`match_requests.accepted_time`) `matches` satırına nasıl dönüşür (kabulde mi, saat gelince mi); skor girişi biçimi (set/tiebreak, maç tiebreak'i); Elo ve güven puanı kuralları ROADMAP 7'de; 72 saat otomatik onay `pg_cron` ile (Faz 3'te `expire-match-requests` örneği var); skor kartı için `react-native-view-shot` → **yeni native paket, yeni EAS build**; kutlama animasyonu için Lottie (yeni paket); maç geçmişi Maçlar sekmesine girecek.
 
@@ -97,6 +99,8 @@ Faz 4 için muhtemel sorular: kabul edilen teklif (`match_requests.accepted_time
 21. **Ekranı kaldırabilecek işlemlerde `mutateAsync` kullan.** TanStack Query'de `mutate(..., { onSuccess })` geri çağrısı bileşen ekrandan kalkınca çalışmaz; engelden sonra profil "bulunamadı"ya dönüp menüyü kaldırdığı için geri dönüş çalışmıyordu.
 22. **RLS'li tablolarda engelli kişi görünmez:** engellenen kişinin adı gerekiyorsa (Ayarlar > Engellenenler) özel fonksiyon gerekir (`my_blocked_users`). Şikâyet hedef kontrolü de bu yüzden `report_target_exists` ile RLS dışından yapılır.
 23. **Zaman:** Teklif saatleri İstanbul saatiyle seçilir, UTC saklanır (Türkiye'de yaz saati yok, +3 sabit; `src/lib/time-slots.ts`). Seed'de saat yazarken `date_trunc('day', now(), 'Europe/Istanbul')` kullan.
+24. **Dal değiştirince Metro önbelleği bozulabilir.** `git checkout` dosyaları bir anlığına silip geri koyarsa çalışan Metro "`@/hooks/...` could not be found" (Syntax Error) gösterir; kod sağlamdır. Çözüm: Metro'yu yeniden başlat (`preview_stop` + `preview_start metro-local`), sonra uygulamayı yeniden bağla (Bölüm 5'teki `openurl`).
+25. **`db reset` sonrası eski oturum:** Simülatördeki oturum anahtarı süresi dolana kadar geçerli görünür; uygulama "profil yok" sanıp onboarding'i açar, ama hesap silindiği için profil kaydedilemez. Önce "Çıkış yap", sonra yeniden giriş (ör. `ornek-zeynep@test.local`; kod Mailpit'te).
 
 ## 7. Kod haritası (kısa)
 
