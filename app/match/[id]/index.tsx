@@ -1,10 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Ban, MoreHorizontal, UserX } from 'lucide-react-native';
+import { Ban, MoreHorizontal, Share2, UserX } from 'lucide-react-native';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { MatchError, type Match } from '@/api/matches';
+import { WinCelebration } from '@/components/matches/win-celebration';
 import { formatProposedTime } from '@/components/requests/format';
 import { Screen } from '@/components/system/screen';
 import { ScreenHeader } from '@/components/system/screen-header';
@@ -263,11 +264,25 @@ export default function MatchDetailScreen() {
         </>
       );
     }
-    if (chatId.data) {
+    const canShare = status === 'completed' && sets.length > 0;
+    if (canShare || chatId.data) {
       return (
         <>
           {error}
-          <Button variant="outline" label={t('match.detail.goToChat')} onPress={openChat} />
+          {canShare ? (
+            <Button
+              variant="accent"
+              size="lg"
+              icon={Share2}
+              label={t('match.detail.shareCard')}
+              onPress={() =>
+                router.push({ pathname: '/match/[id]/share', params: { id: match.id } })
+              }
+            />
+          ) : null}
+          {chatId.data ? (
+            <Button variant="outline" label={t('match.detail.goToChat')} onPress={openChat} />
+          ) : null}
         </>
       );
     }
@@ -287,187 +302,201 @@ export default function MatchDetailScreen() {
     ) : undefined;
 
   return (
-    <Screen scroll header={header(menuButton)} footer={footer}>
-      <PressableScale
-        accessibilityRole="button"
-        disabled={!opponentId || !opponent}
-        onPress={() =>
-          opponentId && router.push({ pathname: '/player/[id]', params: { id: opponentId } })
-        }
-        className="flex-row items-center gap-3"
-      >
-        <Avatar name={name} uri={avatarUrl} size="lg" />
-        <View className="flex-1 gap-1">
-          <Text variant="heading" numberOfLines={2}>
-            {t('match.vs', { name })}
-          </Text>
-          {opponent ? <LevelBadge level={opponent.self_level} elo={opponent.elo} /> : null}
-        </View>
-      </PressableScale>
-
-      <View className="flex-row flex-wrap gap-2">
-        <Badge tone={statusTone[status]} label={t(`match.status.${status}`)} />
-        <Badge label={t(`request.type.${match.type}`)} />
-      </View>
-
-      {sets.length > 0 ? (
-        <ScoreDisplay
-          playerA={nameA}
-          playerB={nameB}
-          sets={sets}
-          winner={status === 'completed' ? winnerSide : undefined}
-          caption={formatProposedTime(match.scheduled_at, t)}
-        />
-      ) : (
-        <View className="gap-1 rounded-card-lg bg-court p-5">
-          <Text variant="label" className="text-on-court">
-            {t('match.detail.when')}
-          </Text>
-          <Text variant="stat" className="text-on-court">
-            {formatProposedTime(match.scheduled_at, t)}
-          </Text>
-        </View>
-      )}
-
-      {myEloChange ? (
-        <Text variant="numeric" accessibilityLiveRegion="polite">
-          {t('match.detail.eloChange', {
-            delta: formatDelta(myEloChange.elo_after - myEloChange.elo_before),
-          })}
-        </Text>
-      ) : null}
-
-      {note ? <Text className="text-text-muted">{note}</Text> : null}
-      {status === 'disputed' && match.dispute_reason ? (
-        <Text variant="caption">
-          {t('match.detail.disputeReason', { reason: match.dispute_reason })}
-        </Text>
-      ) : null}
-
-      {match.court ? (
-        <Section label={t('match.detail.court')}>
-          <ListItem
-            title={match.court.name}
-            subtitle={match.court.district}
-            divider={false}
-            onPress={() =>
-              router.push({ pathname: '/court/[id]', params: { id: match.court!.id } })
-            }
-          />
-        </Section>
-      ) : null}
-
-      <Sheet ref={menu} title={t('match.detail.more')}>
-        <View>
-          {showNoShow ? (
-            <ListItem
-              title={t('match.detail.noShow')}
-              leading={<Icon as={UserX} size={20} />}
-              divider={showCancel}
-              hideChevron
-              onPress={() => {
-                menu.current?.dismiss();
-                resetErrors();
-                noShowSheet.current?.present();
-              }}
-            />
-          ) : null}
-          {showCancel ? (
-            <ListItem
-              title={t('match.detail.cancel')}
-              leading={<Icon as={Ban} size={20} className="text-danger" />}
-              divider={false}
-              hideChevron
-              onPress={() => {
-                menu.current?.dismiss();
-                resetErrors();
-                cancelSheet.current?.present();
-              }}
-            />
-          ) : null}
-        </View>
-      </Sheet>
-
-      <Sheet ref={noShowSheet} title={t('match.detail.noShowConfirm.title', { name })}>
-        <Text className="text-text-muted">{t('match.detail.noShowConfirm.description')}</Text>
-        {noShow.error ? (
-          <Text variant="caption" accessibilityLiveRegion="polite" className="text-danger">
-            {failure}
-          </Text>
-        ) : null}
-        <Button
-          variant="danger"
-          label={t('match.detail.noShowConfirm.action')}
-          loading={noShow.isPending}
+    <View className="flex-1">
+      <Screen scroll header={header(menuButton)} footer={footer}>
+        <PressableScale
+          accessibilityRole="button"
+          disabled={!opponentId || !opponent}
           onPress={() =>
-            noShow.mutate(match.id, {
-              onSuccess: () => {
-                haptics.tap();
-                noShowSheet.current?.dismiss();
-              },
-            })
+            opponentId && router.push({ pathname: '/player/[id]', params: { id: opponentId } })
           }
-        />
-      </Sheet>
+          className="flex-row items-center gap-3"
+        >
+          <Avatar name={name} uri={avatarUrl} size="lg" />
+          <View className="flex-1 gap-1">
+            <Text variant="heading" numberOfLines={2}>
+              {t('match.vs', { name })}
+            </Text>
+            {opponent ? <LevelBadge level={opponent.self_level} elo={opponent.elo} /> : null}
+          </View>
+        </PressableScale>
 
-      <Sheet ref={cancelSheet} title={t('match.detail.cancelConfirm.title')}>
-        <Text className="text-text-muted">
-          {isLateCancel(match)
-            ? t('match.detail.cancelConfirm.late')
-            : t('match.detail.cancelConfirm.description')}
-        </Text>
-        {cancel.error ? (
-          <Text variant="caption" accessibilityLiveRegion="polite" className="text-danger">
-            {failure}
+        <View className="flex-row flex-wrap gap-2">
+          <Badge tone={statusTone[status]} label={t(`match.status.${status}`)} />
+          <Badge label={t(`request.type.${match.type}`)} />
+        </View>
+
+        {sets.length > 0 ? (
+          <ScoreDisplay
+            playerA={nameA}
+            playerB={nameB}
+            sets={sets}
+            winner={status === 'completed' ? winnerSide : undefined}
+            caption={formatProposedTime(match.scheduled_at, t)}
+          />
+        ) : (
+          <View className="gap-1 rounded-card-lg bg-court p-5">
+            <Text variant="label" className="text-on-court">
+              {t('match.detail.when')}
+            </Text>
+            <Text variant="stat" className="text-on-court">
+              {formatProposedTime(match.scheduled_at, t)}
+            </Text>
+          </View>
+        )}
+
+        {myEloChange ? (
+          <Text variant="numeric" accessibilityLiveRegion="polite">
+            {t('match.detail.eloChange', {
+              delta: formatDelta(myEloChange.elo_after - myEloChange.elo_before),
+            })}
           </Text>
         ) : null}
-        <View className="gap-2">
+
+        {note ? <Text className="text-text-muted">{note}</Text> : null}
+        {status === 'disputed' && match.dispute_reason ? (
+          <Text variant="caption">
+            {t('match.detail.disputeReason', { reason: match.dispute_reason })}
+          </Text>
+        ) : null}
+
+        {match.court ? (
+          <Section label={t('match.detail.court')}>
+            <ListItem
+              title={match.court.name}
+              subtitle={match.court.district}
+              divider={false}
+              onPress={() =>
+                router.push({ pathname: '/court/[id]', params: { id: match.court!.id } })
+              }
+            />
+          </Section>
+        ) : null}
+
+        <Sheet ref={menu} title={t('match.detail.more')}>
+          <View>
+            {showNoShow ? (
+              <ListItem
+                title={t('match.detail.noShow')}
+                leading={<Icon as={UserX} size={20} />}
+                divider={showCancel}
+                hideChevron
+                onPress={() => {
+                  menu.current?.dismiss();
+                  resetErrors();
+                  noShowSheet.current?.present();
+                }}
+              />
+            ) : null}
+            {showCancel ? (
+              <ListItem
+                title={t('match.detail.cancel')}
+                leading={<Icon as={Ban} size={20} className="text-danger" />}
+                divider={false}
+                hideChevron
+                onPress={() => {
+                  menu.current?.dismiss();
+                  resetErrors();
+                  cancelSheet.current?.present();
+                }}
+              />
+            ) : null}
+          </View>
+        </Sheet>
+
+        <Sheet ref={noShowSheet} title={t('match.detail.noShowConfirm.title', { name })}>
+          <Text className="text-text-muted">{t('match.detail.noShowConfirm.description')}</Text>
+          {noShow.error ? (
+            <Text variant="caption" accessibilityLiveRegion="polite" className="text-danger">
+              {failure}
+            </Text>
+          ) : null}
           <Button
             variant="danger"
-            label={t('match.detail.cancelConfirm.action')}
-            loading={cancel.isPending}
+            label={t('match.detail.noShowConfirm.action')}
+            loading={noShow.isPending}
             onPress={() =>
-              cancel.mutate(match.id, {
+              noShow.mutate(match.id, {
                 onSuccess: () => {
                   haptics.tap();
-                  cancelSheet.current?.dismiss();
+                  noShowSheet.current?.dismiss();
                 },
               })
             }
           />
-          <Button
-            variant="ghost"
-            label={t('match.detail.cancelConfirm.keep')}
-            onPress={() => cancelSheet.current?.dismiss()}
-          />
-        </View>
-      </Sheet>
+        </Sheet>
 
-      <Sheet ref={disputeSheet} title={t('match.detail.disputeSheet.title')}>
-        <Input
-          label={t('match.detail.dispute')}
-          placeholder={t('match.detail.disputeSheet.placeholder')}
-          value={reason}
-          onChangeText={setReason}
-          maxLength={500}
-          multiline
-          className="h-28 py-3"
-          textAlignVertical="top"
-          error={
-            respond.error instanceof MatchError && respond.variables?.action === 'dispute'
-              ? (failure ?? undefined)
-              : undefined
-          }
-        />
-        <Button
-          variant="danger"
-          label={t('match.detail.disputeSheet.action')}
-          disabled={reason.trim().length === 0}
-          loading={respond.isPending && respond.variables?.action === 'dispute'}
-          onPress={sendDispute}
-        />
-      </Sheet>
-    </Screen>
+        <Sheet ref={cancelSheet} title={t('match.detail.cancelConfirm.title')}>
+          <Text className="text-text-muted">
+            {isLateCancel(match)
+              ? t('match.detail.cancelConfirm.late')
+              : t('match.detail.cancelConfirm.description')}
+          </Text>
+          {cancel.error ? (
+            <Text variant="caption" accessibilityLiveRegion="polite" className="text-danger">
+              {failure}
+            </Text>
+          ) : null}
+          <View className="gap-2">
+            <Button
+              variant="danger"
+              label={t('match.detail.cancelConfirm.action')}
+              loading={cancel.isPending}
+              onPress={() =>
+                cancel.mutate(match.id, {
+                  onSuccess: () => {
+                    haptics.tap();
+                    cancelSheet.current?.dismiss();
+                  },
+                })
+              }
+            />
+            <Button
+              variant="ghost"
+              label={t('match.detail.cancelConfirm.keep')}
+              onPress={() => cancelSheet.current?.dismiss()}
+            />
+          </View>
+        </Sheet>
+
+        <Sheet ref={disputeSheet} title={t('match.detail.disputeSheet.title')}>
+          <Input
+            label={t('match.detail.dispute')}
+            placeholder={t('match.detail.disputeSheet.placeholder')}
+            value={reason}
+            onChangeText={setReason}
+            maxLength={500}
+            multiline
+            className="h-28 py-3"
+            textAlignVertical="top"
+            error={
+              respond.error instanceof MatchError && respond.variables?.action === 'dispute'
+                ? (failure ?? undefined)
+                : undefined
+            }
+          />
+          <Button
+            variant="danger"
+            label={t('match.detail.disputeSheet.action')}
+            disabled={reason.trim().length === 0}
+            loading={respond.isPending && respond.variables?.action === 'dispute'}
+            onPress={sendDispute}
+          />
+        </Sheet>
+      </Screen>
+      <WinCelebration
+        matchId={match.id}
+        active={
+          status === 'completed' &&
+          match.type === 'singles' &&
+          !match.unfinished &&
+          match.winner === me
+        }
+        eloDelta={
+          myEloChange ? formatDelta(myEloChange.elo_after - myEloChange.elo_before) : undefined
+        }
+      />
+    </View>
   );
 }
 

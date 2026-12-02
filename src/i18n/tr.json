@@ -506,7 +506,22 @@
       "Ara"
     ],
     "dateShort": "{{day}} {{date}} {{month}}",
-    "at": "{{when}} {{time}}"
+    "at": "{{when}} {{time}}",
+    "monthLong": [
+      "Ocak",
+      "Şubat",
+      "Mart",
+      "Nisan",
+      "Mayıs",
+      "Haziran",
+      "Temmuz",
+      "Ağustos",
+      "Eylül",
+      "Ekim",
+      "Kasım",
+      "Aralık"
+    ],
+    "dateLong": "{{date}} {{month}} {{year}}"
   },
   "request": {
     "type": {
@@ -781,7 +796,8 @@
       "completedPlayed": "Maç kayda geçti. Çiftler ve antrenman maçları Elo'ya girmez.",
       "completedUnfinished": "Maç yarım kaldı; Elo'ya girmedi.",
       "autoConfirmed": "72 saat içinde yanıt gelmediği için otomatik onaylandı.",
-      "more": "Diğer seçenekler"
+      "more": "Diğer seçenekler",
+      "shareCard": "Skor kartını paylaş"
     },
     "failure": {
       "invalidScore": "Skor geçerli değil. Setleri kontrol et.",
@@ -837,5 +853,30 @@
     "noScore": "Skorsuz",
     "singlesOnly": "Galibiyet ve mağlubiyet yalnızca tekler maçlarından sayılır.",
     "error": "Maç geçmişi yüklenemedi."
+  },
+  "scoreCard": {
+    "label": "Maç sonucu",
+    "won": "Set ve maç!",
+    "lost": "İyi mücadeleydi",
+    "played": "Kortta görüşürüz",
+    "title": "Skor kartı",
+    "theme": {
+      "court": "Kort",
+      "paper": "Açık"
+    },
+    "share": "Paylaş",
+    "hint": "Instagram hikâyesi boyutunda (1080×1920). Paylaş deyip Instagram'ı seçebilirsin.",
+    "shareError": "Kart paylaşılamadı. Tekrar dene.",
+    "unavailable": "Bu cihazda paylaşım kullanılamıyor.",
+    "notReady": {
+      "title": "Kart henüz hazır değil",
+      "description": "Skor kartı, sonucu onaylanmış ve skoru girilmiş maçlar için hazırlanır."
+    },
+    "a11y": "Skor kartı önizlemesi: {{summary}}"
+  },
+  "celebration": {
+    "title": "Set senin!",
+    "subtitle": "Elo {{delta}}",
+    "dismiss": "Kapat"
   }
 }

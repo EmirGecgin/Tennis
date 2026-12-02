@@ -1,10 +1,13 @@
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import * as Sharing from 'expo-sharing';
 import type { ReactNode } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { captureRef } from 'react-native-view-shot';
 
 import MatchDetailScreen from '@/../app/match/[id]/index';
 import MatchScoreScreen from '@/../app/match/[id]/score';
+import MatchShareScreen from '@/../app/match/[id]/share';
 import { MatchRecord } from '@/components/matches/match-record';
 import type { Match } from '@/api/matches';
 import {
@@ -230,5 +233,68 @@ describe('profildeki maç özeti', () => {
     } as unknown as ReturnType<typeof useMyEloHistory>);
     await render(<MatchRecord userId="me" own />, { wrapper });
     expect(screen.getByLabelText('Elo, 1 maçta 1200 puandan 1220 puana')).toBeTruthy();
+  });
+});
+
+describe('skor kartı', () => {
+  const completed: Match = {
+    ...baseMatch,
+    status: 'completed',
+    score: [
+      { a: 6, b: 4 },
+      { a: 7, b: 6, tb: [7, 3] },
+    ],
+    winner: 'me',
+  };
+
+  it('tamamlanan maçta kart çizilir ve paylaşılır', async () => {
+    withMatch(completed);
+    await render(<MatchShareScreen />, { wrapper });
+    expect(screen.getByText('Set ve maç!')).toBeTruthy();
+    expect(screen.getByText('1 Aralık 2026')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Paylaş' }));
+    expect(captureRef).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ width: 1080, height: 1920, format: 'png' }),
+    );
+    expect(Sharing.shareAsync).toHaveBeenCalled();
+  });
+
+  it('skoru olmayan maçta kart hazır değil', async () => {
+    withMatch({ ...completed, score: null });
+    await render(<MatchShareScreen />, { wrapper });
+    expect(screen.getByText('Kart henüz hazır değil')).toBeTruthy();
+  });
+});
+
+describe('kutlama', () => {
+  const won: Match = {
+    ...baseMatch,
+    id: 'won-1',
+    status: 'completed',
+    score: [
+      { a: 6, b: 4 },
+      { a: 6, b: 4 },
+    ],
+    winner: 'me',
+    submitted_by: 'me',
+    confirmed_by: 'other',
+  };
+
+  it('kazanılan maçta bir kez gösterilir, kaybedilende hiç', async () => {
+    jest
+      .mocked(useRespondToResult)
+      .mockReturnValue(mutation() as unknown as ReturnType<typeof useRespondToResult>);
+    withMatch(won);
+    const first = await render(<MatchDetailScreen />, { wrapper });
+    expect(await screen.findByText('Set senin!')).toBeTruthy();
+    await first.unmount();
+
+    await render(<MatchDetailScreen />, { wrapper });
+    expect(screen.queryByText('Set senin!')).toBeNull();
+
+    withMatch({ ...won, id: 'lost-1', winner: 'other' });
+    await render(<MatchDetailScreen />, { wrapper });
+    expect(screen.queryByText('Set senin!')).toBeNull();
   });
 });
