@@ -80,6 +80,7 @@ Her adım ayrı commit(ler) olur.
 | 1 | Teklif ne zaman maç olur | Kabul anında `matches` satırı (`scheduled`) oluşur; `respond_to_match_request` aynı işlemde yapar. Saat gelince `awaiting_result`. |
 | 2 | Hangi maçlar Elo'yu etkiler | Yalnızca **tekler**. "Çiftlere 4. kişi" ilanında diğer iki oyuncu uygulamada olmayabilir; bu maçlar ve antrenman kayda geçer, Elo ve galibiyet sayısına girmez, tamamlanınca güven +2 yine verilir. Çiftler Elo'su (takım ortalaması) dört kişi de uygulamadayken sonraya. |
 | 3 | Skor biçimi | En iyi 3 set. 6–6'da 7 puanlık tiebreak. Üçüncü set yerine 10 puanlık maç tiebreak'i seçilebilir (amatörde yaygın). Yarıda kalan maç (sakatlık, yağmur): "Yarım kaldı" seçeneği, Elo'ya girmez. |
+| 3b | Çiftler/antrenman skoru | İsteğe bağlı (Emir onayladı, 2026-12-02): "Oynadık" yeter, kazanan tutulmaz. Yarım kalan maç Elo'ya girmez, +2 güven verir. |
 | 4 | Skoru kim girer | İki oyuncudan ilk giren; diğeri onaylar ya da itiraz eder. İtirazda karşı skor girilmez, yalnızca neden (Faz 6 admin karar verir). |
 | 5 | Otomatik onay | 72 saat (ROADMAP 7). Sonuç beklenirken uygulama içi rozet; push Faz 6'da. |
 | 6 | Gelmeme | Maç saatinden sonra 72 saat içinde bildirilebilir; karşı taraf 72 saat içinde itiraz etmezse −15. İtiraz ederse `disputed`. |
