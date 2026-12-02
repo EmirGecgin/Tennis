@@ -1,6 +1,6 @@
 # Faz 4 planı: maç sonucu, Elo, güven puanı, skor kartı
 
-> Durum: **onaylandı, devam ediyor** (2026-12-02)
+> Durum: **tamamlandı** (2026-12-02); açık maddeler için ROADMAP'e bak.
 > Branch: `phase-4-matches`
 
 ## Sıra
