@@ -206,13 +206,15 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 
 **districts** — `city`, `name` *(Faz 1; desteklenen şehir ve ilçeler, yalnızca migration ile değişir; `profiles.(city, district)` buraya bağlıdır)*
 
-**profiles** — `id (= auth.users.id)`, `full_name`, `avatar_url`, `bio`, `city`, `district`, `self_level` (enum: beginner / intermediate / advanced / pro), `elo` (int, default seviyeye göre), `trust_score` (int, default 100), `plays_singles` (bool), `plays_doubles` (bool), `availability` (jsonb: gün/saat aralıkları), `role` (enum: player / coach / admin), `is_supporter` (bool), `invite_code`, `invited_by`, `expo_push_token`, `last_active_at`
+**profiles** — `id (= auth.users.id)`, `full_name`, `avatar_url`, `bio`, `city`, `district`, `self_level` (enum: beginner / intermediate / advanced / pro), `elo` (int, default seviyeye göre), `trust_score` (int, default 100), `plays_singles` (bool), `plays_doubles` (bool), `availability` (jsonb: gün/saat aralıkları), `role` (enum: player / coach / admin), `is_supporter` (bool), `last_active_at` *(Faz 3'ten itibaren giriş yapan herkes okur, engel hariç)*
+
+**profile_private** — `user_id`, `invite_code`, `invited_by`, `expo_push_token` *(Faz 3: `profiles`'tan taşındı; yalnızca sahibi okur, sunucu yazar)*
 
 **coach_profiles** — `user_id`, `headline`, `description`, `price_min`, `price_max`, `districts` (text[]), `certifications` (jsonb), `gallery` (text[]), `verification_status` (enum: none / pending / verified / rejected), `verification_docs` (private storage path), `is_listed` (bool), `listed_until` (timestamptz), `is_featured_until`, `is_founding_coach` (bool), `rating_avg`, `rating_count`, `profile_views`
 
 **courts** — `name`, `address`, `city`, `district` (→ `districts`), `lat`, `lng`, `surfaces` (enum dizisi: hard / clay / grass / carpet), `has_indoor`, `has_outdoor`, `court_count`, `phone`, `website`, `photos`, `is_verified`, `submitted_by` *(Faz 2'de tek `surface` ve `is_indoor` yerine; bkz. Karar Günlüğü)*
 
-**match_requests** — `from_user`, `to_user` (null olabilir → açık ilan), `type` (enum: singles / doubles_fourth / practice), `proposed_times` (jsonb), `court_id` (opsiyonel), `message`, `status` (enum: pending / accepted / declined / cancelled / expired), `level_min`, `level_max`
+**match_requests** — `from_user`, `to_user` (null olabilir → açık ilan), `type` (enum: singles / doubles_fourth / practice), `proposed_times` (`timestamptz[]`, 1–3 saat), `court_id` (opsiyonel), `message`, `status` (enum: pending / accepted / declined / cancelled / expired), `level_min`, `level_max`, `city`, `district`, `accepted_time`, `accepted_by`, `responded_at`
 
 **matches** — `request_id`, `player_a`, `player_b` (+ çiftler için `player_c`, `player_d`), `court_id`, `scheduled_at`, `status` (enum: scheduled / awaiting_result / completed / disputed / no_show / cancelled), `score` (jsonb: `[{ "a": 6, "b": 4 }, ...]`), `winner`, `submitted_by`, `confirmed_by`, `no_show_user`
 
@@ -220,7 +222,7 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 
 **reviews** — `coach_id`, `author_id`, `rating` (1–5), `comment` *(bir kullanıcı bir hocaya tek yorum yapabilir)*
 
-**conversations** / **conversation_members** / **messages** — `messages`: `conversation_id`, `sender_id`, `body`, `image_url`, `read_at`
+**conversations** (`match_request_id` opsiyonel) / **conversation_members** (`conversation_id`, `user_id`, `last_read_at`, `hidden_at`) / **messages** — `conversation_id`, `sender_id`, `body`, `image_path` *(okundu bilgisi mesaj başına değil, üye başına `last_read_at`)*
 
 **listings** (ikinci el, Faz 8) — `seller_id`, `category` (enum: racket / shoes / apparel / balls / bag / machine / accessory / other), `title`, `description`, `price`, `condition` (enum: new / like_new / good / fair), `photos`, `attributes` (jsonb: raket için marka, sap ölçüsü, ağırlık, tel durumu), `district`, `status` (enum: active / sold / expired / removed), `expires_at`, `is_featured_until`
 
@@ -327,15 +329,24 @@ Ayrıntılı plan: [docs/plans/faz-2.md](plans/faz-2.md)
 > - **Ekran metinleri** (`courts`, `courtDetail`, `courtSuggest`) Faz 1 metinleriyle birlikte onaya sunulacak.
 
 ### Faz 3 — Rakip/partner bulma ve mesajlaşma
-- [ ] Keşfet ekranı: oyuncu kartları (seviye, Elo, güven rozeti, semt, ortak müsaitlik)
-- [ ] Filtreler (bottom sheet): seviye aralığı, semt, gün/saat, tekli/çiftler
-- [ ] Maç teklifi gönderme (önerilen saatler, opsiyonel kort, mesaj); kabul/ret/iptal
-- [ ] Açık ilan: "Bu akşam çiftlere 4. kişi aranıyor" (herkese açık teklif)
-- [ ] Teklif kabul edilince sohbet açılır (Supabase Realtime), okundu bilgisi, fotoğraf gönderme
-- [ ] Engelleme ve şikâyet (profil + mesaj üzerinden)
-- [ ] Gelen/giden teklifler ekranı
+- [x] Keşfet ekranı: oyuncu kartları (seviye, Elo, güven rozeti, semt, ortak müsaitlik)
+- [x] Filtreler (bottom sheet): seviye aralığı, semt, gün/saat, tekli/çiftler
+- [x] Maç teklifi gönderme (önerilen saatler, opsiyonel kort, mesaj); kabul/ret/iptal
+- [x] Açık ilan: "Bu akşam çiftlere 4. kişi aranıyor" (herkese açık teklif)
+- [x] Teklif kabul edilince sohbet açılır (Supabase Realtime), okundu bilgisi, fotoğraf gönderme
+- [x] Engelleme ve şikâyet (profil + mesaj üzerinden)
+- [x] Gelen/giden teklifler ekranı
+
+Ayrıntılı plan: [docs/plans/faz-3.md](plans/faz-3.md)
 
 **Kabul:** İki test kullanıcısı birbirini bulup teklif gönderiyor, kabul ediyor, gerçek zamanlı mesajlaşıyor; engellenen kullanıcı keşifte görünmüyor.
+
+> **Faz 3 kapanış notu (2026-12-02):** Kabul kriteri yerel Supabase'de sağlandı: iOS simülatöründe (karşı taraf `scripts/dev-player.mjs` ile) ve iki kullanıcılı uçtan uca testte (`supabase/tests/e2e/matchmaking-flow.mjs`: bul, teklif, kabul, Realtime mesaj ve okundu, yalnızca üyelere açık fotoğraf, engel, şikâyet). Migration'lar sıfırdan (`db reset`) doğrulandı ve buluta uygulandı. Açık maddeler:
+> - **Push bildirimleri** (yeni teklif, kabul, mesaj) ve **admin şikâyet ekranı** Faz 6'da; o zamana kadar şikâyetler SQL ile incelenir.
+> - **Hesap silinince mesajlar:** Silinen kullanıcının mesajları karşı tarafta göndereni boş olarak kalıyor, sohbet ve fotoğraflar duruyor. KVKK açısından ne yapılacağı (silinsin mi, "silinmiş kullanıcı" mı) Emir'le konuşulacak.
+> - **Fotoğraf izni metni** sohbeti de kapsayacak şekilde güncellendi; yeni build'de görünür.
+> - **Ekran metinleri** (`discover`, `request`, `matches`, `chat`, `safety`, `report`) diğerleriyle birlikte onaya sunulacak.
+> - **Sekme sayısı** 5 oldu; Faz 8'de Pazar gelince yeniden konuşulacak.
 
 ### Faz 4 — Maç sonucu, Elo, güven puanı, skor kartı
 - [ ] Maç akışı (Bölüm 7): skor girme (set set, tiebreak destekli), onay/itiraz, otomatik onay
@@ -471,8 +482,8 @@ Ayrıntılı plan: [docs/plans/faz-2.md](plans/faz-2.md)
 | Faz 0 — Kurulum | ✅ Tamamlandı (Android cihaz kontrolü ertelendi) |
 | Faz 1 — Giriş & profil | ✅ Tamamlandı (Apple girişi, bulutta SMTP ve metin onayı açık) |
 | Faz 2 — Kort haritası | ✅ Tamamlandı (gerçek kort verisi ve Android harita anahtarı açık) |
-| Faz 3 — Eşleşme & mesaj | ⏳ Sıradaki |
-| Faz 4 — Maç, Elo, skor kartı | ⬜ |
+| Faz 3 — Eşleşme & mesaj | ✅ Tamamlandı (push bildirimleri ve admin şikâyet ekranı Faz 6'da) |
+| Faz 4 — Maç, Elo, skor kartı | ⏳ Sıradaki |
 | Faz 5 — Hocalar | ⬜ |
 | Faz 6 — Bildirim, moderasyon, MVP | ⬜ |
 | Faz 7 — Para kazanma | ⬜ |
@@ -518,3 +529,7 @@ Ayrıntılı plan: [docs/plans/faz-2.md](plans/faz-2.md)
 - **2026-12-02:** Kullanıcı şehrin en yakın kortuna 100 km'den uzaksa konumu sıralamada ve uzaklıkta kullanılmaz ("şehir dışındasın" notu). Pin ve öne çıkan kartın rengi filtrelenen zemine göre seçilir.
 - **2026-12-02:** "Kort öner"de konum, ortada sabit iğneli haritayı kaydırarak seçilir; açılış bölgesi konum sayılmaz. Telefon `+90` ve 10 hane, web sitesi yalnızca `https` olarak saklanır.
 - **2026-12-02:** Faz 2 tamamlandı; migration'lar (`courts`, `court-photos`) buluta uygulandı.
+- **2026-12-02:** Faz 3 planı onaylandı ([plans/faz-3.md](plans/faz-3.md)). `invite_code`, `invited_by`, `expo_push_token` yeni `profile_private` tablosuna taşınır; `profiles` giriş yapan herkese açılır (engel hariç), son aktiflik kaba gösterilir. Okundu bilgisi üye başına `last_read_at`. Teklifler ve sohbetler için yeni **Maçlar** sekmesi (5 sekme; Faz 8'de yeniden konuşulacak). Keşfet: aynı şehir, ortak oyun türü, hocalar dahil; sıra Elo yakınlığı, ortak müsaitlik, son aktiflik. Teklifte 1–3 somut saat (İstanbul saati), kendi çip seçicimiz (yeni build yok). Açık ilanı ilk kabul eden alır. Sınırlar: 10 bekleyen giden teklif, kişiye 1, saatte 120 mesaj. Engel iki yönlü görünmezlik; şikâyet otomatik engellemez.
+- **2026-12-02:** Keşfet sırası: Elo farkı 100'lük dilimlerle karşılaştırılır, aynı dilimde ortak müsaitlik ve son aktiflik öne geçer; büyük kartın başlığı bu yüzden "Sana en uygun". Son aktiflik İstanbul gün başına yuvarlanır.
+- **2026-12-02:** Mesajlar silinmez ve düzenlenmez (şikâyet kanıtı). Engellenenlerin adı yalnızca engelleyene `my_blocked_users()` ile gösterilir. Kullanıcıya özel bilgi veren yardımcı fonksiyonlar yalnızca çağıranın kendi ilişkisini söyler.
+- **2026-12-02:** Faz 3 tamamlandı; migration'lar (`profile_private`, `blocks_reports`, `match_requests`, `conversations`, `conversation_has_block_member_only`) buluta uygulandı.

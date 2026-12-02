@@ -11,16 +11,18 @@ type ChipProps = Omit<PressableScaleProps, 'children'> & {
 };
 
 /** Filtre ve seçim çipi: tam yuvarlak, en az 44pt. */
-function Chip({ label, selected = false, leading, ...props }: ChipProps) {
+function Chip({ label, selected = false, leading, disabled, ...props }: ChipProps) {
   return (
     <PressableScale
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ selected }}
+      accessibilityState={{ selected, disabled: Boolean(disabled) }}
+      disabled={disabled}
       haptic="selection"
       className={cn(
         'h-11 flex-row items-center gap-2 rounded-full border px-4',
         selected ? 'border-primary bg-primary' : 'border-line bg-surface',
+        disabled && 'opacity-40',
       )}
       {...props}
     >

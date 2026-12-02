@@ -11,6 +11,7 @@ import { ProfileLoadError } from '@/components/system/profile-load-error';
 import { useSignOut } from '@/hooks/use-auth';
 import { useProfile } from '@/hooks/use-profile';
 import { useSession } from '@/hooks/use-session';
+import { useTouchLastActive } from '@/hooks/use-touch-last-active';
 import '@/lib/i18n';
 import { entryState } from '@/lib/entry-state';
 import { initSentry, Sentry } from '@/lib/sentry';
@@ -33,6 +34,8 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
     profile: profile.data,
     profileFailed: profile.isError,
   });
+
+  useTouchLastActive(state === 'member');
 
   // Açılış ekranı yalnızca ilk karar verilene kadar kalır.
   const ready = fontsReady && state !== 'loading';
@@ -58,6 +61,12 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           <Stack.Screen name="settings" />
           <Stack.Screen name="court/[id]" />
           <Stack.Screen name="court/suggest" />
+          <Stack.Screen name="player/[id]" />
+          <Stack.Screen name="request/new" />
+          <Stack.Screen name="request/[id]" />
+          <Stack.Screen name="chat/[id]" />
+          <Stack.Screen name="report" />
+          <Stack.Screen name="blocked" />
         </Stack.Protected>
         <Stack.Screen name="auth/callback" />
         <Stack.Screen name="legal/privacy" />

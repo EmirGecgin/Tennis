@@ -129,7 +129,7 @@
     }
   },
   "permissions": {
-    "photos": "Profil fotoğrafını seçebilmen için fotoğraflarına erişmemiz gerekiyor.",
+    "photos": "Profil fotoğrafını ve sohbette paylaşacağın fotoğrafları seçebilmen için fotoğraflarına erişmemiz gerekiyor.",
     "location": "Yakınındaki kortları göstermek için konumunu kullanıyoruz. Konumun kaydedilmez."
   },
   "common": {
@@ -282,7 +282,8 @@
     "discover": "Keşfet",
     "coaches": "Hocalar",
     "courts": "Kortlar",
-    "profile": "Profil"
+    "profile": "Profil",
+    "matches": "Maçlar"
   },
   "soon": {
     "discover": {
@@ -318,7 +319,9 @@
     "deleteBody": "Profilin ve fotoğrafın kalıcı olarak silinir. Bu işlem geri alınamaz.",
     "deleteConfirm": "Hesabı kalıcı olarak sil",
     "deleteError": "Hesap silinemedi. Tekrar dene.",
-    "developer": "Geliştirici"
+    "developer": "Geliştirici",
+    "blocked": "Engellenenler",
+    "privacy": "Gizlilik ve güvenlik"
   },
   "legal": {
     "privacy": "Gizlilik politikası",
@@ -435,6 +438,260 @@
       "phoneInvalid": "Telefonu 0212 555 00 00 gibi yaz.",
       "websiteInvalid": "Geçerli bir https adresi yaz.",
       "noteLong": "Not en fazla 500 karakter olabilir."
+    }
+  },
+  "discover": {
+    "title": "Keşfet",
+    "summary": "{{city}} · {{count}} oyuncu",
+    "tonight": "Bu akşam boş olanlar",
+    "bestMatch": "Sana en uygun",
+    "common": "Ortak: {{slots}}",
+    "commonMore": "+{{count}}",
+    "noCommon": "Ortak boş zaman yok",
+    "activity": {
+      "today": "Bugün aktif",
+      "week": "Bu hafta aktif"
+    },
+    "filters": "Filtreler",
+    "filtersA11y": "Filtreler, {{count}} seçili",
+    "filter": {
+      "level": "Seviye",
+      "play": "Oyun türü",
+      "playAny": "Hepsi",
+      "days": "Günler",
+      "slots": "Saat dilimi",
+      "district": "İlçe",
+      "clear": "Temizle",
+      "show": "{{count}} oyuncuyu göster"
+    },
+    "empty": {
+      "city": {
+        "title": "Burada henüz kimse yok",
+        "description": "{{city}} için oyuncular yolda. Arkadaşlarını getir, kortta görüşelim."
+      },
+      "filtered": {
+        "title": "Bu filtrelere uyan oyuncu yok",
+        "description": "Seviye ya da gün seçimini biraz gevşet.",
+        "action": "Filtreleri temizle"
+      }
+    },
+    "error": {
+      "title": "Oyuncular yüklenemedi",
+      "description": "Bağlantını kontrol edip tekrar dene."
+    },
+    "sendRequest": "Teklif gönder"
+  },
+  "player": {
+    "commonTitle": "Ortak boş zamanınız",
+    "notFound": {
+      "title": "Oyuncu bulunamadı",
+      "description": "Hesabını kapatmış ya da artık görünmüyor olabilir."
+    }
+  },
+  "time": {
+    "today": "Bugün",
+    "tomorrow": "Yarın",
+    "monthShort": [
+      "Oca",
+      "Şub",
+      "Mar",
+      "Nis",
+      "May",
+      "Haz",
+      "Tem",
+      "Ağu",
+      "Eyl",
+      "Eki",
+      "Kas",
+      "Ara"
+    ],
+    "dateShort": "{{day}} {{date}} {{month}}",
+    "at": "{{when}} {{time}}"
+  },
+  "request": {
+    "type": {
+      "singles": "Tekler maçı",
+      "doubles_fourth": "Çiftlere 4. kişi",
+      "practice": "Antrenman"
+    },
+    "status": {
+      "pending": "Yanıt bekliyor",
+      "accepted": "Kabul edildi",
+      "declined": "Reddedildi",
+      "cancelled": "İptal edildi",
+      "expired": "Süresi doldu"
+    },
+    "new": {
+      "title": "Teklif gönder",
+      "titleOpen": "Açık ilan ver",
+      "to": "Rakip: {{name}}",
+      "type": "Ne oynayalım?",
+      "times": "Saat öner",
+      "timesHint": "En fazla 3 saat; karşı taraf birini seçer.",
+      "available": "Müsait",
+      "availableHint": "Yeşil noktalı saatler karşı tarafın müsait olduğu dilimler.",
+      "court": "Kort (isteğe bağlı)",
+      "courtPick": "Kort seç",
+      "courtNone": "Kort sonra ayarlanır",
+      "courtSearch": "Kort ara",
+      "courtEmpty": "Bu şehirde kayıtlı kort yok.",
+      "message": "Mesaj (isteğe bağlı)",
+      "messagePlaceholder": "Ör. Cumartesi sabah toprakta iki set?",
+      "levels": "Hangi seviyeler görsün?",
+      "levelsHint": "Seçmezsen bütün seviyeler görür.",
+      "onlyDistrict": "Yalnızca {{district}}",
+      "submit": "Teklifi gönder",
+      "submitOpen": "İlanı yayınla",
+      "removeTime": "{{time}} saatini kaldır"
+    },
+    "sent": {
+      "title": "Top karşı tarafta!",
+      "description": "Teklifin {{name}} adlı oyuncuya gitti. Yanıtı Maçlar sekmesinde göreceksin.",
+      "openTitle": "İlan yayında!",
+      "openDescription": "Şehrindeki uygun oyuncular görüyor; ilk kabul eden rakibin olur.",
+      "action": "Maçlara git"
+    },
+    "errors": {
+      "timeRequired": "En az bir saat öner.",
+      "tooManyTimes": "En fazla 3 saat önerebilirsin.",
+      "timePassed": "Seçtiğin saatlerden biri geçti, yenisini seç.",
+      "messageLong": "Mesaj en fazla 280 karakter olabilir."
+    },
+    "failure": {
+      "pendingLimit": "Yanıt bekleyen 10 teklifin var. Biri sonuçlanınca yenisini gönderebilirsin.",
+      "duplicate": "Bu oyuncuya zaten yanıt bekleyen bir teklifin var.",
+      "blocked": "Bu oyuncuya teklif gönderemezsin.",
+      "invalidTimes": "Saatlerden biri artık geçerli değil, yeniden seç.",
+      "notPending": "Bu teklif artık açık değil.",
+      "unknown": "Bir şeyler ters gitti. Tekrar dene."
+    },
+    "detail": {
+      "title": "Teklif",
+      "from": "Gönderen",
+      "to": "Rakip",
+      "openBy": "Açık ilan",
+      "hiddenPerson": "Görünmeyen oyuncu",
+      "times": "Önerilen saatler",
+      "chooseTime": "Bir saat seç",
+      "court": "Kort",
+      "message": "Mesaj",
+      "levels": "Seviye",
+      "anyLevel": "Bütün seviyeler",
+      "accept": "Kabul et",
+      "acceptOpen": "Ben varım",
+      "decline": "Reddet",
+      "cancel": "Teklifi iptal et",
+      "matchAt": "Maç saati",
+      "acceptedTitle": "Maç ayarlandı!",
+      "acceptedDescription": "Sohbet açıldı; kortu ve detayları oradan konuşabilirsiniz.",
+      "notFound": {
+        "title": "Teklif bulunamadı",
+        "description": "Kaldırılmış ya da artık görünmüyor olabilir."
+      }
+    }
+  },
+  "matches": {
+    "title": "Maçlar",
+    "segment": {
+      "requests": "Teklifler",
+      "chats": "Sohbetler"
+    },
+    "section": {
+      "incoming": "Gelen teklifler",
+      "open": "Açık ilanlar",
+      "outgoing": "Gönderdiklerin",
+      "past": "Geçmiş"
+    },
+    "newOpen": "Açık ilan ver",
+    "empty": {
+      "title": "Henüz teklif yok",
+      "description": "Keşfet'ten bir rakip seç ya da açık ilan ver."
+    },
+    "chatsEmpty": {
+      "title": "Henüz sohbet yok",
+      "description": "Bir teklif kabul edilince sohbet burada açılır."
+    },
+    "error": {
+      "title": "Teklifler yüklenemedi",
+      "description": "Bağlantını kontrol edip tekrar dene."
+    }
+  },
+  "chat": {
+    "system": {
+      "request_accepted": "Teklif kabul edildi. Kortta görüşürüz!"
+    },
+    "photo": "Fotoğraf",
+    "photoA11y": "Gönderilen fotoğraf",
+    "you": "Sen: {{text}}",
+    "unreadA11y": "{{count}} okunmamış mesaj",
+    "placeholder": "Mesaj yaz",
+    "send": "Gönder",
+    "attach": "Fotoğraf ekle",
+    "read": "Okundu",
+    "sent": "Gönderildi",
+    "matchAt": "Maç: {{time}}",
+    "loadOlder": "Önceki mesajlar",
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "blocked": "Bu sohbete artık mesaj gönderilemiyor.",
+    "error": {
+      "rateLimit": "Çok hızlı yazıyorsun, biraz bekle.",
+      "blocked": "Bu sohbete artık mesaj gönderilemiyor.",
+      "unknown": "Mesaj gönderilemedi. Tekrar dene.",
+      "photo": "Fotoğraf açılamadı."
+    },
+    "notFound": {
+      "title": "Sohbet bulunamadı",
+      "description": "Kaldırılmış ya da artık görünmüyor olabilir."
+    },
+    "goToChat": "Sohbete git"
+  },
+  "safety": {
+    "more": "Daha fazla",
+    "report": "Şikâyet et",
+    "reportMessage": "Mesajı şikâyet et",
+    "block": "Engelle",
+    "unblock": "Engeli kaldır",
+    "blockConfirm": {
+      "title": "{{name}} engellensin mi?",
+      "description": "Birbirinizi Keşfet'te, ilanlarda ve tekliflerde görmeyeceksiniz. Bekleyen teklifler iptal olur, sohbet listenden kalkar. Engeli Ayarlar'dan kaldırabilirsin.",
+      "confirm": "Engelle"
+    },
+    "blockError": "Engellenemedi. Tekrar dene.",
+    "blockedTitle": "Engellenenler",
+    "blockedEmpty": {
+      "title": "Engellediğin kimse yok",
+      "description": "Engellediğin oyuncular burada görünür; buradan engeli kaldırabilirsin."
+    }
+  },
+  "report": {
+    "title": "Şikâyet et",
+    "aboutUser": "{{name}} hakkında",
+    "aboutMessage": "{{name}} adlı oyuncunun mesajı hakkında",
+    "reason": "Neden?",
+    "reasons": {
+      "harassment": "Taciz ya da hakaret",
+      "fake_profile": "Sahte profil",
+      "no_show": "Gelmedi ya da sorun çıkardı",
+      "inappropriate_photo": "Uygunsuz fotoğraf",
+      "spam": "Spam",
+      "other": "Diğer"
+    },
+    "details": "Açıklama (isteğe bağlı)",
+    "detailsRequired": "Açıklama",
+    "detailsPlaceholder": "Ne oldu? Kısaca anlat.",
+    "alsoBlock": "Ayrıca engelle",
+    "submit": "Şikâyeti gönder",
+    "done": {
+      "title": "Şikâyetin bize ulaştı",
+      "description": "Ekibimiz inceleyecek. Kortu güvenli tutmaya yardım ettiğin için teşekkürler.",
+      "action": "Tamam"
+    },
+    "errors": {
+      "reasonRequired": "Bir neden seç.",
+      "detailsRequired": "\"Diğer\" için ne olduğunu birkaç kelimeyle yaz.",
+      "duplicate": "Bunu zaten şikâyet ettin, inceleniyor.",
+      "unknown": "Şikâyet gönderilemedi. Tekrar dene."
     }
   }
 }

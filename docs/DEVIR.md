@@ -4,7 +4,7 @@
 > ROADMAP "ne yapacağız ve hangi kurallarla" sorusunun cevabı; bu dosya "şu an neredeyiz ve neye dikkat etmeli" sorusunun cevabı.
 > **Bu dosya her fazın sonunda ve her uzun oturumun sonunda güncellenir** (ROADMAP Bölüm 9, kural 11).
 
-**Son güncelleme:** 2026-12-02, Faz 2 kapanışı sonrası.
+**Son güncelleme:** 2026-12-02, Faz 3 kapanışı sonrası.
 
 ## 1. Kullanıcı ve çalışma biçimi
 
@@ -18,15 +18,15 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 2 tamamlandı**; sıradaki **Faz 3 — Rakip/partner bulma ve mesajlaşma** (henüz başlanmadı, onay yok) |
-| Git | Faz 2 `main`'e birleştirildi ve pushlandı (2026-12-02); `main` = `origin/main`. Faz branch'leri (`phase-0-setup`, `phase-1-auth-profile`, `phase-2-courts`) GitHub'da duruyor, silinmedi |
+| Aktif faz | **Faz 3 tamamlandı**; sıradaki **Faz 4 — Maç sonucu, Elo, güven puanı, skor kartı** (henüz başlanmadı, onay yok) |
+| Git | Faz 3 `main`'e birleştirildi ve pushlandı (2026-12-02); `main` = `origin/main`. Faz branch'leri (`phase-0-setup` … `phase-3-matchmaking`) GitHub'da duruyor, silinmedi |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör `/Users/emirgecgin/Desktop/Tennis/Tennis` |
-| Testler | `npm run check` → 127 test, tip, lint, format geçiyor; `npm run test:db` 80 (profiles 34, districts 8, courts 38); `npm run test:e2e` 8 adım; `expo-doctor` 20/20 |
+| Testler | `npm run check` → 165 test, tip, lint, format geçiyor; `npm run test:db` 150 (profiles 41, districts 8, courts 38, matchmaking 63); `npm run test:e2e` iki akış, 16 adım; `expo-doctor` 20/20 |
 
-Faz 3'e başlamadan önce: ROADMAP Bölüm 9, kural 2 gereği **kısa plan yaz** (`docs/plans/faz-3.md`), belirsiz noktaları sor, onay al, sonra `phase-3-matchmaking` branch'i aç.
-Faz 3 için muhtemel sorular: başkalarının profilini görme için sınırlı görünüm (Tuzak 5: `expo_push_token`/`invite_code` ayrı tabloya taşınabilir → veri modeli değişikliği, önce sor); teklif/maç tabloları ve RLS; Realtime sohbet; engelleme ve şikâyet (App Store 1.2); maç teklifinde kort seçimi `courts` tablosunu kullanır.
+Faz 4'e başlamadan önce: ROADMAP Bölüm 9, kural 2 gereği **kısa plan yaz** (`docs/plans/faz-4.md`), belirsiz noktaları sor, onay al, sonra `phase-4-matches` branch'i aç.
+Faz 4 için muhtemel sorular: kabul edilen teklif (`match_requests.accepted_time`) `matches` satırına nasıl dönüşür (kabulde mi, saat gelince mi); skor girişi biçimi (set/tiebreak, maç tiebreak'i); Elo ve güven puanı kuralları ROADMAP 7'de; 72 saat otomatik onay `pg_cron` ile (Faz 3'te `expire-match-requests` örneği var); skor kartı için `react-native-view-shot` → **yeni native paket, yeni EAS build**; kutlama animasyonu için Lottie (yeni paket); maç geçmişi Maçlar sekmesine girecek.
 
-## 3. Açık maddeler (Faz 1 ve 2'den taşındı, hiçbiri şimdi bloklamıyor)
+## 3. Açık maddeler (Faz 1–3'ten taşındı, hiçbiri şimdi bloklamıyor)
 
 | Madde | Gereken | Son tarih |
 |---|---|---|
@@ -39,13 +39,16 @@ Faz 3 için muhtemel sorular: başkalarının profilini görme için sınırlı 
 | Gerçek kort verisi | Emir bir tablo (ad, ilçe, konum, zeminler, açık/kapalı, kort sayısı, telefon, site) doldurur; migration'a çevrilir, fotoğraflar `court-photos`'a `<kort id>/<uuid>.jpg` olarak yüklenir. Bulutta şu an **0 kort** | Test grubu öncesi |
 | Kort önerisi onayı | Admin ekranı Faz 6'da. O zamana kadar bekleyen öneriler (`is_verified = false`) SQL ile incelenir; onay `update … set is_verified = true`, ret `delete` | Faz 6 |
 | Android harita anahtarı | Google Cloud'da Maps SDK for Android anahtarı (paket adıyla kısıtlı), EAS'a `GOOGLE_MAPS_ANDROID_API_KEY` ortam değişkeni olarak; sonra yeni Android build | Faz 6, Android testi öncesi |
+| Hesap silinince mesajlar | Silinen kullanıcının mesajları karşı tarafta göndereni boş kalıyor; sohbet ve `message-images` fotoğrafları duruyor. KVKK açısından silinsin mi, "silinmiş kullanıcı" olarak mı kalsın, Emir karar verecek (`delete-account` fonksiyonu güncellenir) | Faz 6 |
+| Push bildirimleri, admin şikâyet ekranı | Yeni teklif/kabul/mesaj bildirimi ve şikâyet incelemesi Faz 6'da; şimdilik şikâyetler SQL ile (`reports`, durum `open`) | Faz 6 |
+| Fotoğraf izni metni | `tr.json`'da sohbet fotoğraflarını da kapsayacak şekilde güncellendi; yalnızca yeni build'de Info.plist'e girer (iOS galeri seçicisi şu an izin sormuyor) | Sonraki EAS build |
 | Sentry DSN, uygulama ikonu, kontrast | `.env`'de DSN boş (Sentry kapalı); ikon şablon; açık modda `textMuted`, `danger` kontrastı 4.5:1'in biraz altında | Faz 6 |
 
 ## 4. Altyapı ve hesaplar (gizli değer yok)
 
 - **GitHub:** `gh` girişli, kullanıcı `EmirGecgin`.
 - **Expo/EAS:** kullanıcı `thegecgin`, proje `@thegecgin/tennis` (id `app.config.ts` içinde). Bundle ID `com.emirgecgin.tennis`, scheme `tennisapp`.
-- **Supabase (bulut):** proje `tennis`, ref `viwuflgjwkjtoiggmdpk`, Frankfurt, ücretsiz plan. `kararsizim` projesi alakasız, dokunma. Bulutta şu an 1 gerçek kullanıcı (Emir'in Google hesabı), 1 profil, 130 ilçe, 0 kort; `court-photos` bucket'ı açık. Güvenlik danışmanı iki uyarı veriyor, ikisi de bilinçli: `is_admin()` giriş yapan kullanıcıya açık (policy'ler için gerekli, yalnızca çağıranın kendi rolünü söyler) ve sızmış parola koruması kapalı (uygulamada parola yok). Supabase CLI girişli.
+- **Supabase (bulut):** proje `tennis`, ref `viwuflgjwkjtoiggmdpk`, Frankfurt, ücretsiz plan. `kararsizim` projesi alakasız, dokunma. Bulutta şu an 1 gerçek kullanıcı (Emir'in Google hesabı), 1 profil, 130 ilçe, 0 kort, 0 teklif/sohbet; `court-photos` (herkese açık) ve `message-images` (gizli) bucket'ları var; `expire-match-requests` zamanlanmış görevi saatte bir çalışıyor. Güvenlik danışmanı iki tür uyarı veriyor, ikisi de bilinçli: 10 `security definer` fonksiyon giriş yapan kullanıcıya açık (`is_admin`, `is_blocked_with`, `is_conversation_member`, `conversation_has_block`, `my_blocked_users`, `respond_to_match_request` vb.; hepsi yalnızca çağıranın kendi ilişkisini söyler ya da bilerek açık bir işlemdir; Faz 3 kapanışında gözden geçirildi) ve sızmış parola koruması kapalı (uygulamada parola yok). Supabase CLI girişli.
 - **Google OAuth:** Emir Google Cloud'da Web istemcisi açtı; bulut panelinde Google sağlayıcısı açık, `tennisapp://auth/callback` izinli adreslerde. Yerel anahtarlar `supabase/.env` içinde (git'e girmez; yoksa `npm run db:start` hata verir).
 - **EAS build'leri (iOS simülatör):** güncel `78dd8e3c-557a-4a33-b528-3098425a7071` (Faz 2: react-native-maps ve expo-location dahil; öncesi `ffde75f2…`). Yeni native paket eklenince yeni build şart: `npx eas-cli build --profile development --platform ios`, sonra `npx eas-cli build:run --platform ios --id <id>`. Yerel build yok (Xcode 16.4, SDK 58 için 26.4+ gerekir).
 - **Simülatör:** iPhone 16 Pro, UDID `3831642C-1F6B-4C39-B1E8-5F31512DDF0C`, iOS 18.6, dokunma alanı 402×874 nokta. Uygulama dosyası simülatörde kurulu.
@@ -65,6 +68,7 @@ Faz 3 için muhtemel sorular: başkalarının profilini görme için sınırlı 
 | Buluta migration | `npx supabase db push --remote --dry-run`, sonra `--yes` (CLI "agent" modunda onay ister) |
 | Fonksiyon deploy | `npx supabase functions deploy delete-account --remote=viwuflgjwkjtoiggmdpk --yes` |
 | Yazı tipi ligatür yaması | `npm run fonts` |
+| Simülatörde karşı tarafı oynat (yerel) | `node scripts/dev-player.mjs ornek-zeynep@test.local "Elif Test" send\|accept\|message <metin>\|read` |
 
 Önizleme sunucuları yerel `launch.json` dosyasında (`metro-local` → `start:local`, `metro-dev-client` → `npm start`, ikisi de 8081). Uygulamayı Metro'ya bağlamak: `xcrun simctl openurl booted "tennisapp://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8081"`.
 
@@ -88,20 +92,27 @@ Faz 3 için muhtemel sorular: başkalarının profilini görme için sınırlı 
 16. **Harita işaretleri** `tracksViewChanges={false}` ile çizilir; görünüm değişince (seçim) `key` değiştirilerek yeniden çizdirilir. Kart haritanın altını örterken `mapPadding` verilir ki Apple'ın "Legal" yazısı görünür kalsın.
 17. **Simülatörde konum:** sahte konum `xcrun simctl location booted set 40.99,29.03` (izinle ilgisi yok). Varsayılan konum Kaliforniya; 100 km kuralı yüzünden İstanbul kortlarında uzaklık görünmez. "Yol tarifi" Apple Haritalar'ı açar ve ilk seferde Haritalar'ın kendi izin penceresi çıkar; buna da dokunma, Emir'e kapattır.
 18. **e2e testi** yerel `SECRET_KEY`'i (`supabase status`) yalnızca kendi bıraktığı kort önerisini silmek için kullanır; bulutta çalışmaz (adres kontrolü var).
-19. **Örnek kortlar** `seed.sql` içinde, yalnızca `db reset`'te yüklenir. Yerel veriyi silmeden yüklemek için: `docker exec -i supabase_db_viwuflgjwkjtoiggmdpk psql -U postgres < supabase/seed.sql`.
+19. **Örnek veri** (8 kort, 10 oyuncu, 1 açık ilan) `seed.sql` içinde, yalnızca `db reset`'te yüklenir. Yerel veriyi silmeden yüklemek için: `docker exec -i supabase_db_viwuflgjwkjtoiggmdpk psql -U postgres < supabase/seed.sql`. ÖRNEK oyuncular `ornek-<ad>@test.local` ile kodla giriş yapabilir. Faz 3 kapanışında `db reset` yapıldı: simülatördeki eski "Elif Test" hesabı silindi, yeniden giriş ve onboarding gerekir.
+20. **Realtime kanal adı her abonelikte benzersiz olmalı** (`src/api/realtime.ts`). Aynı adla kapanırken yeniden açılan kanal olayları kaçırıyordu. Olaylar gecikmeli gelebilir: abonelikten hemen önce yazılan satırın olayı sonradan düşebilir; uygulama her olayda sorguyu tazelediği için sorun değil, testlerde olay içeriğe göre seçilir.
+21. **Ekranı kaldırabilecek işlemlerde `mutateAsync` kullan.** TanStack Query'de `mutate(..., { onSuccess })` geri çağrısı bileşen ekrandan kalkınca çalışmaz; engelden sonra profil "bulunamadı"ya dönüp menüyü kaldırdığı için geri dönüş çalışmıyordu.
+22. **RLS'li tablolarda engelli kişi görünmez:** engellenen kişinin adı gerekiyorsa (Ayarlar > Engellenenler) özel fonksiyon gerekir (`my_blocked_users`). Şikâyet hedef kontrolü de bu yüzden `report_target_exists` ile RLS dışından yapılır.
+23. **Zaman:** Teklif saatleri İstanbul saatiyle seçilir, UTC saklanır (Türkiye'de yaz saati yok, +3 sabit; `src/lib/time-slots.ts`). Seed'de saat yazarken `date_trunc('day', now(), 'Europe/Istanbul')` kullan.
 
 ## 7. Kod haritası (kısa)
 
 ```
 app/                 (auth) giriş+kod, (onboarding), (tabs) keşfet/hocalar/kortlar/profil,
-                     court/[id] (detay), court/suggest (öneri), profile/edit, settings,
+                     court/[id], court/suggest, player/[id], request/new, request/[id],
+                     chat/[id], report, blocked, (tabs)/matches, profile/edit, settings,
                      legal/*, auth/callback, dev/catalog
-src/api/             Supabase çağrıları (auth, profile, account, districts, health, courts)
+src/api/             Supabase çağrıları (auth, profile, account, districts, health, courts,
+                     players, requests, chat, safety, realtime)
 src/hooks/           use-session, use-profile, use-auth, use-districts, ...
 src/components/ui/   tasarım sistemi + imza bileşenleri;  profile/, onboarding/, system/,
-                     courts/ (harita, satır, öne çıkan kart, filtre sayfası, galeri, konum seçici)
+                     courts/, players/, requests/ (saat ve kort seçici), chat/, safety/
 src/lib/             validation (zod: profile, court), locations, geo (uzaklık, bölge),
-                     court-filters (filtre, sıralama, 100 km kuralı), directions, availability, ...
+                     court-filters (filtre, sıralama, 100 km kuralı), directions, availability,
+                     matchmaking (Keşfet sırası), time-slots (İstanbul saati), request-groups, ...
 supabase/            migrations/, functions/delete-account, templates/otp.html,
                      tests/database (pgTAP), tests/e2e/account-flow.mjs, config.jsonc
 docs/                ROADMAP.md (tek doğru kaynak), plans/faz-N.md, DEVIR.md (bu dosya)

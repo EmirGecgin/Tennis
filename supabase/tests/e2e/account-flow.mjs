@@ -1,59 +1,8 @@
 // Yerel Supabase'e karşı uçtan uca hesap akışı: `npm run test:e2e` (önce `npm run db:start`).
 // E-posta kodu → profil → fotoğraf → başka kullanıcıdan koruma → kort önerisi → hesap silme.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 
-import { createClient } from '@supabase/supabase-js';
-
-// Anahtarlar çalışan yerel yığından okunur; repoda anahtar tutulmaz.
-const status = JSON.parse(
-  execFileSync('npx', ['supabase', 'status', '-o', 'json'], {
-    encoding: 'utf8',
-    stdio: ['ignore', 'pipe', 'ignore'],
-  }),
-);
-const { API_URL, PUBLISHABLE_KEY, MAILPIT_URL, SECRET_KEY } = status;
-assert.match(API_URL, /^http:\/\/(127\.0\.0\.1|localhost):/, 'yalnızca yerel yığında çalışır');
-
-const newClient = () =>
-  createClient(API_URL, PUBLISHABLE_KEY, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-
-async function latestCode(email) {
-  for (let attempt = 0; attempt < 40; attempt += 1) {
-    const search = await fetch(
-      `${MAILPIT_URL}/api/v1/search?query=${encodeURIComponent(`to:${email}`)}`,
-    ).then((r) => r.json());
-    const id = search.messages?.[0]?.ID;
-    if (id) {
-      const message = await fetch(`${MAILPIT_URL}/api/v1/message/${id}`).then((r) => r.json());
-      const code = message.Text.match(/\b\d{6}\b/)?.[0];
-      assert.ok(code, 'e-postada 6 haneli kod olmalı');
-      return code;
-    }
-    await new Promise((resolve) => setTimeout(resolve, 250));
-  }
-  throw new Error(`E-posta gelmedi: ${email}`);
-}
-
-async function signIn(label) {
-  const client = newClient();
-  const email = `${label}-${Date.now()}@test.local`;
-  const sent = await client.auth.signInWithOtp({ email });
-  assert.equal(sent.error, null);
-  const verified = await client.auth.verifyOtp({
-    email,
-    token: await latestCode(email),
-    type: 'email',
-  });
-  assert.equal(verified.error, null);
-  return { client, id: verified.data.user.id };
-}
-
-const step = (name) => console.log(`✓ ${name}`);
-// En küçük geçerli JPEG başlangıcı; depo yalnızca içerik türünü ve boyutu denetler.
-const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xd9]);
+import { adminClient, API_URL, JPEG, PUBLISHABLE_KEY, signIn, step } from './helpers.mjs';
 
 const a = await signIn('a');
 const b = await signIn('b');
@@ -107,12 +56,15 @@ const nested = await a.client.storage
 assert.ok(nested.error, 'iç içe klasöre yükleme reddedilmeli');
 await b.client.storage.from('avatars').remove([path]);
 assert.equal((await fetch(publicUrl)).status, 200, 'başkası fotoğrafı silememeli');
-const peek = await b.client.from('profiles').select('id').eq('id', a.id);
-assert.deepEqual(peek.data, []);
+// Faz 3'ten beri profil kartları herkese açık; gizli alanlar ayrı tabloda ve kapalı.
+const peek = await b.client.from('profiles').select('full_name').eq('id', a.id).single();
+assert.equal(peek.data?.full_name, 'Elif Test');
+const secret = await b.client.from('profile_private').select('user_id');
+assert.deepEqual(secret.data, []);
 await b.client.from('profiles').update({ full_name: 'Ele Geçirildi' }).eq('id', a.id);
 const mine = await a.client.from('profiles').select('full_name').eq('id', a.id).single();
 assert.equal(mine.data.full_name, 'Elif Test');
-step('başka kullanıcı profili ve fotoğrafı göremiyor/değiştiremiyor');
+step('başka kullanıcı profil kartını görüyor ama değiştiremiyor; gizli alanlar kapalı');
 
 const suggestion = await a.client
   .from('courts')
@@ -142,9 +94,7 @@ const forgedVerify = await a.client
   .select('id');
 assert.deepEqual(forgedVerify.data, [], 'öneri sahibi kendi önerisini onaylayamamalı');
 // Kullanıcı öneriyi silemez; testin bıraktığı satırı yerel servis anahtarı temizler.
-const admin = createClient(API_URL, SECRET_KEY, {
-  auth: { persistSession: false, autoRefreshToken: false },
-});
+const admin = adminClient();
 const cleaned = await admin.from('courts').delete().eq('id', suggestion.data.id);
 assert.equal(cleaned.error, null, cleaned.error?.message);
 step('kort önerisi gönderildi; sahibi görüyor, başkası görmüyor, onaylanamıyor');

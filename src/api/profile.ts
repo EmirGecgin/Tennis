@@ -7,6 +7,13 @@ import type { ProfileInput } from '@/lib/validation/profile';
 import type { ProfileRow } from '@/types/domain';
 
 const BUCKET = 'avatars';
+
+/**
+ * Profilin bütün kolonları açıkça yazılır (`*` değil): tablo herkese okunur olduğu için yeni
+ * eklenen bir kolon fark edilmeden ekranlara ve önbelleğe akmasın.
+ */
+export const PROFILE_COLUMNS =
+  'id, full_name, avatar_url, bio, city, district, self_level, elo, trust_score, plays_singles, plays_doubles, availability, role, is_supporter, last_active_at, created_at, updated_at';
 const AVATAR_SIZE = 512;
 
 const toColumns = (input: ProfileInput) => ({
@@ -25,7 +32,7 @@ const toColumns = (input: ProfileInput) => ({
 export async function getProfile(userId: string): Promise<ProfileRow | null> {
   const { data, error } = await getSupabase()
     .from('profiles')
-    .select('*')
+    .select(PROFILE_COLUMNS)
     .eq('id', userId)
     .maybeSingle();
   if (error) throw error;
@@ -40,7 +47,7 @@ export async function createProfile(
   const { data, error } = await getSupabase()
     .from('profiles')
     .insert({ id: userId, ...toColumns(input), avatar_url: avatarPath })
-    .select('*')
+    .select(PROFILE_COLUMNS)
     .single();
   if (error) throw error;
   return data;
@@ -62,7 +69,7 @@ export async function updateProfile(
       ...(avatarPath === undefined ? {} : { avatar_url: avatarPath }),
     })
     .eq('id', current.id)
-    .select('*')
+    .select(PROFILE_COLUMNS)
     .single();
   if (error) throw error;
   return data;
@@ -95,4 +102,10 @@ export async function removeAvatar(path: string): Promise<void> {
 export function getAvatarUrl(path: string | null | undefined): string | null {
   if (!path) return null;
   return getSupabase().storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+/** Son aktifliği sunucuda gün başına yuvarlanmış olarak işaretler. Hata akışı bozmaz. */
+export async function touchLastActive(): Promise<void> {
+  const { error } = await getSupabase().rpc('touch_last_active');
+  if (error) throw error;
 }

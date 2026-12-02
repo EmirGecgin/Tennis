@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -15,8 +16,16 @@ import { countSlots, parseAvailability } from '@/lib/availability';
 import { useThemeColors } from '@/theme';
 import type { ProfileRow } from '@/types/domain';
 
+type ProfileSummaryProps = {
+  profile: ProfileRow;
+  /** Rol ve oyun türü rozetlerinin yanına eklenir (ör. "Bugün aktif"). */
+  extraBadge?: ReactNode;
+  /** Müsaitlik tablosundan hemen önce gösterilir (ör. ortak boş zaman). */
+  beforeAvailability?: ReactNode;
+};
+
 /** Profilin okunur görünümü: kort başlığı, seviye, güven puanı ve müsaitlik. */
-export function ProfileSummary({ profile }: { profile: ProfileRow }) {
+export function ProfileSummary({ profile, extraBadge, beforeAvailability }: ProfileSummaryProps) {
   const { t } = useTranslation();
   const colors = useThemeColors();
   const avatarUrl = useAvatarUrl(profile.avatar_url);
@@ -54,6 +63,7 @@ export function ProfileSummary({ profile }: { profile: ProfileRow }) {
           <Badge label={t(`role.${profile.role}`)} />
           {profile.plays_singles ? <Badge label={t('plays.singles')} /> : null}
           {profile.plays_doubles ? <Badge label={t('plays.doubles')} /> : null}
+          {extraBadge}
         </View>
       </View>
 
@@ -63,6 +73,8 @@ export function ProfileSummary({ profile }: { profile: ProfileRow }) {
           <Text>{profile.bio}</Text>
         </View>
       ) : null}
+
+      {beforeAvailability}
 
       <View className="gap-3">
         <Text variant="heading">{t('profileForm.availability')}</Text>

@@ -1,9 +1,9 @@
--- profiles ve avatars için RLS, yetki ve kural testleri: `npm run test:db`
+-- profiles, profile_private ve avatars için RLS, yetki ve kural testleri: `npm run test:db`
 begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(34);
+select plan(41);
 
 -- İki test kullanıcısı (A ve B).
 insert into auth.users (id, instance_id, aud, role, email)
@@ -15,6 +15,8 @@ values
 
 insert into public.profiles (id, full_name, city, district, self_level, plays_singles)
 values ('00000000-0000-0000-0000-00000000000b', 'Kerem Test', 'İstanbul', 'Beşiktaş', 'advanced', true);
+insert into public.profile_private (user_id, invite_code, expo_push_token)
+values ('00000000-0000-0000-0000-00000000000b', 'KEREM1', 'ExponentPushToken[gizli]');
 
 select ok(
   (select relrowsecurity from pg_class where oid = 'public.profiles'::regclass),
@@ -65,9 +67,40 @@ select lives_ok(
   'kullanıcı kendi profilini oluşturur'
 );
 select results_eq(
-  'select elo, trust_score from public.profiles',
+  $$select elo, trust_score from public.profiles
+    where id = '00000000-0000-0000-0000-00000000000a'$$,
   $$values (1200, 100)$$,
-  'yalnızca kendi satırını görür; Elo ve güven puanı sunucudan gelir'
+  'Elo ve güven puanı sunucudan gelir'
+);
+select results_eq(
+  $$select full_name, self_level::text from public.profiles
+    where id = '00000000-0000-0000-0000-00000000000b'$$,
+  $$values ('Kerem Test', 'advanced')$$,
+  'başkasının profil kartını okuyabilir'
+);
+select throws_ok(
+  'select invite_code from public.profiles', '42703', null,
+  'davet kodu artık profilde değil'
+);
+select is_empty(
+  'select 1 from public.profile_private',
+  'başkasının gizli alanlarını göremez'
+);
+select throws_ok(
+  $$insert into public.profile_private (user_id, invite_code)
+    values ('00000000-0000-0000-0000-00000000000a', 'BENIM')$$,
+  '42501', null,
+  'gizli alanları istemci yazamaz'
+);
+select lives_ok('select public.touch_last_active()', 'son aktifliği işaretleyebilir');
+select ok(
+  (select last_active_at = date_trunc('day', now(), 'Europe/Istanbul')
+   from public.profiles where id = '00000000-0000-0000-0000-00000000000a'),
+  'son aktiflik gün başına yuvarlanır'
+);
+select throws_ok(
+  'update public.profiles set last_active_at = now()', '42501', null,
+  'son aktiflik doğrudan yazılamaz'
 );
 select lives_ok(
   $$update public.profiles set full_name = 'Ele Geçirildi'
@@ -80,8 +113,6 @@ select throws_ok(
   'update public.profiles set trust_score = 100', '42501', null, 'güven puanı güncellenemez');
 select throws_ok(
   'update public.profiles set is_supporter = true', '42501', null, 'destekçi rozeti alınamaz');
-select throws_ok(
-  $$update public.profiles set invite_code = 'X'$$, '42501', null, 'davet kodu yazılamaz');
 select throws_ok(
   $$update public.profiles set role = 'admin'$$, '42501', null, 'admin rolü alınamaz');
 select throws_ok(
@@ -96,7 +127,10 @@ select lives_ok(
   'oyuncu/hoca rolü ve seviye değiştirilebilir'
 );
 select results_eq(
-  'select elo from public.profiles', $$values (1600)$$, 'seviye değişince Elo güncellenir');
+  $$select elo from public.profiles where id = '00000000-0000-0000-0000-00000000000a'$$,
+  $$values (1600)$$,
+  'seviye değişince Elo güncellenir'
+);
 
 -- Alan kuralları.
 select throws_ok(
@@ -183,6 +217,11 @@ delete from auth.users where id = '00000000-0000-0000-0000-00000000000a';
 select is_empty(
   $$select 1 from public.profiles where id = '00000000-0000-0000-0000-00000000000a'$$,
   'hesap silinince profil de silinir'
+);
+delete from auth.users where id = '00000000-0000-0000-0000-00000000000b';
+select is_empty(
+  $$select 1 from public.profile_private where user_id = '00000000-0000-0000-0000-00000000000b'$$,
+  'hesap silinince gizli alanlar da silinir'
 );
 
 select * from finish();

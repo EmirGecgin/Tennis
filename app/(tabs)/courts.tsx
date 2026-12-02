@@ -7,7 +7,6 @@ import { FlatList, View } from 'react-native';
 import { CourtFeatureCard } from '@/components/courts/court-feature-card';
 import {
   CourtFilterSheet,
-  FilterButton,
   type CourtFilterSheetHandle,
 } from '@/components/courts/court-filter-sheet';
 import { CourtMap } from '@/components/courts/court-map';
@@ -18,6 +17,7 @@ import {
   Card,
   Chip,
   EmptyState,
+  FilterButton,
   Icon,
   PressableScale,
   SegmentedControl,
@@ -270,6 +270,8 @@ export default function CourtsScreen() {
           </PressableScale>
           <FilterButton
             count={countActiveFilters(filters)}
+            label={t('courts.filters')}
+            activeLabel={t('courts.filtersA11y', { count: countActiveFilters(filters) })}
             onPress={() => sheetRef.current?.present()}
           />
         </View>

@@ -1,4 +1,3 @@
-import { SlidersHorizontal } from 'lucide-react-native';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -6,8 +5,6 @@ import { View } from 'react-native';
 import {
   Button,
   Chip,
-  Icon,
-  PressableScale,
   SegmentedControl,
   Sheet,
   surfaceColorClass,
@@ -25,28 +22,6 @@ import {
 } from '@/lib/court-filters';
 import { cn } from '@/lib/utils';
 import type { CourtSummary } from '@/types/domain';
-
-/** Başlıktaki filtre düğmesi; seçili filtre sayısını gösterir. */
-export function FilterButton({ count, onPress }: { count: number; onPress: () => void }) {
-  const { t } = useTranslation();
-  return (
-    <PressableScale
-      accessibilityRole="button"
-      accessibilityLabel={count > 0 ? t('courts.filtersA11y', { count }) : t('courts.filters')}
-      onPress={onPress}
-      className="h-11 w-11 items-center justify-center rounded-full border border-line bg-surface"
-    >
-      <Icon as={SlidersHorizontal} size={20} />
-      {count > 0 ? (
-        <View className="absolute -right-1 -top-1 h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1">
-          <Text variant="label" className="text-on-accent">
-            {count}
-          </Text>
-        </View>
-      ) : null}
-    </PressableScale>
-  );
-}
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
