@@ -44,6 +44,8 @@ const config: ExpoConfig = {
     'expo-image',
     'expo-localization',
     'expo-web-browser',
+    // Skor kartını sistem paylaşım sayfasıyla paylaşmak için (Faz 4).
+    'expo-sharing',
     [
       'expo-image-picker',
       // Yalnızca galeri kullanılıyor; kamera ve mikrofon izni istenmez.
