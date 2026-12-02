@@ -35,13 +35,13 @@ const themes = {
     background: palette.light.court,
     text: palette.light.onCourt,
     lines: palette.light.onCourt,
-    linesOpacity: 0.12,
+    linesOpacity: 0.3,
   },
   paper: {
     background: palette.light.background,
     text: palette.light.text,
     lines: palette.light.primary,
-    linesOpacity: 0.1,
+    linesOpacity: 0.25,
   },
 } as const;
 
@@ -78,11 +78,14 @@ export function ScoreCard({ ref, theme, names, sets, winner, subtitle, date }: S
       }}
       className="overflow-hidden px-6 pb-7 pt-8"
     >
+      {/* Kort çizimi başlıkla sonuç arasındaki boşlukta durur; metnin arkasına geçmez. */}
       <CourtLines
         fit="meet"
         color={colors.lines}
         opacity={colors.linesOpacity}
-        className="bottom-6 left-6 right-6 top-24"
+        strokeWidth={1.25}
+        // Kart 480 yüksekliğinde: çizim 78'den başlar, 150 yüksekliğinde.
+        className="bottom-[252px] left-6 right-6 top-[78px]"
       />
 
       <View className="flex-row items-center justify-between">
