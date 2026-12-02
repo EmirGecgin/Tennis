@@ -816,7 +816,7 @@
         "tooManySets": "Maç bitti, fazladan set var.",
         "decided": "Bu skorla maç bitmiş; \"Yarım kaldı\"yı kapat."
       },
-      "hint": "Oyun sayılarını tabela gibi gir; 7-6'da tiebreak satırı açılır."
+      "hint": "Her oyuncunun set skoruna dokun; 7-6'da tiebreak satırı açılır."
     }
   }
 }

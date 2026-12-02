@@ -18,6 +18,7 @@ export * from './option-card';
 export * from './player-card';
 export * from './pressable-scale';
 export * from './score-display';
+export * from './score-picker';
 export * from './score-stepper';
 export * from './segmented-control';
 export * from './sheet';

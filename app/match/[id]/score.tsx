@@ -12,6 +12,7 @@ import {
   Chip,
   EmptyState,
   ScoreDisplay,
+  ScorePicker,
   ScoreStepper,
   Skeleton,
   Text,
@@ -94,6 +95,41 @@ function formatDelta(delta: number): string {
   if (delta > 0) return `+${delta}`;
   if (delta < 0) return `−${Math.abs(delta)}`;
   return '0';
+}
+
+type StepperPairProps = {
+  names: { a: string; b: string };
+  values: Pair;
+  max: number;
+  /** Ekran okuyucu etiketinin başı, ör. "Tiebreak". */
+  labelPrefix?: string;
+  emphasis?: (side: 'a' | 'b') => 'win' | 'lose' | 'none';
+  onChange: (side: 'a' | 'b', value: number) => void;
+};
+
+/** Tiebreak puanları için yan yana iki sayaç (0–7 çipleri yetmez); üstlerinde oyuncu adı. */
+function StepperPair({ names, values, max, labelPrefix, emphasis, onChange }: StepperPairProps) {
+  const { t } = useTranslation();
+  return (
+    <View className="flex-row items-start">
+      {(['a', 'b'] as const).map((side) => (
+        <View key={side} className="flex-1 items-center gap-1 px-1">
+          <Text variant="label" numberOfLines={1}>
+            {names[side]}
+          </Text>
+          <ScoreStepper
+            value={values[side]}
+            max={max}
+            emphasis={emphasis?.(side)}
+            onChange={(value) => onChange(side, value)}
+            label={[labelPrefix, names[side], String(values[side])].filter(Boolean).join(', ')}
+            decreaseLabel={t('match.score.decrease', { name: names[side] })}
+            increaseLabel={t('match.score.increase', { name: names[side] })}
+          />
+        </View>
+      ))}
+    </View>
+  );
 }
 
 export default function MatchScoreScreen() {
@@ -249,15 +285,6 @@ export default function MatchScoreScreen() {
       {scoring ? (
         <>
           <Text variant="caption">{t('match.score.hint')}</Text>
-          <View className="flex-row gap-4">
-            <Text variant="bodyStrong" numberOfLines={1} className="flex-1 text-center">
-              {names.a}
-            </Text>
-            <Text variant="bodyStrong" numberOfLines={1} className="flex-1 text-center">
-              {names.b}
-            </Text>
-          </View>
-
           {setRows.map((index) => {
             const isThird = index === 2;
             const matchTiebreak = isThird && draft.third === 'matchTiebreak';
@@ -265,7 +292,6 @@ export default function MatchScoreScreen() {
             const outcome = setOutcome(toSet(games, draft.tiebreaks[index], matchTiebreak));
             const emphasis = (side: 'a' | 'b') =>
               outcome === side ? 'win' : outcome === 'a' || outcome === 'b' ? 'lose' : 'none';
-            const max = matchTiebreak ? TIEBREAK_MAX : SET_MAX;
             return (
               <View key={index} className="gap-3 border-t border-line pt-4">
                 <Text variant="label">
@@ -292,40 +318,38 @@ export default function MatchScoreScreen() {
                     </View>
                   </View>
                 ) : null}
-                <View className="flex-row items-center">
-                  {(['a', 'b'] as const).map((side) => (
-                    <ScoreStepper
+                {matchTiebreak ? (
+                  <StepperPair
+                    names={names}
+                    values={games}
+                    max={TIEBREAK_MAX}
+                    emphasis={emphasis}
+                    onChange={(side, value) => update(index, 'games', side, value)}
+                  />
+                ) : (
+                  (['a', 'b'] as const).map((side) => (
+                    <ScorePicker
                       key={side}
-                      className="flex-1"
+                      label={names[side]}
                       value={games[side]}
-                      max={max}
+                      max={SET_MAX}
                       emphasis={emphasis(side)}
                       onChange={(value) => update(index, 'games', side, value)}
-                      label={`${names[side]}, ${games[side]}`}
-                      decreaseLabel={t('match.score.decrease', { name: names[side] })}
-                      increaseLabel={t('match.score.increase', { name: names[side] })}
                     />
-                  ))}
-                </View>
+                  ))
+                )}
                 {!matchTiebreak && isSevenSix(games) ? (
                   <View className="gap-2 rounded-card bg-surface-muted py-3">
                     <Text variant="label" className="text-center">
                       {t('match.score.tiebreak')}
                     </Text>
-                    <View className="flex-row items-center">
-                      {(['a', 'b'] as const).map((side) => (
-                        <ScoreStepper
-                          key={side}
-                          className="flex-1"
-                          value={draft.tiebreaks[index][side]}
-                          max={TIEBREAK_MAX}
-                          onChange={(value) => update(index, 'tiebreaks', side, value)}
-                          label={`${t('match.score.tiebreak')}, ${names[side]}, ${draft.tiebreaks[index][side]}`}
-                          decreaseLabel={t('match.score.decrease', { name: names[side] })}
-                          increaseLabel={t('match.score.increase', { name: names[side] })}
-                        />
-                      ))}
-                    </View>
+                    <StepperPair
+                      names={names}
+                      values={draft.tiebreaks[index]}
+                      max={TIEBREAK_MAX}
+                      labelPrefix={t('match.score.tiebreak')}
+                      onChange={(side, value) => update(index, 'tiebreaks', side, value)}
+                    />
                   </View>
                 ) : null}
               </View>

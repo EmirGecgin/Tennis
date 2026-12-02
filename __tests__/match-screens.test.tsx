@@ -92,12 +92,11 @@ describe('skor girişi', () => {
     const send = screen.getByRole('button', { name: 'Gönder' });
     expect(send).toBeDisabled();
 
-    // Zeynep (a) iki seti de 6-0 alır: her setin ilk "+" düğmesi a tarafı.
-    const plusA = screen.getAllByRole('button', { name: 'Zeynep Aksoy oyun sayısını artır' });
-    for (let i = 0; i < 6; i += 1) {
-      await fireEvent.press(plusA[0]!);
-      await fireEvent.press(plusA[1]!);
-    }
+    // Zeynep (a) iki seti de 6-0 alır: her set için bir dokunuş (hızlı seçim çipleri).
+    const six = screen.getAllByRole('radio', { name: 'Zeynep Aksoy, 6' });
+    expect(six).toHaveLength(2);
+    await fireEvent.press(six[0]!);
+    await fireEvent.press(six[1]!);
     expect(screen.getByText('Zeynep Aksoy kazanır')).toBeTruthy();
     expect(screen.getByText('Tahmini Elo değişimin: +20')).toBeTruthy();
     expect(send).not.toBeDisabled();
@@ -114,6 +113,18 @@ describe('skor girişi', () => {
       },
       expect.anything(),
     );
+  });
+
+  it('7-6 seçilince tiebreak sayaçları açılır', async () => {
+    withMatch(baseMatch);
+    jest
+      .mocked(useSubmitResult)
+      .mockReturnValue(mutation() as unknown as ReturnType<typeof useSubmitResult>);
+    await render(<MatchScoreScreen />, { wrapper });
+    expect(screen.queryByText('Tiebreak')).toBeNull();
+    await fireEvent.press(screen.getAllByRole('radio', { name: 'Zeynep Aksoy, 7' })[0]!);
+    await fireEvent.press(screen.getAllByRole('radio', { name: 'Deniz Kaplan, 6' })[0]!);
+    expect(screen.getByText('Tiebreak')).toBeTruthy();
   });
 
   it('çiftlere 4. kişi maçında skorsuz "Oynadık" gönderilebilir', async () => {
