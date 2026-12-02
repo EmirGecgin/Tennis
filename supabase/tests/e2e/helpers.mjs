@@ -19,7 +19,7 @@ export const newClient = () =>
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-/** Yalnızca yerel temizlik için (testin bıraktığı satırlar ve dosyalar). */
+/** Yalnızca yerelde: testin bıraktığı satırları silmek ve maç saatini geçmişe almak için. */
 export const adminClient = () =>
   createClient(API_URL, SECRET_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
 
