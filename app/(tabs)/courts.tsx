@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { LocateFixed, X } from 'lucide-react-native';
+import { LocateFixed, Plus, X } from 'lucide-react-native';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
@@ -86,6 +86,8 @@ export default function CourtsScreen() {
 
   const selected = ranked.find((court) => court.id === selectedId) ?? null;
 
+  const suggestCourt = () => router.push('/court/suggest');
+
   const openCourt = (id: string) => router.push({ pathname: '/court/[id]', params: { id } });
 
   const nearMe = async () => {
@@ -155,6 +157,7 @@ export default function CourtsScreen() {
         <EmptyState
           title={t('courts.empty.city.title')}
           description={t('courts.empty.city.description', { city })}
+          action={{ label: t('courts.suggest'), icon: Plus, onPress: suggestCourt }}
         />
       );
     }
@@ -220,6 +223,18 @@ export default function CourtsScreen() {
             {first ? <CourtFeatureCard court={first} onPress={() => openCourt(first.id)} /> : null}
           </View>
         }
+        ListFooterComponent={
+          <View className="items-start gap-3 pt-8">
+            <Text variant="caption">{t('courts.suggestPrompt')}</Text>
+            <Button
+              variant="outline"
+              size="sm"
+              icon={Plus}
+              label={t('courts.suggest')}
+              onPress={suggestCourt}
+            />
+          </View>
+        }
         renderItem={({ item, index }) => (
           <CourtRow
             court={item}
@@ -244,10 +259,20 @@ export default function CourtsScreen() {
             </Text>
           ) : null}
         </View>
-        <FilterButton
-          count={countActiveFilters(filters)}
-          onPress={() => sheetRef.current?.present()}
-        />
+        <View className="flex-row gap-2">
+          <PressableScale
+            accessibilityRole="button"
+            accessibilityLabel={t('courts.suggest')}
+            onPress={suggestCourt}
+            className="h-11 w-11 items-center justify-center rounded-full border border-line bg-surface"
+          >
+            <Icon as={Plus} size={20} />
+          </PressableScale>
+          <FilterButton
+            count={countActiveFilters(filters)}
+            onPress={() => sheetRef.current?.present()}
+          />
+        </View>
       </View>
 
       <SegmentedControl

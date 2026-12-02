@@ -378,7 +378,9 @@
       "servicesOff": "Telefonun konum servisi kapalı.",
       "unavailable": "Konumun şu an alınamadı.",
       "outsideCity": "{{city}} dışındasın gibi görünüyor, kortları ilçeye göre sıralıyoruz."
-    }
+    },
+    "suggest": "Kort öner",
+    "suggestPrompt": "Listede olmayan bir kort mu var?"
   },
   "courtDetail": {
     "directions": "Yol tarifi",
@@ -397,5 +399,42 @@
       "description": "Kaldırılmış ya da henüz onaylanmamış olabilir."
     },
     "openError": "Bağlantı açılamadı."
+  },
+  "courtSuggest": {
+    "title": "Kort öner",
+    "intro": "Listede olmayan bir kort mu biliyorsun? Bize anlat, inceleyip ekleyelim.",
+    "name": "Kortun adı",
+    "namePlaceholder": "Ör. Moda Tenis Kulübü",
+    "district": "İlçe",
+    "districtPick": "İlçe seç",
+    "location": "Konum",
+    "locationHint": "Haritayı kaydırıp iğneyi kortun üstüne getir.",
+    "locationSet": "Konum işaretlendi.",
+    "useMyLocation": "Konumumu kullan",
+    "surfaces": "Zemin",
+    "setting": "Açık / kapalı",
+    "phone": "Telefon (isteğe bağlı)",
+    "website": "Web sitesi (isteğe bağlı)",
+    "note": "Not (isteğe bağlı)",
+    "notePlaceholder": "Ör. Kulübün içinde, üye olmayan da kiralayabiliyor.",
+    "submit": "Öneriyi gönder",
+    "submitError": "Öneri gönderilemedi. Bağlantını kontrol edip tekrar dene.",
+    "pendingLimit": "İncelenmeyi bekleyen 5 önerin var. Onlara bakınca yenisini gönderebilirsin.",
+    "done": {
+      "title": "Top bizde!",
+      "description": "Önerin için teşekkürler. İnceleyip ekleyince herkes görecek; o zamana kadar listede \"İnceleniyor\" olarak duruyor.",
+      "action": "Kortlara dön"
+    },
+    "errors": {
+      "nameShort": "Kortun adını yaz.",
+      "nameLong": "Ad en fazla 80 karakter olabilir.",
+      "districtRequired": "İlçe seç.",
+      "locationRequired": "Haritada kortun yerini işaretle.",
+      "surfaceRequired": "En az bir zemin seç.",
+      "settingRequired": "Açık mı, kapalı mı, seç.",
+      "phoneInvalid": "Telefonu 0212 555 00 00 gibi yaz.",
+      "websiteInvalid": "Geçerli bir https adresi yaz.",
+      "noteLong": "Not en fazla 500 karakter olabilir."
+    }
   }
 }
