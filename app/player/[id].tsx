@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { commonSlotsText } from '@/components/players/player-text';
+import { MatchRecord } from '@/components/matches/match-record';
 import { ProfileSummary } from '@/components/profile/profile-summary';
 import { Screen } from '@/components/system/screen';
 import { UserActions } from '@/components/safety/user-actions';
@@ -82,6 +83,7 @@ export default function PlayerScreen() {
     >
       <ProfileSummary
         profile={player}
+        afterBadges={<MatchRecord userId={player.id} />}
         extraBadge={
           activity ? <Badge tone="success" label={t(`discover.activity.${activity}`)} /> : null
         }

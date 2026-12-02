@@ -1,12 +1,8 @@
 // Bu dosya `npm run db:types` ile üretildi; elle düzenleme.
+
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: '17.1';
-  };
   public: {
     Tables: {
       blocks: {
@@ -210,6 +206,49 @@ export type Database = {
         };
         Relationships: [];
       };
+      elo_history: {
+        Row: {
+          created_at: string;
+          elo_after: number;
+          elo_before: number;
+          id: string;
+          match_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          elo_after: number;
+          elo_before: number;
+          id?: string;
+          match_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          elo_after?: number;
+          elo_before?: number;
+          id?: string;
+          match_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'elo_history_match_id_fkey';
+            columns: ['match_id'];
+            isOneToOne: false;
+            referencedRelation: 'matches';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'elo_history_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       match_requests: {
         Row: {
           accepted_by: string | null;
@@ -302,6 +341,163 @@ export type Database = {
           {
             foreignKeyName: 'match_requests_to_user_fkey';
             columns: ['to_user'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      matches: {
+        Row: {
+          cancelled_at: string | null;
+          cancelled_by: string | null;
+          confirmed_at: string | null;
+          confirmed_by: string | null;
+          court_id: string | null;
+          created_at: string;
+          dispute_reason: string | null;
+          id: string;
+          no_show_user: string | null;
+          player_a: string | null;
+          player_b: string | null;
+          player_c: string | null;
+          player_d: string | null;
+          request_id: string | null;
+          scheduled_at: string;
+          score: Json | null;
+          status: Database['public']['Enums']['match_status'];
+          submitted_at: string | null;
+          submitted_by: string | null;
+          type: Database['public']['Enums']['match_request_type'];
+          unfinished: boolean;
+          updated_at: string;
+          winner: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          cancelled_at?: string | null;
+          cancelled_by?: string | null;
+          confirmed_at?: string | null;
+          confirmed_by?: string | null;
+          court_id?: string | null;
+          created_at?: string;
+          dispute_reason?: string | null;
+          id?: string;
+          no_show_user?: string | null;
+          player_a?: string | null;
+          player_b?: string | null;
+          player_c?: string | null;
+          player_d?: string | null;
+          request_id?: string | null;
+          scheduled_at: string;
+          score?: Json | null;
+          status?: Database['public']['Enums']['match_status'];
+          submitted_at?: string | null;
+          submitted_by?: string | null;
+          type: Database['public']['Enums']['match_request_type'];
+          unfinished?: boolean;
+          updated_at?: string;
+          winner?: string | null;
+        };
+        Update: {
+          cancelled_at?: string | null;
+          cancelled_by?: string | null;
+          confirmed_at?: string | null;
+          confirmed_by?: string | null;
+          court_id?: string | null;
+          created_at?: string;
+          dispute_reason?: string | null;
+          id?: string;
+          no_show_user?: string | null;
+          player_a?: string | null;
+          player_b?: string | null;
+          player_c?: string | null;
+          player_d?: string | null;
+          request_id?: string | null;
+          scheduled_at?: string;
+          score?: Json | null;
+          status?: Database['public']['Enums']['match_status'];
+          submitted_at?: string | null;
+          submitted_by?: string | null;
+          type?: Database['public']['Enums']['match_request_type'];
+          unfinished?: boolean;
+          updated_at?: string;
+          winner?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'matches_cancelled_by_fkey';
+            columns: ['cancelled_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_confirmed_by_fkey';
+            columns: ['confirmed_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_court_id_fkey';
+            columns: ['court_id'];
+            isOneToOne: false;
+            referencedRelation: 'courts';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_no_show_user_fkey';
+            columns: ['no_show_user'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_player_a_fkey';
+            columns: ['player_a'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_player_b_fkey';
+            columns: ['player_b'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_player_c_fkey';
+            columns: ['player_c'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_player_d_fkey';
+            columns: ['player_d'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_request_id_fkey';
+            columns: ['request_id'];
+            isOneToOne: true;
+            referencedRelation: 'match_requests';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_submitted_by_fkey';
+            columns: ['submitted_by'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'matches_winner_fkey';
+            columns: ['winner'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
@@ -516,6 +712,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      adjust_trust: { Args: { delta: number; target: string }; Returns: undefined };
       can_see_open_request: {
         Args: {
           request: Omit<
@@ -526,26 +723,58 @@ export type Database = {
         Returns: boolean;
       };
       can_upload_message_image: { Args: { path: string }; Returns: boolean };
-      conversation_has_block: {
-        Args: { conversation: string };
-        Returns: boolean;
+      cancel_match: { Args: { match_id: string }; Returns: undefined };
+      confirm_match_result: {
+        Args: { confirmer?: string; target_match: string };
+        Returns: undefined;
       };
-      expire_match_requests: {
-        Args: Record<PropertyKey, never>;
-        Returns: number;
-      };
+      conversation_has_block: { Args: { conversation: string }; Returns: boolean };
+      elo_k_factor: { Args: { target: string }; Returns: number };
+      expire_match_requests: { Args: Record<PropertyKey, never>; Returns: number };
+      finalize_no_show: { Args: { confirmer?: string; target_match: string }; Returns: undefined };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_blocked_with: { Args: { other: string }; Returns: boolean };
-      is_conversation_member: {
-        Args: { conversation: string };
-        Returns: boolean;
-      };
+      is_conversation_member: { Args: { conversation: string }; Returns: boolean };
       is_member_of_image_path: { Args: { path: string }; Returns: boolean };
       is_valid_availability: { Args: { value: Json }; Returns: boolean };
-      match_request_pending_limit: {
-        Args: Record<PropertyKey, never>;
-        Returns: number;
+      is_valid_tiebreak: { Args: { target: number; x: number; y: number }; Returns: boolean };
+      lock_my_match: {
+        Args: { target_match: string };
+        Returns: {
+          cancelled_at: string | null;
+          cancelled_by: string | null;
+          confirmed_at: string | null;
+          confirmed_by: string | null;
+          court_id: string | null;
+          created_at: string;
+          dispute_reason: string | null;
+          id: string;
+          no_show_user: string | null;
+          player_a: string | null;
+          player_b: string | null;
+          player_c: string | null;
+          player_d: string | null;
+          request_id: string | null;
+          scheduled_at: string;
+          score: Json | null;
+          status: Database['public']['Enums']['match_status'];
+          submitted_at: string | null;
+          submitted_by: string | null;
+          type: Database['public']['Enums']['match_request_type'];
+          unfinished: boolean;
+          updated_at: string;
+          winner: string | null;
+        };
+        SetofOptions: {
+          from: '*';
+          to: 'matches';
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
       };
+      match_request_pending_limit: { Args: Record<PropertyKey, never>; Returns: number };
+      match_response_window: { Args: Record<PropertyKey, never>; Returns: string };
+      match_result_deadline: { Args: Record<PropertyKey, never>; Returns: string };
       my_blocked_users: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -570,30 +799,55 @@ export type Database = {
           unread_count: number;
         }[];
       };
+      player_match_stats: {
+        Args: { target: string };
+        Returns: {
+          losses: number;
+          played: number;
+          wins: number;
+        }[];
+      };
+      player_recent_matches: {
+        Args: { max_count?: number; target: string };
+        Returns: {
+          match_id: string;
+          opponent_id: string;
+          played_at: string;
+          score: Json;
+          type: Database['public']['Enums']['match_request_type'];
+          unfinished: boolean;
+          won: boolean;
+        }[];
+      };
+      process_matches: { Args: Record<PropertyKey, never>; Returns: number };
+      report_no_show: { Args: { match_id: string }; Returns: undefined };
       report_target_exists: {
-        Args: {
-          kind: Database['public']['Enums']['report_target'];
-          target: string;
-        };
+        Args: { kind: Database['public']['Enums']['report_target']; target: string };
         Returns: boolean;
       };
       respond_to_match_request: {
         Args: { action: string; chosen_time?: string; request_id: string };
         Returns: string;
       };
-      starting_elo: {
-        Args: { level: Database['public']['Enums']['self_level'] };
-        Returns: number;
-      };
-      touch_last_active: {
-        Args: Record<PropertyKey, never>;
+      respond_to_match_result: {
+        Args: { action: string; match_id: string; reason?: string };
         Returns: undefined;
       };
+      score_int: { Args: { value: Json }; Returns: number };
+      starting_elo: { Args: { level: Database['public']['Enums']['self_level'] }; Returns: number };
+      submit_match_result: {
+        Args: { match_id: string; score?: Json; unfinished?: boolean };
+        Returns: undefined;
+      };
+      touch_last_active: { Args: Record<PropertyKey, never>; Returns: undefined };
+      validate_match_score: { Args: { score: Json; unfinished?: boolean }; Returns: string };
     };
     Enums: {
       court_surface: 'hard' | 'clay' | 'grass' | 'carpet';
       match_request_status: 'pending' | 'accepted' | 'declined' | 'cancelled' | 'expired';
       match_request_type: 'singles' | 'doubles_fourth' | 'practice';
+      match_status:
+        'scheduled' | 'awaiting_result' | 'completed' | 'disputed' | 'no_show' | 'cancelled';
       report_reason:
         'harassment' | 'fake_profile' | 'no_show' | 'inappropriate_photo' | 'spam' | 'other';
       report_status: 'open' | 'reviewed' | 'actioned' | 'dismissed';
@@ -621,9 +875,7 @@ export type Tables<
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
       Row: infer R;
@@ -646,9 +898,7 @@ export type TablesInsert<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Insert: infer I;
     }
@@ -670,9 +920,7 @@ export type TablesUpdate<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Update: infer U;
     }
@@ -694,9 +942,7 @@ export type Enums<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
     : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
     ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
@@ -710,9 +956,7 @@ export type CompositeTypes<
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
     : never) = never,
-> = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
-}
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
     ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
@@ -724,6 +968,14 @@ export const Constants = {
       court_surface: ['hard', 'clay', 'grass', 'carpet'],
       match_request_status: ['pending', 'accepted', 'declined', 'cancelled', 'expired'],
       match_request_type: ['singles', 'doubles_fourth', 'practice'],
+      match_status: [
+        'scheduled',
+        'awaiting_result',
+        'completed',
+        'disputed',
+        'no_show',
+        'cancelled',
+      ],
       report_reason: [
         'harassment',
         'fake_profile',

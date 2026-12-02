@@ -2,7 +2,7 @@
 
 > **Not:** Bu dosya projenin tek doğru kaynağıdır. Her oturumun başında önce [DEVIR.md](DEVIR.md)'yi (şu anki durum, tuzaklar, komutlar), sonra bu dosyayı oku, "Durum" bölümünden hangi fazda olduğumuzu bul ve sadece o fazın işlerini yap. Kurallar için "Çalışma Kuralları" bölümüne bak.
 
-**Çalışma adı:** Kort *(geçici — App Store'da "Kort: Find Tennis Partners" adlı bir uygulama zaten var, yayından önce isim değişecek. İsmi kod içinde tek bir sabitte tut: `APP_NAME`)*
+**Uygulama adı:** Kortta *(2026-12-02'de Emir karar verdi; önceki çalışma adı "Kort" App Store'da başka bir uygulamada vardı. İsim kod içinde tek bir sabitte: `APP_NAME`, kaynağı `src/config/app-identity.json`. Mağaza adının uygunluğu App Store Connect ve Google Play'de ad ayrılırken kontrol edilecek)*
 
 ---
 
@@ -349,14 +349,22 @@ Ayrıntılı plan: [docs/plans/faz-3.md](plans/faz-3.md)
 > - **Sekme sayısı** 5 oldu; Faz 8'de Pazar gelince yeniden konuşulacak.
 
 ### Faz 4 — Maç sonucu, Elo, güven puanı, skor kartı
-- [ ] Maç akışı (Bölüm 7): skor girme (set set, tiebreak destekli), onay/itiraz, otomatik onay
-- [ ] `confirm_match_result()` fonksiyonu + Elo + `elo_history` + güven puanı güncellemesi (SQL testleriyle)
-- [ ] Gelmeme bildirimi ve geç iptal cezası
-- [ ] Profilde: maç geçmişi, galibiyet/mağlubiyet, Elo grafiği
-- [ ] **Paylaşılabilir skor kartı:** maç sonrası şık bir görsel (oyuncular, skor, kort, tarih, logo) üret → `react-native-view-shot` + paylaşım sayfası; Instagram Stories'e doğrudan paylaşım (destekleniyorsa), değilse sistem paylaşımı
-- [ ] Kazanınca küçük kutlama animasyonu
+- [x] Maç akışı (Bölüm 7): skor girme (set set, tiebreak destekli), onay/itiraz, otomatik onay
+- [x] `confirm_match_result()` fonksiyonu + Elo + `elo_history` + güven puanı güncellemesi (SQL testleriyle)
+- [x] Gelmeme bildirimi ve geç iptal cezası
+- [x] Profilde: maç geçmişi, galibiyet/mağlubiyet, Elo grafiği
+- [x] **Paylaşılabilir skor kartı:** maç sonrası şık bir görsel (oyuncular, skor, kort, tarih, logo) üret → `react-native-view-shot` + paylaşım sayfası; Instagram Stories'e doğrudan paylaşım (destekleniyorsa), değilse sistem paylaşımı *(sistem paylaşımı; doğrudan Stories sonraya, karar 8)*
+- [x] Kazanınca küçük kutlama animasyonu
 
 **Kabul:** Onaylanan maç sonrası iki oyuncunun Elo'su doğru değişiyor (test), itirazlı maç Elo'yu etkilemiyor, skor kartı görsel olarak üretilip paylaşılabiliyor.
+
+Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
+
+> **Faz 4 kapanış notu (2026-12-02):** Kabul kriteri yerel Supabase'de sağlandı: pgTAP (Elo örnekleri, K geçişi, itirazlı maçta Elo değişmez, 72 saat otomatik onay, gelmeme ve geç iptal cezaları), iki kullanıcılı uçtan uca test (`supabase/tests/e2e/match-result-flow.mjs`) ve iOS simülatöründe yeni build ile (skor girişi, onay, profil, 1080×1920 skor kartı paylaşım sayfası, kutlama). Migration'lar buluta uygulandı. Açık maddeler:
+> - **Push bildirimleri** (skor onayı bekliyor, maç hatırlatma) ve **itirazlı maçların admin ekranı** Faz 6'da; o zamana kadar itirazlar SQL ile (`matches.status = 'disputed'`). İtiraz sonradan kabul edilirse Elo `elo_history` ile geri alınabilir.
+> - **Instagram Stories'e doğrudan paylaşım** (Facebook App ID gerekir) ve **çiftler Elo'su** sonraya.
+> - **Ekran metinleri** (`match`, `record`, `scoreCard`, `celebration`) diğerleriyle birlikte onaya sunulacak.
+> - **Skor girişi çipleri** ~42pt genişliğinde; gerçek cihazda dar gelirse 0–7 satırı kaydırılabilir yapılır.
 
 ### Faz 5 — Hoca profilleri ve ilanları
 - [ ] Hoca olma akışı: `coach_profiles` formu (başlık, açıklama, fiyat aralığı, semtler, müsaitlik, galeri)
@@ -464,7 +472,8 @@ Ayrıntılı plan: [docs/plans/faz-3.md](plans/faz-3.md)
 ## 10. Emir'in Yapması Gerekenler (elle yapılacaklar)
 
 - [ ] Hesaplar: Supabase, Expo (EAS), Apple Developer Program, Google Play Console, RevenueCat (Faz 7), Sentry
-- [ ] Uygulama adı + logo kararı (mevcut "Kort" adı kullanılamaz)
+- [x] Uygulama adı: **Kortta** (2026-12-02)
+- [ ] Logo kararı
 - [ ] `design/references/` klasörüne beğendiğin ekran görüntülerini koymak (Mobbin, Dribbble, Strava, Playtomic, Nike...)
 - [ ] Gerçek kort verileri ve lansman öncesi ipucu içerikleri
 - [ ] Gerçek cihazlarda test; test grubu (tenis çevresi + birkaç hoca)
@@ -483,8 +492,8 @@ Ayrıntılı plan: [docs/plans/faz-3.md](plans/faz-3.md)
 | Faz 1 — Giriş & profil | ✅ Tamamlandı (Apple girişi, bulutta SMTP ve metin onayı açık) |
 | Faz 2 — Kort haritası | ✅ Tamamlandı (gerçek kort verisi ve Android harita anahtarı açık) |
 | Faz 3 — Eşleşme & mesaj | ✅ Tamamlandı (push bildirimleri ve admin şikâyet ekranı Faz 6'da) |
-| Faz 4 — Maç, Elo, skor kartı | ⏳ Sıradaki |
-| Faz 5 — Hocalar | ⬜ |
+| Faz 4 — Maç, Elo, skor kartı | ✅ Tamamlandı (push bildirimi ve itiraz admin ekranı Faz 6'da) |
+| Faz 5 — Hocalar | ⏳ Sıradaki |
 | Faz 6 — Bildirim, moderasyon, MVP | ⬜ |
 | Faz 7 — Para kazanma | ⬜ |
 | Faz 8 — İkinci el | ⬜ |
@@ -533,3 +542,9 @@ Ayrıntılı plan: [docs/plans/faz-3.md](plans/faz-3.md)
 - **2026-12-02:** Keşfet sırası: Elo farkı 100'lük dilimlerle karşılaştırılır, aynı dilimde ortak müsaitlik ve son aktiflik öne geçer; büyük kartın başlığı bu yüzden "Sana en uygun". Son aktiflik İstanbul gün başına yuvarlanır.
 - **2026-12-02:** Mesajlar silinmez ve düzenlenmez (şikâyet kanıtı). Engellenenlerin adı yalnızca engelleyene `my_blocked_users()` ile gösterilir. Kullanıcıya özel bilgi veren yardımcı fonksiyonlar yalnızca çağıranın kendi ilişkisini söyler.
 - **2026-12-02:** Faz 3 tamamlandı; migration'lar (`profile_private`, `blocks_reports`, `match_requests`, `conversations`, `conversation_has_block_member_only`) buluta uygulandı.
+- **2026-12-02:** Faz 4 planı onaylandı ([plans/faz-4.md](plans/faz-4.md)). Teklif kabul anında `matches` satırı oluşur. Elo'yu yalnızca tekler etkiler; çiftlere 4. kişi ve antrenman kayda geçer, tamamlanınca güven +2. En iyi 3 set, 6–6'da 7'lik tiebreak, 3. set yerine 10'luk maç tiebreak'i seçilebilir; "Yarım kaldı" Elo'ya girmez. Skoru ilk giren girer, karşı taraf onaylar ya da nedenle itiraz eder; 72 saatte otomatik onay. Gelmeme 72 saat içinde itiraz edilmezse −15. Hiç sonuç girilmeyen maç 7 gün sonra cezasız iptal. Instagram Stories'e doğrudan paylaşım yok, sistem paylaşımı var. Yeni paketler: `react-native-view-shot`, `expo-sharing`, `lottie-react-native` (yeni EAS build). `matches`'e `type`, `submitted_at`, `cancelled_by`, `cancelled_at`, `dispute_reason` eklendi. Başkasının profilinde W/L ve son 10 maç görünür, Elo grafiği yalnızca sahibine.
+- **2026-12-02:** Çiftlere 4. kişi ve antrenman maçlarında skor isteğe bağlı ("Oynadık" yeter, kazanan tutulmaz). Skoru giren, karşı taraf yanıt vermeden düzeltebilir. Yarım kalan maç tamamlanmış sayılır: Elo'ya girmez, +2 güven verir.
+- **2026-12-02:** Skor girişinde set skoru 0–7 hızlı seçim çipleriyle (oyuncu başına tek dokunuş); sayaçlar yalnızca tiebreak ve maç tiebreak'i için.
+- **2026-12-02:** Skor kartı telefonun modundan bağımsız açık paletle çizilir (Kort ve Açık tema); paylaşan oyuncu üst satırda. Kutlama her maç için cihazda bir kez gösterilir.
+- **2026-12-02:** Faz 4 tamamlandı; migration'lar (`matches`, `match_results`) buluta uygulandı. Yeni iOS geliştirme build'i `7438bc7e` (view-shot, sharing, Lottie).
+- **2026-12-02:** Uygulamanın adı **Kortta** ("Kort" yerine). Bundle ID `com.emirgecgin.tennis`, slug `tennis` ve URL şeması `tennisapp` değişmedi (addan bilerek bağımsız). Ana ekrandaki ad yeni native build'de güncellenir.

@@ -15,9 +15,16 @@ export type CourtSummary = Omit<
   'submission_note' | 'submitted_by' | 'created_at' | 'updated_at'
 >;
 
-/** `a` ve `b` setteki oyun sayıları; `tiebreak` oynandıysa tiebreak sayıları. */
+/**
+ * `a` ve `b` setteki oyun sayıları; `tiebreak` 7–6 setinde tiebreak sayıları.
+ * `matchTiebreak`: 3. set yerine oynanan 10'luk tiebreak; `a` ve `b` o zaman puanlardır.
+ */
 export type SetScore = {
   a: number;
   b: number;
   tiebreak?: { a: number; b: number };
+  matchTiebreak?: boolean;
 };
+
+export type MatchStatus = Database['public']['Enums']['match_status'];
+export type MatchType = Database['public']['Enums']['match_request_type'];

@@ -22,10 +22,17 @@ type ProfileSummaryProps = {
   extraBadge?: ReactNode;
   /** Müsaitlik tablosundan hemen önce gösterilir (ör. ortak boş zaman). */
   beforeAvailability?: ReactNode;
+  /** Seviye ve rozetlerin hemen altında (ör. maç özeti). */
+  afterBadges?: ReactNode;
 };
 
 /** Profilin okunur görünümü: kort başlığı, seviye, güven puanı ve müsaitlik. */
-export function ProfileSummary({ profile, extraBadge, beforeAvailability }: ProfileSummaryProps) {
+export function ProfileSummary({
+  profile,
+  extraBadge,
+  beforeAvailability,
+  afterBadges,
+}: ProfileSummaryProps) {
   const { t } = useTranslation();
   const colors = useThemeColors();
   const avatarUrl = useAvatarUrl(profile.avatar_url);
@@ -66,6 +73,8 @@ export function ProfileSummary({ profile, extraBadge, beforeAvailability }: Prof
           {extraBadge}
         </View>
       </View>
+
+      {afterBadges}
 
       {profile.bio ? (
         <View className="gap-2">

@@ -124,3 +124,61 @@ values (
 on conflict (id) do update
   set proposed_times = excluded.proposed_times, status = 'pending',
       accepted_time = null, accepted_by = null, responded_at = null, to_user = null;
+
+-- Maçlar (Faz 4). Zeynep'in geçmişi: Elo grafiği ve maç listesi dolu görünsün. Mert'in
+-- girdiği bir sonuç Zeynep'in onayını bekler; Deniz'le yarın akşam bir maç var.
+-- Elo geçmişi yalnızca Zeynep için yazıldı (son değer profildeki 1235 ile aynı).
+insert into public.matches (
+  id, type, player_a, player_b, scheduled_at, status, score, winner,
+  submitted_by, submitted_at, confirmed_by, confirmed_at
+)
+values
+  ('5eed0000-0000-4000-8000-000000000301', 'singles',
+   '5eed0000-0000-4000-8000-000000000101', '5eed0000-0000-4000-8000-000000000107',
+   date_trunc('day', now(), 'Europe/Istanbul') - interval '20 days' + interval '19 hours', 'completed',
+   '[{"a":6,"b":4},{"a":6,"b":3}]', '5eed0000-0000-4000-8000-000000000101',
+   '5eed0000-0000-4000-8000-000000000101', now() - interval '20 days',
+   '5eed0000-0000-4000-8000-000000000107', now() - interval '20 days'),
+  ('5eed0000-0000-4000-8000-000000000302', 'singles',
+   '5eed0000-0000-4000-8000-000000000101', '5eed0000-0000-4000-8000-000000000109',
+   date_trunc('day', now(), 'Europe/Istanbul') - interval '15 days' + interval '10 hours', 'completed',
+   '[{"a":4,"b":6},{"a":6,"b":7,"tb":[4,7]}]', '5eed0000-0000-4000-8000-000000000109',
+   '5eed0000-0000-4000-8000-000000000109', now() - interval '15 days',
+   '5eed0000-0000-4000-8000-000000000101', now() - interval '14 days'),
+  ('5eed0000-0000-4000-8000-000000000303', 'practice',
+   '5eed0000-0000-4000-8000-000000000103', '5eed0000-0000-4000-8000-000000000101',
+   date_trunc('day', now(), 'Europe/Istanbul') - interval '12 days' + interval '9 hours', 'completed',
+   null, null,
+   '5eed0000-0000-4000-8000-000000000103', now() - interval '12 days',
+   '5eed0000-0000-4000-8000-000000000101', now() - interval '12 days'),
+  ('5eed0000-0000-4000-8000-000000000304', 'singles',
+   '5eed0000-0000-4000-8000-000000000107', '5eed0000-0000-4000-8000-000000000101',
+   date_trunc('day', now(), 'Europe/Istanbul') - interval '8 days' + interval '20 hours', 'completed',
+   '[{"a":3,"b":6},{"a":6,"b":3},{"a":0,"b":1,"mtb":[7,10]}]', '5eed0000-0000-4000-8000-000000000101',
+   '5eed0000-0000-4000-8000-000000000101', now() - interval '8 days',
+   '5eed0000-0000-4000-8000-000000000107', now() - interval '7 days'),
+  ('5eed0000-0000-4000-8000-000000000305', 'singles',
+   '5eed0000-0000-4000-8000-000000000101', '5eed0000-0000-4000-8000-000000000105',
+   date_trunc('day', now(), 'Europe/Istanbul') - interval '4 days' + interval '9 hours', 'completed',
+   '[{"a":2,"b":6},{"a":6,"b":4},{"a":7,"b":5}]', '5eed0000-0000-4000-8000-000000000101',
+   '5eed0000-0000-4000-8000-000000000101', now() - interval '4 days',
+   '5eed0000-0000-4000-8000-000000000105', now() - interval '4 days'),
+  ('5eed0000-0000-4000-8000-000000000306', 'singles',
+   '5eed0000-0000-4000-8000-000000000102', '5eed0000-0000-4000-8000-000000000101',
+   date_trunc('day', now(), 'Europe/Istanbul') - interval '2 days' + interval '19 hours', 'awaiting_result',
+   '[{"a":6,"b":2},{"a":6,"b":1}]', '5eed0000-0000-4000-8000-000000000102',
+   '5eed0000-0000-4000-8000-000000000102', now() - interval '1 day',
+   null, null),
+  ('5eed0000-0000-4000-8000-000000000307', 'singles',
+   '5eed0000-0000-4000-8000-000000000101', '5eed0000-0000-4000-8000-000000000107',
+   date_trunc('day', now(), 'Europe/Istanbul') + interval '1 day 19 hours', 'scheduled',
+   null, null, null, null, null, null)
+on conflict (id) do nothing;
+
+insert into public.elo_history (user_id, match_id, elo_before, elo_after, created_at)
+values
+  ('5eed0000-0000-4000-8000-000000000101', '5eed0000-0000-4000-8000-000000000301', 1200, 1220, now() - interval '20 days'),
+  ('5eed0000-0000-4000-8000-000000000101', '5eed0000-0000-4000-8000-000000000302', 1220, 1199, now() - interval '14 days'),
+  ('5eed0000-0000-4000-8000-000000000101', '5eed0000-0000-4000-8000-000000000304', 1199, 1217, now() - interval '7 days'),
+  ('5eed0000-0000-4000-8000-000000000101', '5eed0000-0000-4000-8000-000000000305', 1217, 1235, now() - interval '4 days')
+on conflict (user_id, match_id) do nothing;

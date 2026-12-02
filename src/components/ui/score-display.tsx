@@ -89,9 +89,11 @@ function ScoreDisplay({
               const other = set[side === 'a' ? 'b' : 'a'];
               const lostTiebreak = set.tiebreak && own < other ? set.tiebreak[side] : undefined;
               return (
-                <View key={index} className="w-9 flex-row justify-center">
+                // Maç tiebreak'inde iki basamak (10–8) sığsın diye sütun genişleyebilir.
+                <View key={index} className="flex-row justify-center" style={{ minWidth: 36 }}>
                   <Text
                     variant="stat"
+                    numberOfLines={1}
                     className={cn('text-on-court', own < other && 'text-on-court/50')}
                   >
                     {own}

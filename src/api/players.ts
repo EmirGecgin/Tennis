@@ -31,3 +31,14 @@ export async function getPlayer(id: string): Promise<ProfileRow | null> {
   if (error) throw error;
   return data;
 }
+
+/** Birden çok oyuncu (ör. maç geçmişindeki rakipler). Engelli ya da silinmiş olanlar gelmez. */
+export async function getPlayersByIds(ids: readonly string[]): Promise<ProfileRow[]> {
+  if (ids.length === 0) return [];
+  const { data, error } = await getSupabase()
+    .from('profiles')
+    .select(PROFILE_COLUMNS)
+    .in('id', [...ids]);
+  if (error) throw error;
+  return data;
+}

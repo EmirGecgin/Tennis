@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 
-import { describeTime } from '@/lib/time-slots';
+import { describeTime, istanbulDate } from '@/lib/time-slots';
 
 /** "Bugün 19:00", "Yarın 08:30", "Cum 5 Ara 19:00" (İstanbul saati). */
 export function formatProposedTime(iso: string, t: TFunction, now: Date = new Date()): string {
@@ -27,4 +27,11 @@ export function levelRangeLabel(min: Level | null, max: Level | null, t: TFuncti
   if (min && max && min !== max) return `${t(`level.${min}`)} – ${t(`level.${max}`)}`;
   const only = (min ?? max) as Level;
   return t(`level.${only}`);
+}
+
+/** "24 Kasım 2026" (İstanbul saati). */
+export function formatLongDate(iso: string, t: TFunction): string {
+  const { year, month, date } = istanbulDate(iso);
+  const months = t('time.monthLong', { returnObjects: true }) as string[];
+  return t('time.dateLong', { date, month: months[month] ?? '', year });
 }

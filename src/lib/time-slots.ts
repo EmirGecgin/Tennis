@@ -112,3 +112,9 @@ export function describeTime(
     offset,
   };
 }
+
+/** İstanbul saatine göre takvim tarihi (yıl dahil), ör. skor kartı için. */
+export function istanbulDate(iso: string): { year: number; month: number; date: number } {
+  const { year, month, date } = localParts(Date.parse(iso));
+  return { year, month, date };
+}

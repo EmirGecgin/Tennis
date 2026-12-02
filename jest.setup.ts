@@ -17,3 +17,20 @@ jest.mock('react-native-maps', () => {
   const Marker = (props: Record<string, unknown>) => React.createElement(View, props);
   return { __esModule: true, default: MapView, Marker, PROVIDER_DEFAULT: undefined };
 });
+
+// Faz 4 native paketleri: testte görsel çekim ve paylaşım yapılmaz, animasyon çizilmez.
+jest.mock('lottie-react-native', () => {
+  const { View } = jest.requireActual('react-native');
+  return { __esModule: true, default: View };
+});
+jest.mock('react-native-view-shot', () => ({
+  captureRef: jest.fn(async () => 'file:///tmp/score-card.png'),
+}));
+jest.mock('expo-sharing', () => ({
+  isAvailableAsync: jest.fn(async () => true),
+  shareAsync: jest.fn(async () => undefined),
+}));
+// Cihazda saklanan küçük bayraklar (ör. kutlama bir kez gösterilir): resmî bellek içi taklit.
+jest.mock('@react-native-async-storage/async-storage', () =>
+  jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
