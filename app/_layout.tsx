@@ -11,6 +11,7 @@ import { ProfileLoadError } from '@/components/system/profile-load-error';
 import { useSignOut } from '@/hooks/use-auth';
 import { useProfile } from '@/hooks/use-profile';
 import { useSession } from '@/hooks/use-session';
+import { useTouchLastActive } from '@/hooks/use-touch-last-active';
 import '@/lib/i18n';
 import { entryState } from '@/lib/entry-state';
 import { initSentry, Sentry } from '@/lib/sentry';
@@ -33,6 +34,8 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
     profile: profile.data,
     profileFailed: profile.isError,
   });
+
+  useTouchLastActive(state === 'member');
 
   // Açılış ekranı yalnızca ilk karar verilene kadar kalır.
   const ready = fontsReady && state !== 'loading';

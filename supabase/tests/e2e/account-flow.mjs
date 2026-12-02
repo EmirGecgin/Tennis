@@ -107,12 +107,15 @@ const nested = await a.client.storage
 assert.ok(nested.error, 'iç içe klasöre yükleme reddedilmeli');
 await b.client.storage.from('avatars').remove([path]);
 assert.equal((await fetch(publicUrl)).status, 200, 'başkası fotoğrafı silememeli');
-const peek = await b.client.from('profiles').select('id').eq('id', a.id);
-assert.deepEqual(peek.data, []);
+// Faz 3'ten beri profil kartları herkese açık; gizli alanlar ayrı tabloda ve kapalı.
+const peek = await b.client.from('profiles').select('full_name').eq('id', a.id).single();
+assert.equal(peek.data?.full_name, 'Elif Test');
+const secret = await b.client.from('profile_private').select('user_id');
+assert.deepEqual(secret.data, []);
 await b.client.from('profiles').update({ full_name: 'Ele Geçirildi' }).eq('id', a.id);
 const mine = await a.client.from('profiles').select('full_name').eq('id', a.id).single();
 assert.equal(mine.data.full_name, 'Elif Test');
-step('başka kullanıcı profili ve fotoğrafı göremiyor/değiştiremiyor');
+step('başka kullanıcı profil kartını görüyor ama değiştiremiyor; gizli alanlar kapalı');
 
 const suggestion = await a.client
   .from('courts')
