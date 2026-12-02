@@ -282,7 +282,8 @@
     "discover": "Keşfet",
     "coaches": "Hocalar",
     "courts": "Kortlar",
-    "profile": "Profil"
+    "profile": "Profil",
+    "matches": "Maçlar"
   },
   "soon": {
     "discover": {
@@ -442,7 +443,6 @@
     "summary": "{{city}} · {{count}} oyuncu",
     "tonight": "Bu akşam boş olanlar",
     "bestMatch": "Sana en uygun",
-    "viewProfile": "Profili gör",
     "common": "Ortak: {{slots}}",
     "commonMore": "+{{count}}",
     "noCommon": "Ortak boş zaman yok",
@@ -476,13 +476,142 @@
     "error": {
       "title": "Oyuncular yüklenemedi",
       "description": "Bağlantını kontrol edip tekrar dene."
-    }
+    },
+    "sendRequest": "Teklif gönder"
   },
   "player": {
     "commonTitle": "Ortak boş zamanınız",
     "notFound": {
       "title": "Oyuncu bulunamadı",
       "description": "Hesabını kapatmış ya da artık görünmüyor olabilir."
+    }
+  },
+  "time": {
+    "today": "Bugün",
+    "tomorrow": "Yarın",
+    "monthShort": [
+      "Oca",
+      "Şub",
+      "Mar",
+      "Nis",
+      "May",
+      "Haz",
+      "Tem",
+      "Ağu",
+      "Eyl",
+      "Eki",
+      "Kas",
+      "Ara"
+    ],
+    "dateShort": "{{day}} {{date}} {{month}}",
+    "at": "{{when}} {{time}}"
+  },
+  "request": {
+    "type": {
+      "singles": "Tekler maçı",
+      "doubles_fourth": "Çiftlere 4. kişi",
+      "practice": "Antrenman"
+    },
+    "status": {
+      "pending": "Yanıt bekliyor",
+      "accepted": "Kabul edildi",
+      "declined": "Reddedildi",
+      "cancelled": "İptal edildi",
+      "expired": "Süresi doldu"
+    },
+    "new": {
+      "title": "Teklif gönder",
+      "titleOpen": "Açık ilan ver",
+      "to": "Rakip: {{name}}",
+      "type": "Ne oynayalım?",
+      "times": "Saat öner",
+      "timesHint": "En fazla 3 saat; karşı taraf birini seçer.",
+      "available": "Müsait",
+      "availableHint": "Yeşil noktalı saatler karşı tarafın müsait olduğu dilimler.",
+      "court": "Kort (isteğe bağlı)",
+      "courtPick": "Kort seç",
+      "courtNone": "Kort sonra ayarlanır",
+      "courtSearch": "Kort ara",
+      "courtEmpty": "Bu şehirde kayıtlı kort yok.",
+      "message": "Mesaj (isteğe bağlı)",
+      "messagePlaceholder": "Ör. Cumartesi sabah toprakta iki set?",
+      "levels": "Hangi seviyeler görsün?",
+      "levelsHint": "Seçmezsen bütün seviyeler görür.",
+      "onlyDistrict": "Yalnızca {{district}}",
+      "submit": "Teklifi gönder",
+      "submitOpen": "İlanı yayınla",
+      "removeTime": "{{time}} saatini kaldır"
+    },
+    "sent": {
+      "title": "Top karşı tarafta!",
+      "description": "Teklifin {{name}} adlı oyuncuya gitti. Yanıtı Maçlar sekmesinde göreceksin.",
+      "openTitle": "İlan yayında!",
+      "openDescription": "Şehrindeki uygun oyuncular görüyor; ilk kabul eden rakibin olur.",
+      "action": "Maçlara git"
+    },
+    "errors": {
+      "timeRequired": "En az bir saat öner.",
+      "tooManyTimes": "En fazla 3 saat önerebilirsin.",
+      "timePassed": "Seçtiğin saatlerden biri geçti, yenisini seç.",
+      "messageLong": "Mesaj en fazla 280 karakter olabilir."
+    },
+    "failure": {
+      "pendingLimit": "Yanıt bekleyen 10 teklifin var. Biri sonuçlanınca yenisini gönderebilirsin.",
+      "duplicate": "Bu oyuncuya zaten yanıt bekleyen bir teklifin var.",
+      "blocked": "Bu oyuncuya teklif gönderemezsin.",
+      "invalidTimes": "Saatlerden biri artık geçerli değil, yeniden seç.",
+      "notPending": "Bu teklif artık açık değil.",
+      "unknown": "Bir şeyler ters gitti. Tekrar dene."
+    },
+    "detail": {
+      "title": "Teklif",
+      "from": "Gönderen",
+      "to": "Rakip",
+      "openBy": "Açık ilan",
+      "hiddenPerson": "Görünmeyen oyuncu",
+      "times": "Önerilen saatler",
+      "chooseTime": "Bir saat seç",
+      "court": "Kort",
+      "message": "Mesaj",
+      "levels": "Seviye",
+      "anyLevel": "Bütün seviyeler",
+      "accept": "Kabul et",
+      "acceptOpen": "Ben varım",
+      "decline": "Reddet",
+      "cancel": "Teklifi iptal et",
+      "matchAt": "Maç saati",
+      "acceptedTitle": "Maç ayarlandı!",
+      "acceptedDescription": "Sohbet açıldı; kortu ve detayları oradan konuşabilirsiniz.",
+      "notFound": {
+        "title": "Teklif bulunamadı",
+        "description": "Kaldırılmış ya da artık görünmüyor olabilir."
+      }
+    }
+  },
+  "matches": {
+    "title": "Maçlar",
+    "segment": {
+      "requests": "Teklifler",
+      "chats": "Sohbetler"
+    },
+    "section": {
+      "incoming": "Gelen teklifler",
+      "open": "Açık ilanlar",
+      "outgoing": "Gönderdiklerin",
+      "past": "Geçmiş"
+    },
+    "newOpen": "Açık ilan ver",
+    "empty": {
+      "title": "Henüz teklif yok",
+      "description": "Keşfet'ten bir rakip seç ya da açık ilan ver."
+    },
+    "chatsEmpty": {
+      "title": "Henüz sohbet yok",
+      "description": "Bir teklif kabul edilince sohbet burada açılır."
+    },
+    "error": {
+      "title": "Teklifler yüklenemedi",
+      "description": "Bağlantını kontrol edip tekrar dene."
     }
   }
 }

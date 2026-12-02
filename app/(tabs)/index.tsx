@@ -128,8 +128,9 @@ export default function DiscoverScreen() {
                   ranked={first}
                   onPress={() => openPlayer(first.player.id)}
                   featured={{
-                    actionLabel: t('discover.viewProfile'),
-                    onAction: () => openPlayer(first.player.id),
+                    actionLabel: t('discover.sendRequest'),
+                    onAction: () =>
+                      router.push({ pathname: '/request/new', params: { to: first.player.id } }),
                   }}
                 />
               </View>

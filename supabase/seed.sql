@@ -116,7 +116,9 @@ insert into public.match_requests (
 )
 values (
   '5eed0000-0000-4000-8000-000000000201', '5eed0000-0000-4000-8000-000000000104', 'doubles_fourth',
-  array[date_trunc('day', now()) + interval '1 day 19 hours', date_trunc('day', now()) + interval '3 days 19 hours'],
+  -- İstanbul saatiyle yarın ve 3 gün sonra 19:00.
+  array[date_trunc('day', now(), 'Europe/Istanbul') + interval '1 day 19 hours',
+        date_trunc('day', now(), 'Europe/Istanbul') + interval '3 days 19 hours'],
   'İstanbul', 'Ataşehir', 'intermediate', 'advanced', 'ÖRNEK ilan. Çiftlere 4. kişi arıyoruz, kort ayarlı.'
 )
 on conflict (id) do update

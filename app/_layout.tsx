@@ -62,6 +62,8 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           <Stack.Screen name="court/[id]" />
           <Stack.Screen name="court/suggest" />
           <Stack.Screen name="player/[id]" />
+          <Stack.Screen name="request/new" />
+          <Stack.Screen name="request/[id]" />
         </Stack.Protected>
         <Stack.Screen name="auth/callback" />
         <Stack.Screen name="legal/privacy" />

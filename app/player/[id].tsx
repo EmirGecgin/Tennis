@@ -6,7 +6,7 @@ import { commonSlotsText } from '@/components/players/player-text';
 import { ProfileSummary } from '@/components/profile/profile-summary';
 import { Screen } from '@/components/system/screen';
 import { ScreenHeader } from '@/components/system/screen-header';
-import { Badge, EmptyState, Skeleton, Text } from '@/components/ui';
+import { Badge, Button, EmptyState, Skeleton, Text } from '@/components/ui';
 import { usePlayer } from '@/hooks/use-players';
 import { useProfile } from '@/hooks/use-profile';
 import { useUser } from '@/hooks/use-session';
@@ -58,7 +58,18 @@ export default function PlayerScreen() {
   const activity = activityLabel(player.last_active_at);
 
   return (
-    <Screen scroll header={header}>
+    <Screen
+      scroll
+      header={header}
+      footer={
+        <Button
+          variant="accent"
+          size="lg"
+          label={t('discover.sendRequest')}
+          onPress={() => router.push({ pathname: '/request/new', params: { to: player.id } })}
+        />
+      }
+    >
       <ProfileSummary
         profile={player}
         extraBadge={
