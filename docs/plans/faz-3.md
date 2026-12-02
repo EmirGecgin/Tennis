@@ -1,6 +1,6 @@
 # Faz 3 planı: rakip/partner bulma ve mesajlaşma
 
-> Durum: **onaylandı, devam ediyor** (2026-12-02)
+> Durum: **tamamlandı** (2026-12-02); açık maddeler için ROADMAP'e bak.
 > Branch: `phase-3-matchmaking`
 
 ## Sıra

@@ -1,8 +1,12 @@
 // Bu dosya `npm run db:types` ile üretildi; elle düzenleme.
-
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: '17.1';
+  };
   public: {
     Tables: {
       blocks: {
@@ -522,14 +526,26 @@ export type Database = {
         Returns: boolean;
       };
       can_upload_message_image: { Args: { path: string }; Returns: boolean };
-      conversation_has_block: { Args: { conversation: string }; Returns: boolean };
-      expire_match_requests: { Args: Record<PropertyKey, never>; Returns: number };
+      conversation_has_block: {
+        Args: { conversation: string };
+        Returns: boolean;
+      };
+      expire_match_requests: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_blocked_with: { Args: { other: string }; Returns: boolean };
-      is_conversation_member: { Args: { conversation: string }; Returns: boolean };
+      is_conversation_member: {
+        Args: { conversation: string };
+        Returns: boolean;
+      };
       is_member_of_image_path: { Args: { path: string }; Returns: boolean };
       is_valid_availability: { Args: { value: Json }; Returns: boolean };
-      match_request_pending_limit: { Args: Record<PropertyKey, never>; Returns: number };
+      match_request_pending_limit: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
       my_blocked_users: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -555,15 +571,24 @@ export type Database = {
         }[];
       };
       report_target_exists: {
-        Args: { kind: Database['public']['Enums']['report_target']; target: string };
+        Args: {
+          kind: Database['public']['Enums']['report_target'];
+          target: string;
+        };
         Returns: boolean;
       };
       respond_to_match_request: {
         Args: { action: string; chosen_time?: string; request_id: string };
         Returns: string;
       };
-      starting_elo: { Args: { level: Database['public']['Enums']['self_level'] }; Returns: number };
-      touch_last_active: { Args: Record<PropertyKey, never>; Returns: undefined };
+      starting_elo: {
+        Args: { level: Database['public']['Enums']['self_level'] };
+        Returns: number;
+      };
+      touch_last_active: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
     };
     Enums: {
       court_surface: 'hard' | 'clay' | 'grass' | 'carpet';
@@ -596,7 +621,9 @@ export type Tables<
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
       Row: infer R;
@@ -619,7 +646,9 @@ export type TablesInsert<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Insert: infer I;
     }
@@ -641,7 +670,9 @@ export type TablesUpdate<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
       Update: infer U;
     }
@@ -663,7 +694,9 @@ export type Enums<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
     : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
     ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
@@ -677,7 +710,9 @@ export type CompositeTypes<
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
     : never) = never,
-> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
     ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]

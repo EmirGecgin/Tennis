@@ -3,7 +3,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(62);
+select plan(63);
 
 -- Kullanıcılar: A (İstanbul, orta), B (İstanbul, ileri), C (İstanbul, yeni başlayan),
 -- D (Ankara, orta).
@@ -256,6 +256,11 @@ grant select on test_ids to authenticated;
 set local role authenticated;
 set local request.jwt.claims to '{"sub": "00000000-0000-0000-0000-0000000003c1", "role": "authenticated"}';
 select is_empty('select 1 from public.messages', 'C başkalarının mesajlarını görmez');
+select is(
+  public.conversation_has_block((select id from test_ids)),
+  false,
+  'üyesi olmadığı sohbet için engel bilgisi vermez'
+);
 select is_empty('select 1 from public.conversations', 'C başkalarının sohbetini görmez');
 select throws_ok(
   $$insert into storage.objects (bucket_id, name)
