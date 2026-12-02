@@ -210,7 +210,7 @@ Bunlara ek olarak **uygulamaya özel imza bileşenleri** yazılır: `ScoreDispla
 
 **coach_profiles** — `user_id`, `headline`, `description`, `price_min`, `price_max`, `districts` (text[]), `certifications` (jsonb), `gallery` (text[]), `verification_status` (enum: none / pending / verified / rejected), `verification_docs` (private storage path), `is_listed` (bool), `listed_until` (timestamptz), `is_featured_until`, `is_founding_coach` (bool), `rating_avg`, `rating_count`, `profile_views`
 
-**courts** — `name`, `address`, `district`, `lat`, `lng`, `surface` (enum: hard / clay / grass / carpet), `is_indoor`, `phone`, `website`, `photos`, `is_verified`, `submitted_by`
+**courts** — `name`, `address`, `city`, `district` (→ `districts`), `lat`, `lng`, `surfaces` (enum dizisi: hard / clay / grass / carpet), `has_indoor`, `has_outdoor`, `court_count`, `phone`, `website`, `photos`, `is_verified`, `submitted_by` *(Faz 2'de tek `surface` ve `is_indoor` yerine; bkz. Karar Günlüğü)*
 
 **match_requests** — `from_user`, `to_user` (null olabilir → açık ilan), `type` (enum: singles / doubles_fourth / practice), `proposed_times` (jsonb), `court_id` (opsiyonel), `message`, `status` (enum: pending / accepted / declined / cancelled / expired), `level_min`, `level_max`
 
@@ -315,6 +315,8 @@ Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 - [ ] Konum izni (izin verilmezse semt bazlı çalışır)
 - [ ] `seed.sql` içinde İstanbul'dan örnek kortlar *(gerçek veri Emir tarafından sonra girilecek; örnek veride gerçek olmayan bilgi uydurma, açıkça "ÖRNEK" diye işaretle)*
 - [ ] "Kort öner" formu
+
+Ayrıntılı plan: [docs/plans/faz-2.md](plans/faz-2.md)
 
 **Kabul:** Kortlar haritada ve listede görünüyor, filtreler çalışıyor, öneri formu kayıt oluşturuyor.
 
@@ -462,7 +464,7 @@ Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 |---|---|
 | Faz 0 — Kurulum | ✅ Tamamlandı (Android cihaz kontrolü ertelendi) |
 | Faz 1 — Giriş & profil | ✅ Tamamlandı (Apple girişi, bulutta SMTP ve metin onayı açık) |
-| Faz 2 — Kort haritası | ⏳ Sıradaki |
+| Faz 2 — Kort haritası | 🔨 Devam ediyor ([plan](plans/faz-2.md)) |
 | Faz 3 — Eşleşme & mesaj | ⬜ |
 | Faz 4 — Maç, Elo, skor kartı | ⬜ |
 | Faz 5 — Hocalar | ⬜ |
@@ -506,3 +508,4 @@ Ayrıntılı plan: [docs/plans/faz-1.md](plans/faz-1.md)
 - **2026-12-01:** `npm run start:local` artık `.env` dosyasını hiç okumuyor (`EXPO_NO_DOTENV`): Expo dosyadaki bulut değerlerini yeniden yükleyip yerel ayarın önüne geçebiliyordu.
 - **2026-12-01:** Google girişi sistem tarayıcısı + PKCE ile (`expo-web-browser`, yerel Google paketi yok): yeni native paket ve yeni build gerekmedi. Dönüş adresi `tennisapp://auth/callback`; Supabase'de izinli adreslere eklenmeli. Düğmede Google logosu yok (lucide dışı ikon kuralı); mağaza öncesi gözden geçirilecek.
 - **2026-12-01:** Faz 1, Apple girişi, bulutta SMTP ve metin onayı açık madde olarak kapatıldı ve `main`'e birleştirildi.
+- **2026-12-02:** Faz 2 planı onaylandı ([plans/faz-2.md](plans/faz-2.md)). `courts` tablosunda tek `surface` yerine `surfaces` dizisi, `is_indoor` yerine `has_indoor` + `has_outdoor`; `city` + `district` `districts` tablosuna bağlı; `court_count` eklendi. Harita iOS'ta Apple Maps; Android Google Maps anahtarı Android testine (en geç Faz 6) ertelendi. Konum yalnızca uygulama açıkken, ilk "Bana yakın" dokunuşunda istenir ve sunucuya gönderilmez. Kortları yalnızca giriş yapmış kullanıcılar görür. Örnek kortlar yalnızca yerelde (`seed.sql`); gerçek veri Emir'in tablosundan migration ile girilir. Kullanıcı başına en fazla 5 bekleyen kort önerisi.
