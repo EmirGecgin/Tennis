@@ -1,5 +1,5 @@
 // Yerel Supabase'e karşı uçtan uca hesap akışı: `npm run test:e2e` (önce `npm run db:start`).
-// E-posta kodu → profil → fotoğraf → başka kullanıcıdan koruma → hesap silme.
+// E-posta kodu → profil → fotoğraf → başka kullanıcıdan koruma → kort önerisi → hesap silme.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 
@@ -12,7 +12,7 @@ const status = JSON.parse(
     stdio: ['ignore', 'pipe', 'ignore'],
   }),
 );
-const { API_URL, PUBLISHABLE_KEY, MAILPIT_URL } = status;
+const { API_URL, PUBLISHABLE_KEY, MAILPIT_URL, SECRET_KEY } = status;
 assert.match(API_URL, /^http:\/\/(127\.0\.0\.1|localhost):/, 'yalnızca yerel yığında çalışır');
 
 const newClient = () =>
@@ -113,6 +113,41 @@ await b.client.from('profiles').update({ full_name: 'Ele Geçirildi' }).eq('id',
 const mine = await a.client.from('profiles').select('full_name').eq('id', a.id).single();
 assert.equal(mine.data.full_name, 'Elif Test');
 step('başka kullanıcı profili ve fotoğrafı göremiyor/değiştiremiyor');
+
+const suggestion = await a.client
+  .from('courts')
+  .insert({
+    name: 'E2E Önerisi',
+    city: 'İstanbul',
+    district: 'Kadıköy',
+    lat: 40.99,
+    lng: 29.03,
+    surfaces: ['clay', 'hard'],
+    has_outdoor: true,
+    phone: '+902165550000',
+  })
+  .select('id, is_verified, surfaces')
+  .single();
+assert.equal(suggestion.error, null, suggestion.error?.message);
+assert.equal(suggestion.data.is_verified, false);
+assert.deepEqual(suggestion.data.surfaces, ['hard', 'clay']);
+const ownList = await a.client.from('courts').select('id').eq('city', 'İstanbul');
+assert.ok(ownList.data.some((court) => court.id === suggestion.data.id));
+const othersList = await b.client.from('courts').select('id').eq('id', suggestion.data.id);
+assert.deepEqual(othersList.data, []);
+const forgedVerify = await a.client
+  .from('courts')
+  .update({ is_verified: true })
+  .eq('id', suggestion.data.id)
+  .select('id');
+assert.deepEqual(forgedVerify.data, [], 'öneri sahibi kendi önerisini onaylayamamalı');
+// Kullanıcı öneriyi silemez; testin bıraktığı satırı yerel servis anahtarı temizler.
+const admin = createClient(API_URL, SECRET_KEY, {
+  auth: { persistSession: false, autoRefreshToken: false },
+});
+const cleaned = await admin.from('courts').delete().eq('id', suggestion.data.id);
+assert.equal(cleaned.error, null, cleaned.error?.message);
+step('kort önerisi gönderildi; sahibi görüyor, başkası görmüyor, onaylanamıyor');
 
 const anonymous = await fetch(`${API_URL}/functions/v1/delete-account`, {
   method: 'POST',

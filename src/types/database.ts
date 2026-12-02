@@ -9,6 +9,81 @@ export type Database = {
   };
   public: {
     Tables: {
+      courts: {
+        Row: {
+          address: string | null;
+          city: string;
+          court_count: number | null;
+          created_at: string;
+          district: string;
+          has_indoor: boolean;
+          has_outdoor: boolean;
+          id: string;
+          is_verified: boolean;
+          lat: number;
+          lng: number;
+          name: string;
+          phone: string | null;
+          photos: string[];
+          submission_note: string | null;
+          submitted_by: string | null;
+          surfaces: Database['public']['Enums']['court_surface'][];
+          updated_at: string;
+          website: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          address?: string | null;
+          city: string;
+          court_count?: number | null;
+          created_at?: string;
+          district: string;
+          has_indoor?: boolean;
+          has_outdoor?: boolean;
+          id?: string;
+          is_verified?: boolean;
+          lat: number;
+          lng: number;
+          name: string;
+          phone?: string | null;
+          photos?: string[];
+          submission_note?: string | null;
+          submitted_by?: string | null;
+          surfaces: Database['public']['Enums']['court_surface'][];
+          updated_at?: string;
+          website?: string | null;
+        };
+        Update: {
+          address?: string | null;
+          city?: string;
+          court_count?: number | null;
+          created_at?: string;
+          district?: string;
+          has_indoor?: boolean;
+          has_outdoor?: boolean;
+          id?: string;
+          is_verified?: boolean;
+          lat?: number;
+          lng?: number;
+          name?: string;
+          phone?: string | null;
+          photos?: string[];
+          submission_note?: string | null;
+          submitted_by?: string | null;
+          surfaces?: Database['public']['Enums']['court_surface'][];
+          updated_at?: string;
+          website?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'courts_district_fkey';
+            columns: ['city', 'district'];
+            isOneToOne: false;
+            referencedRelation: 'districts';
+            referencedColumns: ['city', 'name'];
+          },
+        ];
+      };
       districts: {
         Row: {
           city: string;
@@ -121,6 +196,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_valid_availability: { Args: { value: Json }; Returns: boolean };
       starting_elo: {
         Args: { level: Database['public']['Enums']['self_level'] };
@@ -128,6 +204,7 @@ export type Database = {
       };
     };
     Enums: {
+      court_surface: 'hard' | 'clay' | 'grass' | 'carpet';
       self_level: 'beginner' | 'intermediate' | 'advanced' | 'pro';
       user_role: 'player' | 'coach' | 'admin';
     };
@@ -251,6 +328,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      court_surface: ['hard', 'clay', 'grass', 'carpet'],
       self_level: ['beginner', 'intermediate', 'advanced', 'pro'],
       user_role: ['player', 'coach', 'admin'],
     },

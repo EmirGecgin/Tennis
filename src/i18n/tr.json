@@ -129,7 +129,8 @@
     }
   },
   "permissions": {
-    "photos": "Profil fotoğrafını seçebilmen için fotoğraflarına erişmemiz gerekiyor."
+    "photos": "Profil fotoğrafını seçebilmen için fotoğraflarına erişmemiz gerekiyor.",
+    "location": "Yakınındaki kortları göstermek için konumunu kullanıyoruz. Konumun kaydedilmez."
   },
   "common": {
     "back": "Geri",
@@ -323,5 +324,117 @@
     "privacy": "Gizlilik politikası",
     "terms": "Kullanım şartları",
     "draft": "Bu metin henüz hazırlanıyor. Yayından önce burada yer alacak."
+  },
+  "courts": {
+    "title": "Kortlar",
+    "view": {
+      "map": "Harita",
+      "list": "Liste"
+    },
+    "nearMe": "Bana yakın",
+    "filters": "Filtreler",
+    "filtersA11y": "Filtreler, {{count}} seçili",
+    "filter": {
+      "surface": "Zemin",
+      "setting": "Açık / kapalı",
+      "settingAny": "Hepsi",
+      "city": "Şehir",
+      "district": "İlçe",
+      "clear": "Temizle",
+      "show": "{{count}} kortu göster",
+      "apply": "Uygula"
+    },
+    "indoor": "Kapalı",
+    "outdoor": "Açık",
+    "indoorOutdoor": "Açık ve kapalı",
+    "courtCount": "{{count}} kort",
+    "distance": {
+      "m": "{{value}} m",
+      "km": "{{value}} km"
+    },
+    "pending": "İnceleniyor",
+    "nearest": "En yakın kort",
+    "mapA11y": "Kort haritası",
+    "pinA11y": "{{name}}, {{district}}",
+    "closePreview": "Kapat",
+    "empty": {
+      "city": {
+        "title": "Burada henüz kort yok",
+        "description": "{{city}} kortlarını eklemeye devam ediyoruz."
+      },
+      "filtered": {
+        "title": "Bu filtrelere uyan kort yok",
+        "description": "Zemin ya da ilçe seçimini biraz gevşet.",
+        "action": "Filtreleri temizle"
+      }
+    },
+    "error": {
+      "title": "Kortlar yüklenemedi",
+      "description": "Bağlantını kontrol edip tekrar dene."
+    },
+    "location": {
+      "denied": "Konum izni kapalı, kortları ilçeye göre sıralıyoruz.",
+      "openSettings": "Ayarları aç",
+      "servicesOff": "Telefonun konum servisi kapalı.",
+      "unavailable": "Konumun şu an alınamadı.",
+      "outsideCity": "{{city}} dışındasın gibi görünüyor, kortları ilçeye göre sıralıyoruz."
+    },
+    "suggest": "Kort öner",
+    "suggestPrompt": "Listede olmayan bir kort mu var?"
+  },
+  "courtDetail": {
+    "directions": "Yol tarifi",
+    "call": "Ara",
+    "website": "Web sitesi",
+    "address": "Adres",
+    "surfaces": "Zemin",
+    "setting": "Açık / kapalı",
+    "courtCount": "Kort sayısı",
+    "contact": "İletişim",
+    "pendingNote": "Bu kort senin önerin. İnceleyip onaylayınca herkes görecek.",
+    "photoA11y": "{{name}} fotoğrafı, {{index}} / {{total}}",
+    "photoCounter": "{{index}} / {{total}}",
+    "notFound": {
+      "title": "Kort bulunamadı",
+      "description": "Kaldırılmış ya da henüz onaylanmamış olabilir."
+    },
+    "openError": "Bağlantı açılamadı."
+  },
+  "courtSuggest": {
+    "title": "Kort öner",
+    "intro": "Listede olmayan bir kort mu biliyorsun? Bize anlat, inceleyip ekleyelim.",
+    "name": "Kortun adı",
+    "namePlaceholder": "Ör. Moda Tenis Kulübü",
+    "district": "İlçe",
+    "districtPick": "İlçe seç",
+    "location": "Konum",
+    "locationHint": "Haritayı kaydırıp iğneyi kortun üstüne getir.",
+    "locationSet": "Konum işaretlendi.",
+    "useMyLocation": "Konumumu kullan",
+    "surfaces": "Zemin",
+    "setting": "Açık / kapalı",
+    "phone": "Telefon (isteğe bağlı)",
+    "website": "Web sitesi (isteğe bağlı)",
+    "note": "Not (isteğe bağlı)",
+    "notePlaceholder": "Ör. Kulübün içinde, üye olmayan da kiralayabiliyor.",
+    "submit": "Öneriyi gönder",
+    "submitError": "Öneri gönderilemedi. Bağlantını kontrol edip tekrar dene.",
+    "pendingLimit": "İncelenmeyi bekleyen 5 önerin var. Onlara bakınca yenisini gönderebilirsin.",
+    "done": {
+      "title": "Top bizde!",
+      "description": "Önerin için teşekkürler. İnceleyip ekleyince herkes görecek; o zamana kadar listede \"İnceleniyor\" olarak duruyor.",
+      "action": "Kortlara dön"
+    },
+    "errors": {
+      "nameShort": "Kortun adını yaz.",
+      "nameLong": "Ad en fazla 80 karakter olabilir.",
+      "districtRequired": "İlçe seç.",
+      "locationRequired": "Haritada kortun yerini işaretle.",
+      "surfaceRequired": "En az bir zemin seç.",
+      "settingRequired": "Açık mı, kapalı mı, seç.",
+      "phoneInvalid": "Telefonu 0212 555 00 00 gibi yaz.",
+      "websiteInvalid": "Geçerli bir https adresi yaz.",
+      "noteLong": "Not en fazla 500 karakter olabilir."
+    }
   }
 }
