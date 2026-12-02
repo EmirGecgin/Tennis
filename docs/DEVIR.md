@@ -4,7 +4,7 @@
 > ROADMAP "ne yapacağız ve hangi kurallarla" sorusunun cevabı; bu dosya "şu an neredeyiz ve neye dikkat etmeli" sorusunun cevabı.
 > **Bu dosya her fazın sonunda ve her uzun oturumun sonunda güncellenir** (ROADMAP Bölüm 9, kural 11).
 
-**Son güncelleme:** 2026-12-02, Faz 4 kapanışı sonrası (`main`'e birleştirme ve push Emir'in onayını bekliyor).
+**Son güncelleme:** 2026-12-02, Faz 4 kapanışı ve `main`'e birleştirme sonrası.
 
 ## 1. Kullanıcı ve çalışma biçimi
 
@@ -19,7 +19,7 @@
 | | |
 |---|---|
 | Aktif faz | **Faz 4 tamamlandı**; sıradaki **Faz 5 — Hoca profilleri ve ilanları** (henüz başlanmadı, onay yok) |
-| Git | Faz 4 `phase-4-matches` branch'inde, commit'li; **`main`'e birleştirilmedi ve pushlanmadı** (Emir'e sorulacak: "Evet, kapat" / "Evet, pushla"). `main` = `origin/main` Faz 3'te |
+| Git | Faz 4 `main`'e birleştirildi ve pushlandı (2026-12-02); `main` = `origin/main`. Faz branch'leri (`phase-0-setup` … `phase-4-matches`) GitHub'da duruyor, silinmedi |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör `/Users/emirgecgin/Desktop/Tennis/Tennis` |
 | Testler | `npm run check` → 194 test, tip, lint, format geçiyor; `npm run test:db` 216 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66); `npm run test:e2e` üç akış, 26 adım; `expo-doctor` 20/20 |
 
