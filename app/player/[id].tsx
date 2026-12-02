@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { commonSlotsText } from '@/components/players/player-text';
 import { ProfileSummary } from '@/components/profile/profile-summary';
 import { Screen } from '@/components/system/screen';
+import { UserActions } from '@/components/safety/user-actions';
 import { ScreenHeader } from '@/components/system/screen-header';
 import { Badge, Button, EmptyState, Skeleton, Text } from '@/components/ui';
 import { usePlayer } from '@/hooks/use-players';
@@ -19,7 +20,16 @@ export default function PlayerScreen() {
   const { data: me } = useProfile(user?.id);
   const { data: player, isPending, isError, refetch } = usePlayer(id);
 
-  const header = <ScreenHeader onBack={() => router.back()} />;
+  const header = (
+    <ScreenHeader
+      onBack={() => router.back()}
+      action={
+        player ? (
+          <UserActions userId={player.id} name={player.full_name} onBlocked={() => router.back()} />
+        ) : undefined
+      }
+    />
+  );
 
   if (isPending) {
     return (

@@ -8,6 +8,7 @@ import { Composer } from '@/components/chat/composer';
 import { MessageBubble } from '@/components/chat/message-bubble';
 import { formatProposedTime } from '@/components/requests/format';
 import { Screen } from '@/components/system/screen';
+import { UserActions } from '@/components/safety/user-actions';
 import { ScreenHeader } from '@/components/system/screen-header';
 import { Button, EmptyState, Skeleton, Text } from '@/components/ui';
 import {
@@ -43,7 +44,21 @@ export default function ChatScreen() {
 
   const summary = conversations.data?.find((item) => item.conversation_id === id);
   const name = summary?.other?.full_name ?? t('request.detail.hiddenPerson');
-  const header = <ScreenHeader title={name} onBack={() => router.back()} />;
+  const header = (
+    <ScreenHeader
+      title={name}
+      onBack={() => router.back()}
+      action={
+        summary?.other ? (
+          <UserActions
+            userId={summary.other.id}
+            name={summary.other.full_name}
+            onBlocked={() => router.back()}
+          />
+        ) : undefined
+      }
+    />
+  );
 
   if (conversation.isPending || messages.isPending) {
     return (
@@ -130,6 +145,15 @@ export default function ChatScreen() {
           <MessageBubble
             message={item}
             mine={item.sender_id === me}
+            onReport={
+              item.sender_id && item.sender_id !== me && !item.is_system
+                ? () =>
+                    router.push({
+                      pathname: '/report',
+                      params: { type: 'message', id: item.id, userId: item.sender_id!, name },
+                    })
+                : undefined
+            }
             receipt={
               item.id === lastMine?.id
                 ? otherReadAt >= Date.parse(item.created_at)

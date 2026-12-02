@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import type { ChatMessage } from '@/api/chat';
 import { Skeleton, Text } from '@/components/ui';
@@ -32,10 +32,12 @@ type MessageBubbleProps = {
   mine: boolean;
   /** Yalnızca kendi son mesajında: "Okundu" ya da "Gönderildi". */
   receipt?: 'read' | 'sent';
+  /** Karşı tarafın mesajında uzun basınca şikâyet. */
+  onReport?: () => void;
 };
 
 /** Benim mesajım sağda kort yeşili, karşı tarafınki solda; sistem mesajı ortada. */
-export function MessageBubble({ message, mine, receipt }: MessageBubbleProps) {
+export function MessageBubble({ message, mine, receipt, onReport }: MessageBubbleProps) {
   const { t } = useTranslation();
 
   if (message.is_system) {
@@ -50,7 +52,17 @@ export function MessageBubble({ message, mine, receipt }: MessageBubbleProps) {
 
   const time = describeTime(message.created_at).time;
   return (
-    <View className={cn('max-w-[80%] gap-1 py-1', mine ? 'items-end self-end' : 'self-start')}>
+    <Pressable
+      disabled={!onReport}
+      onLongPress={onReport}
+      delayLongPress={400}
+      accessibilityHint={onReport ? t('safety.reportMessage') : undefined}
+      accessibilityActions={
+        onReport ? [{ name: 'longpress', label: t('safety.reportMessage') }] : undefined
+      }
+      onAccessibilityAction={() => onReport?.()}
+      className={cn('max-w-[80%] gap-1 py-1', mine ? 'items-end self-end' : 'self-start')}
+    >
       {message.image_path ? <MessageImage path={message.image_path} /> : null}
       {message.body ? (
         <View
@@ -65,6 +77,6 @@ export function MessageBubble({ message, mine, receipt }: MessageBubbleProps) {
       <Text variant="caption">
         {receipt ? `${time} · ${t(receipt === 'read' ? 'chat.read' : 'chat.sent')}` : time}
       </Text>
-    </View>
+    </Pressable>
   );
 }

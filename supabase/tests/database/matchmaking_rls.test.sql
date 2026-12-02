@@ -3,7 +3,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(60);
+select plan(62);
 
 -- Kullanıcılar: A (İstanbul, orta), B (İstanbul, ileri), C (İstanbul, yeni başlayan),
 -- D (Ankara, orta).
@@ -322,6 +322,11 @@ select is(
   0,
   'B ile sohbetler A''nın listesinden gizlenir'
 );
+select results_eq(
+  'select user_id, full_name from public.my_blocked_users()',
+  $$values ('00000000-0000-0000-0000-0000000003b1'::uuid, 'Kerem Test')$$,
+  'A engellediği kişiyi Ayarlar listesinde adıyla görür'
+);
 select throws_ok(
   $$insert into public.match_requests (to_user, type, proposed_times, city)
     values ('00000000-0000-0000-0000-0000000003b1', 'practice', array[now() + interval '4 days'], 'İstanbul')$$,
@@ -372,6 +377,7 @@ select is_empty(
   'engellenen B de A''yı görmez'
 );
 select is_empty('select 1 from public.blocks', 'B kendisini kimin engellediğini göremez');
+select is_empty('select 1 from public.my_blocked_users()', 'B''nin engellediği kimse yok');
 select is_empty('select 1 from public.reports', 'B hakkındaki şikâyetleri göremez');
 select throws_ok(
   $$insert into public.messages (conversation_id, body)

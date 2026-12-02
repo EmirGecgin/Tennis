@@ -530,6 +530,15 @@ export type Database = {
       is_member_of_image_path: { Args: { path: string }; Returns: boolean };
       is_valid_availability: { Args: { value: Json }; Returns: boolean };
       match_request_pending_limit: { Args: Record<PropertyKey, never>; Returns: number };
+      my_blocked_users: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar_url: string;
+          blocked_at: string;
+          full_name: string;
+          user_id: string;
+        }[];
+      };
       my_conversations: {
         Args: Record<PropertyKey, never>;
         Returns: {

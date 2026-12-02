@@ -17,6 +17,8 @@ jest.mock('expo-router', () => ({
 }));
 jest.mock('@/hooks/use-session', () => ({ useUser: () => ({ id: 'me' }) }));
 jest.mock('@/hooks/use-avatar-url', () => ({ useAvatarUrl: () => null }));
+// Engel/şikâyet menüsü ayrı test ediliyor (safety.test.tsx).
+jest.mock('@/components/safety/user-actions', () => ({ UserActions: () => null }));
 jest.mock('@/api/chat', () => ({
   MESSAGE_MAX: 2000,
   MessageError: class extends Error {},

@@ -63,6 +63,25 @@ create policy "profiles_select_visible" on public.profiles
   for select to authenticated
   using (id = (select auth.uid()) or not public.is_blocked_with(id));
 
+-- Ayarlar > Engellenenler: engellenen kişinin profili RLS yüzünden görünmez. Bu fonksiyon
+-- yalnızca kendi koyduğun engellerin ad ve fotoğrafını döner (başka alan yok).
+create function public.my_blocked_users()
+returns table (user_id uuid, full_name text, avatar_url text, blocked_at timestamptz)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select p.id, p.full_name, p.avatar_url, b.created_at
+  from public.blocks b
+  join public.profiles p on p.id = b.blocked_id
+  where b.blocker_id = (select auth.uid())
+  order by b.created_at desc;
+$$;
+
+revoke execute on function public.my_blocked_users() from public, anon;
+grant execute on function public.my_blocked_users() to authenticated;
+
 -- Şikâyet ---------------------------------------------------------------------
 
 create type public.report_target as enum (

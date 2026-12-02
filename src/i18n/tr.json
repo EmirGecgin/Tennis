@@ -319,7 +319,9 @@
     "deleteBody": "Profilin ve fotoğrafın kalıcı olarak silinir. Bu işlem geri alınamaz.",
     "deleteConfirm": "Hesabı kalıcı olarak sil",
     "deleteError": "Hesap silinemedi. Tekrar dene.",
-    "developer": "Geliştirici"
+    "developer": "Geliştirici",
+    "blocked": "Engellenenler",
+    "privacy": "Gizlilik ve güvenlik"
   },
   "legal": {
     "privacy": "Gizlilik politikası",
@@ -643,5 +645,53 @@
       "description": "Kaldırılmış ya da artık görünmüyor olabilir."
     },
     "goToChat": "Sohbete git"
+  },
+  "safety": {
+    "more": "Daha fazla",
+    "report": "Şikâyet et",
+    "reportMessage": "Mesajı şikâyet et",
+    "block": "Engelle",
+    "unblock": "Engeli kaldır",
+    "blockConfirm": {
+      "title": "{{name}} engellensin mi?",
+      "description": "Birbirinizi Keşfet'te, ilanlarda ve tekliflerde görmeyeceksiniz. Bekleyen teklifler iptal olur, sohbet listenden kalkar. Engeli Ayarlar'dan kaldırabilirsin.",
+      "confirm": "Engelle"
+    },
+    "blockError": "Engellenemedi. Tekrar dene.",
+    "blockedTitle": "Engellenenler",
+    "blockedEmpty": {
+      "title": "Engellediğin kimse yok",
+      "description": "Engellediğin oyuncular burada görünür; buradan engeli kaldırabilirsin."
+    }
+  },
+  "report": {
+    "title": "Şikâyet et",
+    "aboutUser": "{{name}} hakkında",
+    "aboutMessage": "{{name}} adlı oyuncunun mesajı hakkında",
+    "reason": "Neden?",
+    "reasons": {
+      "harassment": "Taciz ya da hakaret",
+      "fake_profile": "Sahte profil",
+      "no_show": "Gelmedi ya da sorun çıkardı",
+      "inappropriate_photo": "Uygunsuz fotoğraf",
+      "spam": "Spam",
+      "other": "Diğer"
+    },
+    "details": "Açıklama (isteğe bağlı)",
+    "detailsRequired": "Açıklama",
+    "detailsPlaceholder": "Ne oldu? Kısaca anlat.",
+    "alsoBlock": "Ayrıca engelle",
+    "submit": "Şikâyeti gönder",
+    "done": {
+      "title": "Şikâyetin bize ulaştı",
+      "description": "Ekibimiz inceleyecek. Kortu güvenli tutmaya yardım ettiğin için teşekkürler.",
+      "action": "Tamam"
+    },
+    "errors": {
+      "reasonRequired": "Bir neden seç.",
+      "detailsRequired": "\"Diğer\" için ne olduğunu birkaç kelimeyle yaz.",
+      "duplicate": "Bunu zaten şikâyet ettin, inceleniyor.",
+      "unknown": "Şikâyet gönderilemedi. Tekrar dene."
+    }
   }
 }
