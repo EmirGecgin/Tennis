@@ -1,4 +1,4 @@
-# Tenis uygulaması (çalışma adı: Kort)
+# Kortta (tenis uygulaması)
 
 Hocanı ve rakibini bulduğun yer. Tek doğru kaynak: [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -131,4 +131,4 @@ göründüğü için ligatür kapalıdır.
 | `supabase/`          | Migration, Edge Function, testler, seed                  |
 | `design/references/` | Referans ekran görüntüleri                               |
 
-Uygulama adı geçicidir ve yalnızca `src/config/app-identity.json` içinde tanımlıdır.
+Uygulama adı (Kortta) yalnızca `src/config/app-identity.json` içinde tanımlıdır; kodda başka yere elle yazılmaz.

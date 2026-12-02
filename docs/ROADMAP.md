@@ -2,7 +2,7 @@
 
 > **Not:** Bu dosya projenin tek doğru kaynağıdır. Her oturumun başında önce [DEVIR.md](DEVIR.md)'yi (şu anki durum, tuzaklar, komutlar), sonra bu dosyayı oku, "Durum" bölümünden hangi fazda olduğumuzu bul ve sadece o fazın işlerini yap. Kurallar için "Çalışma Kuralları" bölümüne bak.
 
-**Çalışma adı:** Kort *(geçici — App Store'da "Kort: Find Tennis Partners" adlı bir uygulama zaten var, yayından önce isim değişecek. İsmi kod içinde tek bir sabitte tut: `APP_NAME`)*
+**Uygulama adı:** Kortta *(2026-12-02'de Emir karar verdi; önceki çalışma adı "Kort" App Store'da başka bir uygulamada vardı. İsim kod içinde tek bir sabitte: `APP_NAME`, kaynağı `src/config/app-identity.json`. Mağaza adının uygunluğu App Store Connect ve Google Play'de ad ayrılırken kontrol edilecek)*
 
 ---
 
@@ -472,7 +472,8 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 ## 10. Emir'in Yapması Gerekenler (elle yapılacaklar)
 
 - [ ] Hesaplar: Supabase, Expo (EAS), Apple Developer Program, Google Play Console, RevenueCat (Faz 7), Sentry
-- [ ] Uygulama adı + logo kararı (mevcut "Kort" adı kullanılamaz)
+- [x] Uygulama adı: **Kortta** (2026-12-02)
+- [ ] Logo kararı
 - [ ] `design/references/` klasörüne beğendiğin ekran görüntülerini koymak (Mobbin, Dribbble, Strava, Playtomic, Nike...)
 - [ ] Gerçek kort verileri ve lansman öncesi ipucu içerikleri
 - [ ] Gerçek cihazlarda test; test grubu (tenis çevresi + birkaç hoca)
@@ -546,3 +547,4 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 - **2026-12-02:** Skor girişinde set skoru 0–7 hızlı seçim çipleriyle (oyuncu başına tek dokunuş); sayaçlar yalnızca tiebreak ve maç tiebreak'i için.
 - **2026-12-02:** Skor kartı telefonun modundan bağımsız açık paletle çizilir (Kort ve Açık tema); paylaşan oyuncu üst satırda. Kutlama her maç için cihazda bir kez gösterilir.
 - **2026-12-02:** Faz 4 tamamlandı; migration'lar (`matches`, `match_results`) buluta uygulandı. Yeni iOS geliştirme build'i `7438bc7e` (view-shot, sharing, Lottie).
+- **2026-12-02:** Uygulamanın adı **Kortta** ("Kort" yerine). Bundle ID `com.emirgecgin.tennis`, slug `tennis` ve URL şeması `tennisapp` değişmedi (addan bilerek bağımsız). Ana ekrandaki ad yeni native build'de güncellenir.

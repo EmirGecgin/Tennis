@@ -4,7 +4,7 @@ import identity from './src/config/app-identity.json';
 import tr from './src/i18n/tr.json';
 import palette from './src/theme/palette';
 
-// Uygulama adı geçici (bkz. docs/ROADMAP.md). Tek kaynak: src/config/app-identity.json.
+// Uygulama adı "Kortta" (bkz. docs/ROADMAP.md). Tek kaynak: src/config/app-identity.json.
 // Bundle ID ve slug bilerek addan bağımsız: mağazaya çıktıktan sonra değiştirilemez.
 const BUNDLE_ID = 'com.emirgecgin.tennis';
 // `eas init` sonrası verilen proje kimliği buraya yazılır (gizli bir değer değildir).
