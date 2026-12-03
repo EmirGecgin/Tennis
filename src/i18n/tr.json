@@ -136,7 +136,8 @@
     "back": "Geri",
     "loading": "Yükleniyor",
     "retry": "Tekrar dene",
-    "cancel": "Vazgeç"
+    "cancel": "Vazgeç",
+    "done": "Tamam"
   },
   "auth": {
     "emailLabel": "E-posta",
@@ -276,7 +277,7 @@
     "playerChoice": "Oyuncuyum",
     "playerDescription": "Rakip ve partner arıyorum.",
     "coachChoice": "Hocayım",
-    "coachDescription": "Ders veriyorum. Hoca ilanı yakında açılacak."
+    "coachDescription": "Ders veriyorum, öğrenci arıyorum."
   },
   "tabs": {
     "discover": "Keşfet",
@@ -878,5 +879,77 @@
     "title": "Set senin!",
     "subtitle": "Elo {{delta}}",
     "dismiss": "Kapat"
+  },
+  "photoGrid": {
+    "add": "Fotoğraf ekle",
+    "count": "{{count}}/{{max}}",
+    "cover": "Kapak",
+    "makeCoverHint": "Kapak fotoğrafı yapar",
+    "photoA11y": "{{index}}. fotoğraf",
+    "removeA11y": "{{index}}. fotoğrafı kaldır"
+  },
+  "coachForm": {
+    "title": "Hoca profilin",
+    "publish": "Profilini yayınla",
+    "notCoachTitle": "Önce rolünü hoca yap",
+    "notCoachDescription": "Hoca profili açmak için profilinde rolünü \"Hocayım\" olarak seç.",
+    "loadErrorTitle": "Hoca profili yüklenemedi",
+    "gallery": "Fotoğraflar",
+    "galleryHint": "Kortta ders verirken çekilmiş fotoğraflar en iyisi. İlki kapak olur; kapak yapmak için fotoğrafa dokun.",
+    "listing": "İlan",
+    "headline": "Başlık",
+    "headlinePlaceholder": "Toprak kortta çocuk ve yetişkin dersleri",
+    "description": "Hakkında",
+    "descriptionPlaceholder": "Kaç yıldır ders veriyorsun, kimlerle çalışıyorsun, bir ders nasıl geçiyor?",
+    "price": "Ders ücreti",
+    "priceMin": "En az (₺)",
+    "priceMax": "En çok (₺, isteğe bağlı)",
+    "priceHint": "Saatlik ders için, ₺{{min}}–{{max}} arası. Tek fiyat için ikinciyi boş bırak. Ücret uygulama dışında ödenir.",
+    "districts": "Ders verdiğin ilçeler",
+    "districtsChoose": "İlçe seç",
+    "districtsSelected": "{{count}} ilçe seçili",
+    "districtsPick": "{{city}} ilçeleri",
+    "districtsCount": "{{count}}/{{max}} seçili",
+    "districtRemoveHint": "İlçeyi listeden çıkarır",
+    "certs": "Sertifikalar",
+    "certsEmpty": "TTF antrenörlük belgesi gibi sertifikaların varsa ekle.",
+    "certName": "Sertifika",
+    "certNamePlaceholder": "TTF 2. Kademe Antrenör",
+    "certIssuer": "Veren kurum",
+    "certIssuerPlaceholder": "TTF",
+    "certYear": "Yıl",
+    "certAdd": "Sertifika ekle",
+    "certRemove": "Sertifikayı kaldır",
+    "listed": "Hocalar listesinde görün",
+    "listedDescription": "Kapatırsan profilin listeden gizlenir; açık sohbetlerin sürer.",
+    "errors": {
+      "headlineShort": "Başlık en az 10 karakter olmalı.",
+      "headlineLong": "Başlık 80 karakteri geçemez.",
+      "descriptionShort": "Kendini biraz daha anlat: en az 40 karakter.",
+      "descriptionLong": "En fazla 1500 karakter yazabilirsin.",
+      "priceRequired": "Ders ücretini yaz.",
+      "priceRange": "Ücret ₺100 ile ₺20.000 arasında olmalı.",
+      "priceOrder": "En çok ücret, en az ücretten düşük olamaz.",
+      "districtsRequired": "En az bir ilçe seç.",
+      "districtsTooMany": "En fazla 10 ilçe seçebilirsin.",
+      "certsTooMany": "En fazla 10 sertifika ekleyebilirsin.",
+      "certNameShort": "Sertifikanın adını yaz.",
+      "certNameLong": "Sertifika adı 80 karakteri geçemez.",
+      "certIssuerLong": "Kurum adı 80 karakteri geçemez.",
+      "certYearInvalid": "Yılı dört haneli yaz (ör. 2019)."
+    },
+    "saveErrors": {
+      "notCoach": "Rolün hoca değil. Profilinden rolünü değiştir.",
+      "invalidDistricts": "Seçtiğin ilçelerden biri şehrinde değil. İlçeleri yeniden seç.",
+      "unknown": "Hoca profilin kaydedilemedi. Tekrar dene."
+    }
+  },
+  "coachPanel": {
+    "title": "Hoca profilin",
+    "createDescription": "Profilini aç, öğrenciler seni Hocalar sekmesinde bulsun.",
+    "create": "Hoca profilini oluştur",
+    "edit": "Hoca profilini düzenle",
+    "listed": "Listede",
+    "hidden": "Gizli"
   }
 }

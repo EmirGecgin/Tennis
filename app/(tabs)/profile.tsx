@@ -3,6 +3,7 @@ import { Settings } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { CoachPanelCard } from '@/components/coaches/coach-panel-card';
 import { Screen } from '@/components/system/screen';
 import { ScreenHeader } from '@/components/system/screen-header';
 import { MatchRecord } from '@/components/matches/match-record';
@@ -46,6 +47,7 @@ export default function ProfileScreen() {
           onPress={() => router.push('/profile/edit')}
         />
       </View>
+      {profile.role === 'coach' ? <CoachPanelCard userId={profile.id} /> : null}
     </Screen>
   );
 }

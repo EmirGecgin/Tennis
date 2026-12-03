@@ -9,7 +9,7 @@ Her adım ayrı commit(ler) olur.
 
 1. ✅ **Veritabanı.** `coach_profiles`, belge ve galeri bucket'ları, doğrulama talebi ve admin onayı, hoca sohbeti, `reviews`, profil görüntülenmesi; RLS, pgTAP, tip üretimi.
 2. ✅ **Örnek veri.** Yerel `seed.sql`'e 3 ÖRNEK hoca (biri doğrulanmış, biri öne çıkan), birkaç yorum.
-3. **Hoca olma akışı.** Profil > "Hoca profilini oluştur/düzenle" formu: başlık, açıklama, fiyat, ilçeler, sertifikalar, galeri.
+3. ✅ **Hoca olma akışı.** Profil > "Hoca profilini oluştur/düzenle" formu: başlık, açıklama, fiyat, ilçeler, sertifikalar, galeri.
 4. **Doğrulama talebi.** Belge fotoğrafı yükleme (gizli), talep gönderme, durum gösterimi.
 5. **Hocalar sekmesi.** Liste, filtreler (ilçe, fiyat, puan, doğrulanmış), öne çıkanlar üstte.
 6. **Hoca detayı.** Profil, galeri, yorumlar, "Mesaj gönder", "Deneme dersi iste", ödeme notu, şikâyet.

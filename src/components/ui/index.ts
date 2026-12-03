@@ -16,6 +16,7 @@ export * from './level-badge';
 export * from './level-bars';
 export * from './list-item';
 export * from './option-card';
+export * from './photo-grid';
 export * from './player-card';
 export * from './pressable-scale';
 export * from './score-display';

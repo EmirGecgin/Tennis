@@ -8,10 +8,12 @@ type ChipProps = Omit<PressableScaleProps, 'children'> & {
   label: string;
   selected?: boolean;
   leading?: ReactNode;
+  /** Etiketin sağında (ör. kaldırma işareti). */
+  trailing?: ReactNode;
 };
 
 /** Filtre ve seçim çipi: tam yuvarlak, en az 44pt. */
-function Chip({ label, selected = false, leading, disabled, ...props }: ChipProps) {
+function Chip({ label, selected = false, leading, trailing, disabled, ...props }: ChipProps) {
   return (
     <PressableScale
       accessibilityRole="button"
@@ -30,6 +32,7 @@ function Chip({ label, selected = false, leading, disabled, ...props }: ChipProp
       <Text variant="bodyMedium" className={selected ? 'text-on-primary' : 'text-text'}>
         {label}
       </Text>
+      {trailing}
     </PressableScale>
   );
 }

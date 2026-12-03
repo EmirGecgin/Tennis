@@ -28,3 +28,6 @@ export type SetScore = {
 
 export type MatchStatus = Database['public']['Enums']['match_status'];
 export type MatchType = Database['public']['Enums']['match_request_type'];
+
+export type CoachProfileRow = Database['public']['Tables']['coach_profiles']['Row'];
+export type CoachVerificationStatus = Database['public']['Enums']['coach_verification_status'];
