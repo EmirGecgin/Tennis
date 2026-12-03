@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { GraduationCap } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -88,12 +89,23 @@ export default function PlayerScreen() {
           activity ? <Badge tone="success" label={t(`discover.activity.${activity}`)} /> : null
         }
         beforeAvailability={
-          <View className="gap-2">
-            <Text variant="heading">{t('player.commonTitle')}</Text>
-            <Text className={commonText ? undefined : 'text-text-muted'}>
-              {commonText ?? t('discover.noCommon')}
-            </Text>
-          </View>
+          <>
+            {player.role === 'coach' ? (
+              <Button
+                variant="outline"
+                icon={GraduationCap}
+                label={t('player.viewCoach')}
+                className="self-start"
+                onPress={() => router.push({ pathname: '/coach/[id]', params: { id: player.id } })}
+              />
+            ) : null}
+            <View className="gap-2">
+              <Text variant="heading">{t('player.commonTitle')}</Text>
+              <Text className={commonText ? undefined : 'text-text-muted'}>
+                {commonText ?? t('discover.noCommon')}
+              </Text>
+            </View>
+          </>
         }
       />
     </Screen>

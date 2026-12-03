@@ -517,12 +517,44 @@
       }
     }
   },
+  "coachDetail": {
+    "photoA11y": "{{name}} fotoğrafı, {{index}} / {{total}}",
+    "photoCounter": "{{index}} / {{total}}",
+    "districts": "Ders verdiği ilçeler",
+    "about": "Hakkında",
+    "certifications": "Sertifikalar",
+    "reviews": "Yorumlar",
+    "noReviews": "Henüz yorum yok.",
+    "showAllReviews": "Tüm yorumları göster ({{count}})",
+    "reviewRatingA11y": "5 üzerinden {{rating}}",
+    "reportReview": "{{name}} adlı kişinin yorumunu şikâyet et",
+    "trial": "Deneme dersi iste",
+    "message": "Mesaj gönder",
+    "paymentNote": "Ders ücretleri hoca ile aranızda, uygulama dışında ödenir.",
+    "ownNote": "Öğrenciler profilini böyle görüyor.",
+    "editOwn": "Hoca profilini düzenle",
+    "notFound": {
+      "title": "Hoca bulunamadı",
+      "description": "İlanını kapatmış ya da artık görünmüyor olabilir."
+    },
+    "error": {
+      "title": "Hoca yüklenemedi",
+      "description": "Bağlantını kontrol edip tekrar dene."
+    },
+    "chatErrors": {
+      "self": "Kendine mesaj gönderemezsin.",
+      "notFound": "Bu hoca artık listede değil.",
+      "blocked": "Bu hocaya mesaj gönderilemiyor.",
+      "unknown": "Sohbet açılamadı. Tekrar dene."
+    }
+  },
   "player": {
     "commonTitle": "Ortak boş zamanınız",
     "notFound": {
       "title": "Oyuncu bulunamadı",
       "description": "Hesabını kapatmış ya da artık görünmüyor olabilir."
-    }
+    },
+    "viewCoach": "Hoca profilini gör"
   },
   "time": {
     "today": "Bugün",
@@ -684,7 +716,8 @@
   },
   "chat": {
     "system": {
-      "request_accepted": "Teklif kabul edildi. Kortta görüşürüz!"
+      "request_accepted": "Teklif kabul edildi. Kortta görüşürüz!",
+      "trial_requested": "Deneme dersi istendi."
     },
     "photo": "Fotoğraf",
     "photoA11y": "Gönderilen fotoğraf",
@@ -710,7 +743,8 @@
       "title": "Sohbet bulunamadı",
       "description": "Kaldırılmış ya da artık görünmüyor olabilir."
     },
-    "goToChat": "Sohbete git"
+    "goToChat": "Sohbete git",
+    "coachProfile": "Hoca profili"
   },
   "safety": {
     "more": "Daha fazla",
@@ -734,6 +768,8 @@
     "title": "Şikâyet et",
     "aboutUser": "{{name}} hakkında",
     "aboutMessage": "{{name}} adlı oyuncunun mesajı hakkında",
+    "aboutCoach": "{{name}} adlı hocanın ilanı hakkında",
+    "aboutReview": "{{name}} adlı kişinin yorumu hakkında",
     "reason": "Neden?",
     "reasons": {
       "harassment": "Taciz ya da hakaret",

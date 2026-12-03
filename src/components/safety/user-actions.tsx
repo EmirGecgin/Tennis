@@ -21,13 +21,15 @@ type UserActionsProps = {
   name: string;
   /** Engellendikten sonra (ör. profilden ya da sohbetten çık). */
   onBlocked?: () => void;
+  /** Şikâyetin hedefi: kişi (varsayılan) ya da hoca ilanı. */
+  reportType?: 'user' | 'coach';
 };
 
 /**
  * Başlıktaki "…" düğmesi: Şikâyet et ve Engelle (App Store kuralı 1.2). Engel bir onay
  * sayfasından geçer; şikâyet ayrı ekranda açılır.
  */
-export function UserActions({ userId, name, onBlocked }: UserActionsProps) {
+export function UserActions({ userId, name, onBlocked, reportType = 'user' }: UserActionsProps) {
   const { t } = useTranslation();
   const menu = React.useRef<SheetRef>(null);
   const confirm = React.useRef<SheetRef>(null);
@@ -51,7 +53,7 @@ export function UserActions({ userId, name, onBlocked }: UserActionsProps) {
             leading={<Icon as={Flag} size={20} />}
             onPress={() => {
               menu.current?.dismiss();
-              router.push({ pathname: '/report', params: { type: 'user', id: userId, name } });
+              router.push({ pathname: '/report', params: { type: reportType, id: userId, name } });
             }}
           />
           <ListItem

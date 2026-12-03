@@ -48,3 +48,30 @@ export type CoachListing = Pick<
   | 'rating_count'
   | 'created_at'
 > & { profile: Pick<ProfileRow, 'full_name' | 'avatar_url' | 'city'> };
+
+/** Hoca detayı: başkasına açık ilan alanları + hocanın adı, fotoğrafı, şehri, seviyesi. */
+export type CoachDetail = Pick<
+  CoachProfileRow,
+  | 'user_id'
+  | 'headline'
+  | 'description'
+  | 'price_min'
+  | 'price_max'
+  | 'districts'
+  | 'certifications'
+  | 'gallery'
+  | 'verification_status'
+  | 'is_listed'
+  | 'is_featured_until'
+  | 'rating_avg'
+  | 'rating_count'
+  | 'created_at'
+> & { profile: Pick<ProfileRow, 'full_name' | 'avatar_url' | 'city' | 'self_level'> };
+
+export type ReviewRow = Database['public']['Tables']['reviews']['Row'];
+
+/** Hoca detayındaki yorum: yazarın adı ve fotoğrafıyla (engelli yazar RLS ile gelmez). */
+export type CoachReview = Pick<
+  ReviewRow,
+  'id' | 'author_id' | 'rating' | 'comment' | 'created_at' | 'updated_at'
+> & { author: Pick<ProfileRow, 'full_name' | 'avatar_url'> | null };

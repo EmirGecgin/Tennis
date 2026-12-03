@@ -370,10 +370,10 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 - [x] Hoca olma akışı: `coach_profiles` formu (başlık, açıklama, fiyat aralığı, semtler, müsaitlik, galeri)
 - [x] Doğrulama talebi (belge/kimlik alınmaz; admin profildeki sertifika ve kulüp bilgisine bakar) → admin onayı → "Doğrulanmış" rozeti
 - [x] Hocalar sekmesi: liste + filtreler (semt, fiyat, puan, doğrulanmış); öne çıkanlar üstte (alan şimdiden var, satın alma Faz 7'de)
-- [ ] Hoca detay: profil, galeri, yorumlar, "Mesaj gönder", "Deneme dersi iste"
+- [x] Hoca detay: profil, galeri, yorumlar, "Mesaj gönder", "Deneme dersi iste"
 - [ ] Yorum ve puan (sadece hocayla mesajlaşmış kullanıcı yorum yapabilir; tek yorum)
 - [ ] Hoca paneli: profil görüntülenme ve gelen mesaj sayısı
-- [ ] Uygulama içinde açık not: "Ders ücretleri hoca ile aranızda, uygulama dışında ödenir."
+- [x] Uygulama içinde açık not: "Ders ücretleri hoca ile aranızda, uygulama dışında ödenir."
 
 **Kabul:** Bir kullanıcı hoca profili oluşturup doğrulama isteyebiliyor; admin onaylayınca rozet görünüyor; öğrenci hocayı filtreleyip mesaj atabiliyor ve yorum yapabiliyor.
 

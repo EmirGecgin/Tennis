@@ -4,7 +4,7 @@ import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import type { PickedImage } from '@/lib/image';
 import { getSupabase } from '@/lib/supabase';
 import type { CoachInput } from '@/lib/validation/coach';
-import type { CoachListing, CoachProfileRow } from '@/types/domain';
+import type { CoachDetail, CoachListing, CoachProfileRow } from '@/types/domain';
 
 const GALLERY_BUCKET = 'coach-gallery';
 /** Galeri fotoğrafının uzun kenarı (Faz 5 karar 9); bucket sınırı 1 MB. */
@@ -59,6 +59,54 @@ export async function listCoaches(city: string): Promise<CoachListing[]> {
     .order('created_at', { ascending: false })
     .limit(COACH_LIMIT);
   if (error) throw error;
+  return data;
+}
+
+const DETAIL_COLUMNS =
+  'user_id, headline, description, price_min, price_max, districts, certifications, gallery, verification_status, is_listed, is_featured_until, rating_avg, rating_count, created_at, profile:profiles!coach_profiles_user_id_fkey!inner(full_name, avatar_url, city, self_level)';
+
+/** Hoca detayı (başkasına açık alanlar); gizli, engelli ya da yoksa `null`. */
+export async function getCoach(userId: string): Promise<CoachDetail | null> {
+  const { data, error } = await getSupabase()
+    .from('coach_profiles')
+    .select(DETAIL_COLUMNS)
+    .eq('user_id', userId)
+    .maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+/** Profil görüntülenmesi; sunucu kişi başı günde bir sayar, hoca kendini saymaz. */
+export async function recordCoachView(coachId: string): Promise<void> {
+  const { error } = await getSupabase().rpc('record_coach_view', { coach: coachId });
+  if (error) throw error;
+}
+
+export type CoachChatErrorReason = 'self' | 'notFound' | 'blocked' | 'unknown';
+
+export class CoachChatError extends Error {
+  constructor(readonly reason: CoachChatErrorReason) {
+    super(reason);
+    this.name = 'CoachChatError';
+  }
+}
+
+const CHAT_HINTS: Record<string, CoachChatErrorReason> = {
+  self: 'self',
+  not_found: 'notFound',
+  blocked: 'blocked',
+};
+
+/**
+ * Hocayla tek sohbet: varsa aynısı döner. `trial`: başına "deneme dersi istedi" sistem mesajı
+ * eklenir (24 saatte bir).
+ */
+export async function startCoachConversation(coachId: string, trial: boolean): Promise<string> {
+  const { data, error } = await getSupabase().rpc('start_coach_conversation', {
+    coach: coachId,
+    trial,
+  });
+  if (error) throw new CoachChatError(CHAT_HINTS[error.hint ?? ''] ?? 'unknown');
   return data;
 }
 

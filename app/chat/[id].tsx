@@ -1,5 +1,6 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import * as React from 'react';
+import { GraduationCap } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { AppState, FlatList, View } from 'react-native';
 
@@ -134,6 +135,21 @@ export default function ChatScreen() {
             />
           ) : null}
         </View>
+      ) : null}
+      {conversation.data.coach_id && conversation.data.coach_id !== me ? (
+        <Button
+          size="sm"
+          variant="secondary"
+          icon={GraduationCap}
+          label={t('chat.coachProfile')}
+          className="self-start"
+          onPress={() =>
+            router.push({
+              pathname: '/coach/[id]',
+              params: { id: conversation.data!.coach_id! },
+            })
+          }
+        />
       ) : null}
       <FlatList
         inverted

@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -13,6 +14,7 @@ import {
 } from '@/lib/coach-filters';
 import type { CoachListing } from '@/types/domain';
 
+jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.mock('@/hooks/use-session', () => ({ useUser: () => ({ id: 'me' }) }));
 jest.mock('@/hooks/use-profile', () => ({ useProfile: () => ({ data: { city: 'İstanbul' } }) }));
 jest.mock('@/hooks/use-coaches', () => ({ useCoaches: jest.fn() }));
@@ -146,6 +148,8 @@ describe('Hocalar ekranı', () => {
     expect(screen.getByText('Hoca gizem')).toBeTruthy();
     expect(screen.getByText('Hoca emre')).toBeTruthy();
     expect(screen.getByText('Doğrulanmış')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Hoca emre'));
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/coach/[id]', params: { id: 'emre' } });
   });
 
   it('şehirde hoca yoksa boş durum', async () => {

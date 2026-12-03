@@ -11,12 +11,22 @@ import { useBlockUser, useReport } from '@/hooks/use-safety';
 import { haptics } from '@/lib/haptics';
 
 type Params = {
-  /** `user`: kişi; `message`: mesaj (o zaman `userId` mesajın sahibidir). */
-  type: 'user' | 'message';
+  /**
+   * `user`: kişi; `coach`: hoca ilanı (`id` hocanın kimliği); `message` ve `review`: mesaj ya da
+   * yorum (o zaman `userId` yazarıdır).
+   */
+  type: 'user' | 'coach' | 'message' | 'review';
   id: string;
   name: string;
   userId?: string;
 };
+
+const ABOUT = {
+  user: 'report.aboutUser',
+  coach: 'report.aboutCoach',
+  message: 'report.aboutMessage',
+  review: 'report.aboutReview',
+} as const;
 
 /** Şikâyet: neden, açıklama ("Diğer" için zorunlu), isteğe bağlı "Ayrıca engelle". */
 export default function ReportScreen() {
@@ -29,7 +39,7 @@ export default function ReportScreen() {
   const [alsoBlock, setAlsoBlock] = React.useState(false);
   const [problem, setProblem] = React.useState<'reasonRequired' | 'detailsRequired' | null>(null);
 
-  const offender = params.type === 'user' ? params.id : params.userId;
+  const offender = params.type === 'user' || params.type === 'coach' ? params.id : params.userId;
   const header = <ScreenHeader title={t('report.title')} onBack={() => router.back()} />;
 
   if (report.isSuccess) {
@@ -91,9 +101,7 @@ export default function ReportScreen() {
       }
     >
       <Text variant="subheading">
-        {params.type === 'user'
-          ? t('report.aboutUser', { name: params.name })
-          : t('report.aboutMessage', { name: params.name })}
+        {t(ABOUT[params.type] ?? 'report.aboutUser', { name: params.name })}
       </Text>
 
       <View className="gap-2">

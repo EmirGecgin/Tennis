@@ -1,13 +1,19 @@
+import * as React from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
+  getCoach,
   getCoachProfile,
   listCoaches,
+  recordCoachView,
+  startCoachConversation,
   removeGalleryPhotos,
   requestCoachVerification,
   saveCoachProfile,
   uploadGalleryPhoto,
 } from '@/api/coaches';
+import { listReviews } from '@/api/reviews';
+import { conversationsKey } from '@/hooks/use-chat';
 import type { PickedImage } from '@/lib/image';
 import type { CoachInput } from '@/lib/validation/coach';
 
@@ -34,6 +40,45 @@ export function useCoachProfile(userId: string | undefined, { fresh = false } = 
     queryFn: () => getCoachProfile(userId as string),
     enabled: Boolean(userId),
     ...(fresh ? { refetchOnMount: 'always' as const } : {}),
+  });
+}
+
+export const coachKey = (userId: string) => ['coach', userId] as const;
+export const reviewsKey = (coachId: string) => ['reviews', coachId] as const;
+
+/** Hoca detayı (`null`: gizli, engelli ya da yok). */
+export function useCoach(userId: string | undefined) {
+  return useQuery({
+    queryKey: coachKey(userId ?? ''),
+    queryFn: () => getCoach(userId as string),
+    enabled: Boolean(userId),
+    staleTime: 2 * 60 * 1000,
+  });
+}
+
+export function useReviews(coachId: string | undefined) {
+  return useQuery({
+    queryKey: reviewsKey(coachId ?? ''),
+    queryFn: () => listReviews(coachId as string),
+    enabled: Boolean(coachId),
+    staleTime: 2 * 60 * 1000,
+  });
+}
+
+/** Detay açılınca bir kez görüntülenme yazar; hata akışı bozmaz (sayı yalnızca hocaya bilgi). */
+export function useRecordCoachView(coachId: string | undefined, enabled: boolean) {
+  React.useEffect(() => {
+    if (!coachId || !enabled) return;
+    recordCoachView(coachId).catch(() => {});
+  }, [coachId, enabled]);
+}
+
+/** Hocayla sohbeti açar (varsa aynısı); sohbet listesi tazelenir. */
+export function useStartCoachConversation(coachId: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (trial: boolean) => startCoachConversation(coachId, trial),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: conversationsKey }),
   });
 }
 

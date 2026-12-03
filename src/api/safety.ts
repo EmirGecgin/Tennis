@@ -2,7 +2,7 @@ import { getSupabase } from '@/lib/supabase';
 import type { Database } from '@/types/database';
 
 export type ReportReason = Database['public']['Enums']['report_reason'];
-export type ReportTarget = 'user' | 'message';
+export type ReportTarget = 'user' | 'coach' | 'message' | 'review';
 
 export const REPORT_REASONS: readonly ReportReason[] = [
   'harassment',

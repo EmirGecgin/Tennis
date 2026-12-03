@@ -37,7 +37,10 @@ export function countCoachFilters(filters: CoachFilters): number {
 const isFuture = (value: string | null, now: number) =>
   value !== null && new Date(value).getTime() > now;
 
-export function isFeatured(coach: CoachListing, now = Date.now()): boolean {
+export function isFeatured(
+  coach: Pick<CoachListing, 'is_featured_until'>,
+  now = Date.now(),
+): boolean {
   return isFuture(coach.is_featured_until, now);
 }
 

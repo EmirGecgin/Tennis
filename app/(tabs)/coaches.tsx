@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, ScrollView, useWindowDimensions, View } from 'react-native';
@@ -36,6 +37,7 @@ export default function CoachesScreen() {
   const ranked = React.useMemo(() => rankCoaches(coaches, filters), [coaches, filters]);
   const districts = React.useMemo(() => coachDistricts(active), [active]);
   const activeFilters = countCoachFilters(filters);
+  const openCoach = (id: string) => router.push({ pathname: '/coach/[id]', params: { id } });
 
   // Filtre yokken öne çıkanlar üstte yatay şeritte, liste geri kalanını gösterir.
   const featured = activeFilters === 0 ? ranked.filter((coach) => isFeatured(coach)) : [];
@@ -117,7 +119,7 @@ export default function CoachesScreen() {
               >
                 {featured.map((coach) => (
                   <View key={coach.user_id} style={{ width: Math.min(width * 0.82, 360) }}>
-                    <CoachListCard coach={coach} />
+                    <CoachListCard coach={coach} onPress={() => openCoach(coach.user_id)} />
                   </View>
                 ))}
               </ScrollView>
@@ -129,7 +131,9 @@ export default function CoachesScreen() {
             </View>
           ) : undefined
         }
-        renderItem={({ item }) => <CoachListCard coach={item} />}
+        renderItem={({ item }) => (
+          <CoachListCard coach={item} onPress={() => openCoach(item.user_id)} />
+        )}
       />
     );
   })();

@@ -33,12 +33,12 @@ export async function listConversations() {
 
 export type ConversationSummary = Awaited<ReturnType<typeof listConversations>>[number];
 
-/** Sohbet başlığı için: üyeler (okundu bilgisi) ve bağlı teklif (maç saati, kort). */
+/** Sohbet başlığı için: üyeler (okundu bilgisi), bağlı teklif (maç saati, kort) ya da hoca. */
 export async function getConversation(id: string) {
   const { data, error } = await getSupabase()
     .from('conversations')
     .select(
-      `id, match_request_id,
+      `id, match_request_id, coach_id,
        members:conversation_members (user_id, last_read_at),
        request:match_requests (accepted_time, type, court:courts (id, name))`,
     )
