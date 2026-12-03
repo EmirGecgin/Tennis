@@ -15,8 +15,8 @@ values
 
 insert into public.profiles (id, full_name, city, district, self_level, plays_singles)
 values ('00000000-0000-0000-0000-00000000000b', 'Kerem Test', 'İstanbul', 'Beşiktaş', 'advanced', true);
-insert into public.profile_private (user_id, invite_code, expo_push_token)
-values ('00000000-0000-0000-0000-00000000000b', 'KEREM1', 'ExponentPushToken[gizli]');
+insert into public.profile_private (user_id, invite_code)
+values ('00000000-0000-0000-0000-00000000000b', 'KEREM1');
 
 select ok(
   (select relrowsecurity from pg_class where oid = 'public.profiles'::regclass),

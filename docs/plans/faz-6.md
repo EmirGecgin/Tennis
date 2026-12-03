@@ -1,6 +1,6 @@
 # Faz 6 planı: bildirimler, moderasyon, MVP yayına hazırlık
 
-> Durum: **taslak, Emir'in onayını bekliyor** (2026-12-03)
+> Durum: **onaylandı, devam ediyor** (2026-12-03; 10 kararın hepsi öneri olarak kabul edildi)
 > Branch: `phase-6-mvp`
 
 ## İkiye bölme (karar 1)
@@ -16,7 +16,7 @@ ROADMAP'teki Faz 6'nın yarısı kod, yarısı Emir'in hesaplarına bağlı (App
 
 Her adım ayrı commit(ler) olur.
 
-1. **Veritabanı: bildirimler.** `push_tokens`, `notifications`, `notification_prefs`; bildirim üreten tetikleyiciler; maç hatırlatma zamanlanmış görevi; RLS, pgTAP.
+1. ✅ **Veritabanı: bildirimler.** `push_tokens`, `notifications`, `notification_prefs`; bildirim üreten tetikleyiciler; maç hatırlatma zamanlanmış görevi; RLS, pgTAP.
 2. **Push gönderimi.** `send-push` Edge Function (Expo Push Service), `expo-notifications` + `expo-device`, izin isteme anı, token kaydı, bildirime dokununca doğru ekrana gitme. **Yeni native paket → yeni EAS development build** (karar 2).
 3. **Bildirim merkezi ve tercihler.** Keşfet başlığında zil + okunmamış sayısı, liste ekranı, Ayarlar > Bildirimler (kategori başına aç/kapa).
 4. **Veritabanı: moderasyon.** Askıya alma, admin işlemleri için fonksiyonlar, itirazlı maçta Elo geri alma, `feedback`, `app_config`, davet kodu; RLS, pgTAP.

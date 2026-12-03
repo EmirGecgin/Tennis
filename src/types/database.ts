@@ -484,6 +484,7 @@ export type Database = {
           player_b: string | null;
           player_c: string | null;
           player_d: string | null;
+          reminded_at: string | null;
           request_id: string | null;
           scheduled_at: string;
           score: Json | null;
@@ -510,6 +511,7 @@ export type Database = {
           player_b?: string | null;
           player_c?: string | null;
           player_d?: string | null;
+          reminded_at?: string | null;
           request_id?: string | null;
           scheduled_at: string;
           score?: Json | null;
@@ -535,6 +537,7 @@ export type Database = {
           player_b?: string | null;
           player_c?: string | null;
           player_d?: string | null;
+          reminded_at?: string | null;
           request_id?: string | null;
           scheduled_at?: string;
           score?: Json | null;
@@ -672,29 +675,80 @@ export type Database = {
           },
         ];
       };
+      notifications: {
+        Row: {
+          created_at: string;
+          id: string;
+          kind: Database['public']['Enums']['notification_kind'];
+          payload: NonNullable<Json>;
+          push_status: Database['public']['Enums']['push_status'];
+          pushed_at: string | null;
+          read_at: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          kind: Database['public']['Enums']['notification_kind'];
+          payload?: NonNullable<Json>;
+          push_status?: Database['public']['Enums']['push_status'];
+          pushed_at?: string | null;
+          read_at?: string | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          kind?: Database['public']['Enums']['notification_kind'];
+          payload?: NonNullable<Json>;
+          push_status?: Database['public']['Enums']['push_status'];
+          pushed_at?: string | null;
+          read_at?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'notifications_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       profile_private: {
         Row: {
           created_at: string;
-          expo_push_token: string | null;
           invite_code: string | null;
           invited_by: string | null;
+          notify_coach: boolean;
+          notify_matches: boolean;
+          notify_messages: boolean;
+          notify_requests: boolean;
           updated_at: string;
           user_id: string;
         };
         ComputedFields: never;
         Insert: {
           created_at?: string;
-          expo_push_token?: string | null;
           invite_code?: string | null;
           invited_by?: string | null;
+          notify_coach?: boolean;
+          notify_matches?: boolean;
+          notify_messages?: boolean;
+          notify_requests?: boolean;
           updated_at?: string;
           user_id: string;
         };
         Update: {
           created_at?: string;
-          expo_push_token?: string | null;
           invite_code?: string | null;
           invited_by?: string | null;
+          notify_coach?: boolean;
+          notify_matches?: boolean;
+          notify_messages?: boolean;
+          notify_requests?: boolean;
           updated_at?: string;
           user_id?: string;
         };
@@ -781,6 +835,36 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: 'districts';
             referencedColumns: ['city', 'name'];
+          },
+        ];
+      };
+      push_tokens: {
+        Row: {
+          platform: string;
+          token: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          platform: string;
+          token: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          platform?: string;
+          token?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'push_tokens_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
           },
         ];
       };
@@ -898,6 +982,7 @@ export type Database = {
         Returns: undefined;
       };
       conversation_has_block: { Args: { conversation: string }; Returns: boolean };
+      display_name: { Args: { target: string }; Returns: string };
       elo_k_factor: { Args: { target: string }; Returns: number };
       expire_match_requests: { Args: Record<PropertyKey, never>; Returns: number };
       finalize_no_show: { Args: { confirmer?: string; target_match: string }; Returns: undefined };
@@ -925,6 +1010,7 @@ export type Database = {
           player_b: string | null;
           player_c: string | null;
           player_d: string | null;
+          reminded_at: string | null;
           request_id: string | null;
           scheduled_at: string;
           score: Json | null;
@@ -978,6 +1064,14 @@ export type Database = {
           unread_count: number;
         }[];
       };
+      notify: {
+        Args: {
+          notification_kind: Database['public']['Enums']['notification_kind'];
+          notification_payload: Json;
+          target: string;
+        };
+        Returns: undefined;
+      };
       player_match_stats: {
         Args: { target: string };
         Returns: {
@@ -999,13 +1093,16 @@ export type Database = {
         }[];
       };
       process_matches: { Args: Record<PropertyKey, never>; Returns: number };
+      process_notifications: { Args: Record<PropertyKey, never>; Returns: undefined };
       record_coach_view: { Args: { coach: string }; Returns: undefined };
+      register_push_token: { Args: { platform: string; token: string }; Returns: undefined };
       report_no_show: { Args: { match_id: string }; Returns: undefined };
       report_target_exists: {
         Args: { kind: Database['public']['Enums']['report_target']; target: string };
         Returns: boolean;
       };
       request_coach_verification: { Args: Record<PropertyKey, never>; Returns: undefined };
+      request_push_dispatch: { Args: Record<PropertyKey, never>; Returns: undefined };
       respond_to_match_request: {
         Args: { action: string; chosen_time?: string; request_id: string };
         Returns: string;
@@ -1019,6 +1116,10 @@ export type Database = {
         Returns: undefined;
       };
       score_int: { Args: { value: Json }; Returns: number };
+      set_notification_prefs: {
+        Args: { coach: boolean; matches: boolean; messages: boolean; requests: boolean };
+        Returns: undefined;
+      };
       start_coach_conversation: { Args: { coach: string; trial?: boolean }; Returns: string };
       starting_elo: { Args: { level: Database['public']['Enums']['self_level'] }; Returns: number };
       submit_match_result: {
@@ -1026,7 +1127,12 @@ export type Database = {
         Returns: undefined;
       };
       touch_last_active: { Args: Record<PropertyKey, never>; Returns: undefined };
+      unregister_push_token: { Args: { token: string }; Returns: undefined };
       validate_match_score: { Args: { score: Json; unfinished?: boolean }; Returns: string };
+      wants_push: {
+        Args: { kind: Database['public']['Enums']['notification_kind']; target: string };
+        Returns: boolean;
+      };
     };
     Enums: {
       coach_verification_status: 'none' | 'pending' | 'verified' | 'rejected';
@@ -1035,6 +1141,16 @@ export type Database = {
       match_request_type: 'singles' | 'doubles_fourth' | 'practice';
       match_status:
         'scheduled' | 'awaiting_result' | 'completed' | 'disputed' | 'no_show' | 'cancelled';
+      notification_kind:
+        | 'request_received'
+        | 'request_accepted'
+        | 'message'
+        | 'result_pending'
+        | 'result_disputed'
+        | 'match_reminder'
+        | 'coach_conversation'
+        | 'coach_verification';
+      push_status: 'pending' | 'sent' | 'skipped' | 'failed';
       report_reason:
         'harassment' | 'fake_profile' | 'no_show' | 'inappropriate_photo' | 'spam' | 'other';
       report_status: 'open' | 'reviewed' | 'actioned' | 'dismissed';
@@ -1164,6 +1280,17 @@ export const Constants = {
         'no_show',
         'cancelled',
       ],
+      notification_kind: [
+        'request_received',
+        'request_accepted',
+        'message',
+        'result_pending',
+        'result_disputed',
+        'match_reminder',
+        'coach_conversation',
+        'coach_verification',
+      ],
+      push_status: ['pending', 'sent', 'skipped', 'failed'],
       report_reason: [
         'harassment',
         'fake_profile',

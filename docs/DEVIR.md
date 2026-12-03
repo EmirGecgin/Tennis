@@ -18,11 +18,20 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 6 — planlama.** Taslak plan [plans/faz-6.md](plans/faz-6.md) (6A uygulama içi / 6B yayın, 10 karar önerisi) Emir'in onayını bekliyor. Faz 5 tamamlandı (2026-12-03) |
+| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) bitti; sıradaki adım 2: push gönderimi (`send-push`, `expo-notifications`, yeni EAS build) |
 | Git | Faz 5 `main`'de (`main` = `origin/main`). Faz 6 branch'i `phase-6-mvp` açıldı, yalnızca plan commit'i var (pushlanmadı) |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
-| Testler | `npm run check` → 257 test, tip, lint, format geçiyor; `npm run test:db` 269 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53); `npm run test:e2e` dört akış (hesap, eşleşme, maç sonucu, hoca), 31 adım; `expo-doctor` 20/20 |
+| Testler | `npm run check` → 257 test, tip, lint, format geçiyor; `npm run test:db` 308 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39); `npm run test:e2e` dört akış (hesap, eşleşme, maç sonucu, hoca), 31 adım; `expo-doctor` 20/20 |
 | Bulut | Faz 5 dahil tüm migration'lar bulutta (2026-12-03, `coach_profiles` + `coach_social`, seed yok; `migration list --linked` yerel ile aynı). Güncellenen `delete-account` deploy edildi. Not: CLI ajan modunda bulut işleminde `--yes` ister, o da ancak Emir'in onayıyla verilir |
+
+**Faz 6A adım 1 (bildirim veritabanı):** `supabase/migrations/20261206090000_notifications.sql`:
+- **Push adresleri:** `push_tokens` tablosu (çok telefon; istemci okumaz, `register_push_token` / `unregister_push_token` ile yazar). Eski `profile_private.expo_push_token` kaldırıldı.
+- **Tercihler:** `profile_private.notify_*` alanları ve `set_notification_prefs`.
+- **Bildirimler:** `notifications` tablosu: Realtime'da yayınlanıyor; istemci yalnızca okur ve `read_at` işaretler.
+- **Bildirim üreten tetikleyiciler:** teklif geldi/kabul, mesaj (sohbet başına tek satır, 3 dakikada bir push), skor bekliyor, itiraz, deneme dersi, doğrulama sonucu. Sohbet okununca o sohbetin bildirimi de okunur.
+- **Zamanlanmış görev:** `process_notifications` 10 dakikada bir çalışır. Maçtan 2 saat önce hatırlatır, 60 günden eski bildirimleri siler, takılan push'ları yeniden dürter.
+- **Gönderim:** `notify()` push gerekiyorsa `request_push_dispatch()` ile `send-push`'u pg_net üzerinden dürter. Adres ve paylaşılan sır vault'ta `send_push_url` / `send_push_secret` adıyla durur (yerel seed ve bulut ayarı adım 2'de); yoksa satır `pending` kalır.
+- **Not:** Migration sonrası ilk `test:e2e` koşusunda Realtime bir kez geç kaldı, tekrarında geçti.
 
 **Faz 5'te yapılanlar (adım 1–2):**
 - `supabase/migrations/20261205090000_coach_profiles.sql`: `coach_profiles` (yalnızca `role = 'coach'` açar; kolon yetkisiyle doğrulama/puan/öne çıkarma/abonelik alanları istemciye kapalı; ilçeler hocanın şehrinden, tetikleyici sıralar ve tekrarı atar), `coach-gallery` bucket'ı (herkese açık; doğrulama belgesi bucket'ı yok), `request_coach_verification()`, `review_coach_verification(coach, approve, note)` (admin ya da oturumsuz SQL konsolu; admin ekranı Faz 6'da), `coach_profile_views` + `record_coach_view()`.

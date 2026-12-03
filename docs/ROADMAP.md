@@ -500,7 +500,7 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 | Faz 3 — Eşleşme & mesaj | ✅ Tamamlandı (push bildirimleri ve admin şikâyet ekranı Faz 6'da) |
 | Faz 4 — Maç, Elo, skor kartı | ✅ Tamamlandı (push bildirimi ve itiraz admin ekranı Faz 6'da) |
 | Faz 5 — Hocalar | ✅ Tamamlandı (admin doğrulama ekranı ve hoca push bildirimi Faz 6'da) |
-| Faz 6 — Bildirim, moderasyon, MVP | 📝 Plan onay bekliyor ([plan](plans/faz-6.md)) |
+| Faz 6 — Bildirim, moderasyon, MVP | 🔄 Devam ediyor: 6A ([plan](plans/faz-6.md)) |
 | Faz 7 — Para kazanma | ⬜ |
 | Faz 8 — İkinci el | ⬜ |
 | Faz 9 — Top ısmarla | ⬜ |
@@ -556,3 +556,4 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 - **2026-12-02:** Uygulamanın adı **Kortta** ("Kort" yerine). Bundle ID `com.emirgecgin.tennis`, slug `tennis` ve URL şeması `tennisapp` değişmedi (addan bilerek bağımsız). Ana ekrandaki ad yeni native build'de güncellenir.
 - **2026-12-03:** Faz 5 planı onaylandı ([plans/faz-5.md](plans/faz-5.md)). Hoca profilini rolü "hoca" olan açar; profil tamamlanınca listelenir, doğrulama rozeti admin onayıyla gelir (admin ekranı Faz 6'da, o zamana kadar SQL). Galeri herkese açık `coach-gallery`'de (yeni paket/build yok). Fiyat saatlik ders için TL aralığı (100–20.000). Hoca sohbeti `conversations.coach_id` ile; "Deneme dersi iste" sohbeti açıp sistem mesajı ekler. Yorum yalnızca hocanın da mesaj yazdığı sohbeti olan kullanıcıya, kişi başı tek, düzenlenebilir. Profil görüntülenmesi `coach_profile_views` ile kişi başı günde bir.
 - **2026-12-03:** Hoca olmak için sertifika şart değil; sertifikasız hoca da profil açar ve listelenir. Doğrulama rozeti isteğe bağlı. KVKK riskinden uzak durmak için **belge ve kimlik hiç toplanmaz**: hoca talep gönderir, admin profilde yazan sertifika ve kulüp bilgisine bakar, gerekirse kulübü arar.
+- **2026-12-03:** Faz 6 planı onaylandı: 6A (uygulama içi) / 6B (yayın) diye bölündü. Push için Expo Push Service + `expo-notifications`; bildirimler veritabanı tetikleyicileriyle üretilir; askıya alma süreli; itirazda admin yalnızca "geçerli" ya da "iptal" der (iptalde Elo geri alınır); davet kodu ödülsüz; hesap silinince mesajlar "Silinmiş kullanıcı" adıyla kalır, fotoğrafları silinir.
