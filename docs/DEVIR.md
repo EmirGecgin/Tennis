@@ -18,8 +18,8 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 5 tamamlandı** (2026-12-03, [plans/faz-5.md](plans/faz-5.md)). Sıradaki: **Faz 6**; başlamadan Emir'in onayı ve `docs/plans/faz-6.md` planı gerekli |
-| Git | Faz 5 `main`'e birleştirildi ve pushlandı (2026-12-03, fast-forward); `main` = `origin/main`. Faz 6 için yeni branch açılacak |
+| Aktif faz | **Faz 6 — planlama.** Taslak plan [plans/faz-6.md](plans/faz-6.md) (6A uygulama içi / 6B yayın, 10 karar önerisi) Emir'in onayını bekliyor. Faz 5 tamamlandı (2026-12-03) |
+| Git | Faz 5 `main`'de (`main` = `origin/main`). Faz 6 branch'i `phase-6-mvp` açıldı, yalnızca plan commit'i var (pushlanmadı) |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
 | Testler | `npm run check` → 257 test, tip, lint, format geçiyor; `npm run test:db` 269 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53); `npm run test:e2e` dört akış (hesap, eşleşme, maç sonucu, hoca), 31 adım; `expo-doctor` 20/20 |
 | Bulut | Faz 5 dahil tüm migration'lar bulutta (2026-12-03, `coach_profiles` + `coach_social`, seed yok; `migration list --linked` yerel ile aynı). Güncellenen `delete-account` deploy edildi. Not: CLI ajan modunda bulut işleminde `--yes` ister, o da ancak Emir'in onayıyla verilir |
@@ -45,7 +45,7 @@
 
 **Adım 9 (kapanış):** `supabase/tests/e2e/coach-flow.mjs` (hoca profil açar, oyuncu açamaz; başkasının galeri klasörüne yazılamaz; belgesiz doğrulama, hoca kendini onaylayamaz, admin onaylar; öğrenci listede rozetle bulur; görüntülenme günde bir ve hoca kendini saymaz; deneme dersi tek sohbet; hoca yanıtlamadan yorum yok, sonra tek yorum ve puan; hoca paneli 1/1; hesap silinince ilan ve galeri gider) `test:e2e`'ye eklendi. Simülatörde açık ve karanlık modda Hocalar, hoca detayı, yorum ve panel bakıldı.
 
-**Kalan:** yok; sıradaki Faz 6. Sonra Faz 6.
+**Kalan:** yok.
 **Not:** Hoca sohbetinde `match_request_id` boş, `coach_id` dolu; sohbet ekranı ikisini de gösterir (adım 6).
 
 **Yerel durum:** Docker'da yerel Supabase **yeni klasörden** açık (`npm run db:start`), seed'li. Simülatörde build `7438bc7e` kurulu; oturum `db reset`'ten önceki Zeynep oturumu olabilir: önce "Çıkış yap" (Tuzak 25). Metro açık değil; `preview_start metro-local` ile yeni klasörden başlat. Eski `~/Desktop/Tennis` kopyası Emir silene kadar durabilir: **orada çalışma** (Tuzak 31).

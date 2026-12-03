@@ -500,7 +500,7 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 | Faz 3 — Eşleşme & mesaj | ✅ Tamamlandı (push bildirimleri ve admin şikâyet ekranı Faz 6'da) |
 | Faz 4 — Maç, Elo, skor kartı | ✅ Tamamlandı (push bildirimi ve itiraz admin ekranı Faz 6'da) |
 | Faz 5 — Hocalar | ✅ Tamamlandı (admin doğrulama ekranı ve hoca push bildirimi Faz 6'da) |
-| Faz 6 — Bildirim, moderasyon, MVP | ⬜ |
+| Faz 6 — Bildirim, moderasyon, MVP | 📝 Plan onay bekliyor ([plan](plans/faz-6.md)) |
 | Faz 7 — Para kazanma | ⬜ |
 | Faz 8 — İkinci el | ⬜ |
 | Faz 9 — Top ısmarla | ⬜ |
