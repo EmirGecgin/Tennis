@@ -182,3 +182,90 @@ values
   ('5eed0000-0000-4000-8000-000000000101', '5eed0000-0000-4000-8000-000000000304', 1199, 1217, now() - interval '7 days'),
   ('5eed0000-0000-4000-8000-000000000101', '5eed0000-0000-4000-8000-000000000305', 1217, 1235, now() - interval '4 days')
 on conflict (user_id, match_id) do nothing;
+
+-- Hocalar (Faz 5). Emre Doğan mevcut ÖRNEK hoca; iki yeni ÖRNEK hoca eklenir. Fotoğrafsız;
+-- biri doğrulanmış, biri öne çıkan. Yorumlar yalnızca hocanın yanıt verdiği sohbetlerden.
+insert into auth.users (
+  id, instance_id, aud, role, email, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+  confirmation_token, recovery_token, email_change_token_new, email_change
+)
+select id::uuid, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', email,
+  now(), '{"provider": "email", "providers": ["email"]}', '{}', now(), now(), '', '', '', ''
+from (values
+  ('5eed0000-0000-4000-8000-000000000111', 'ornek-gizem@test.local'),
+  ('5eed0000-0000-4000-8000-000000000112', 'ornek-kaan@test.local')
+) as u (id, email)
+on conflict (id) do nothing;
+
+insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at)
+select u.id::text, u.id, jsonb_build_object('sub', u.id::text, 'email', u.email), 'email', now(), now()
+from auth.users u
+where u.email in ('ornek-gizem@test.local', 'ornek-kaan@test.local')
+on conflict do nothing;
+
+insert into public.profiles (
+  id, full_name, bio, city, district, self_level, plays_singles, plays_doubles, availability, role
+)
+values
+  ('5eed0000-0000-4000-8000-000000000111', 'Gizem Arslan', 'ÖRNEK hoca. Çocuk ve genç oyuncular.',
+   'İstanbul', 'Beşiktaş', 'pro', true, true, '{"sat": ["morning"], "sun": ["morning"]}', 'coach'),
+  ('5eed0000-0000-4000-8000-000000000112', 'Kaan Öztürk', 'ÖRNEK hoca. Maç taktiği ve servis.',
+   'İstanbul', 'Ataşehir', 'pro', true, false, '{"tue": ["evening"], "thu": ["evening"]}', 'coach')
+on conflict (id) do nothing;
+
+insert into public.coach_profiles (
+  user_id, headline, description, price_min, price_max, districts, certifications,
+  verification_status, verified_at, is_featured_until
+)
+values
+  ('5eed0000-0000-4000-8000-000000000106', 'Yetişkinlere sıfırdan tenis',
+   'ÖRNEK ilan. Hiç raket tutmamış yetişkinlerle forehand, backhand ve servisin temellerini kuruyoruz. Dersler 60 dakika, top ve raket bende.',
+   900, 1200, array['Beşiktaş', 'Şişli'],
+   '[{"name": "TTF 2. Kademe Antrenör", "issuer": "TTF", "year": 2018}]',
+   'verified', now() - interval '20 days', null),
+  ('5eed0000-0000-4000-8000-000000000111', 'Çocuklara oyunla tenis (6–14 yaş)',
+   'ÖRNEK ilan. Mini tenis ve kırmızı/turuncu top ile çocuklara koordinasyon ve oyun sevgisi. Küçük gruplar ya da birebir.',
+   700, 1000, array['Beşiktaş', 'Sarıyer', 'Şişli'],
+   '[{"name": "TTF 1. Kademe Antrenör", "issuer": "TTF", "year": 2021}]',
+   'none', null, now() + interval '7 days'),
+  ('5eed0000-0000-4000-8000-000000000112', 'Maç oyuncusuna taktik ve servis',
+   'ÖRNEK ilan. Turnuvaya hazırlanan orta-ileri seviye oyuncularla servis, return ve maç planı. Video analizli dersler.',
+   1500, 2000, array['Ataşehir', 'Kadıköy', 'Üsküdar'],
+   '[]', 'none', null, null)
+on conflict (user_id) do nothing;
+
+-- Zeynep'in Emre Hoca ile sohbeti (hoca yanıtlamış) ve yorumu; Deniz'in Emre Hoca yorumu.
+insert into public.conversations (id, coach_id, last_message_at)
+values
+  ('5eed0000-0000-4000-8000-000000000401', '5eed0000-0000-4000-8000-000000000106', now() - interval '3 days'),
+  ('5eed0000-0000-4000-8000-000000000402', '5eed0000-0000-4000-8000-000000000106', now() - interval '9 days')
+on conflict (id) do nothing;
+
+insert into public.conversation_members (conversation_id, user_id, last_read_at)
+values
+  ('5eed0000-0000-4000-8000-000000000401', '5eed0000-0000-4000-8000-000000000101', now()),
+  ('5eed0000-0000-4000-8000-000000000401', '5eed0000-0000-4000-8000-000000000106', now()),
+  ('5eed0000-0000-4000-8000-000000000402', '5eed0000-0000-4000-8000-000000000107', now()),
+  ('5eed0000-0000-4000-8000-000000000402', '5eed0000-0000-4000-8000-000000000106', now())
+on conflict do nothing;
+
+insert into public.messages (conversation_id, sender_id, is_system, body, created_at)
+select * from (values
+  ('5eed0000-0000-4000-8000-000000000401'::uuid, null::uuid, true, 'trial_requested', now() - interval '4 days'),
+  ('5eed0000-0000-4000-8000-000000000401', '5eed0000-0000-4000-8000-000000000101', false, 'ÖRNEK mesaj. Cumartesi sabah deneme dersi olur mu?', now() - interval '4 days'),
+  ('5eed0000-0000-4000-8000-000000000401', '5eed0000-0000-4000-8000-000000000106', false, 'ÖRNEK mesaj. Olur, 09:00 Maçka kortlarında görüşelim.', now() - interval '3 days'),
+  ('5eed0000-0000-4000-8000-000000000402', '5eed0000-0000-4000-8000-000000000107', false, 'ÖRNEK mesaj. Backhand üzerine çalışmak istiyorum.', now() - interval '10 days'),
+  ('5eed0000-0000-4000-8000-000000000402', '5eed0000-0000-4000-8000-000000000106', false, 'ÖRNEK mesaj. Tabii, salı akşam uygunum.', now() - interval '9 days')
+) as m (conversation_id, sender_id, is_system, body, created_at)
+where not exists (
+  select 1 from public.messages x where x.conversation_id = m.conversation_id
+);
+
+insert into public.reviews (coach_id, author_id, rating, comment)
+values
+  ('5eed0000-0000-4000-8000-000000000106', '5eed0000-0000-4000-8000-000000000101', 5,
+   'ÖRNEK yorum. Sabırlı, her dersin sonunda ne çalışacağımı yazıyor.'),
+  ('5eed0000-0000-4000-8000-000000000106', '5eed0000-0000-4000-8000-000000000107', 4,
+   'ÖRNEK yorum. Backhand''im oturdu, kort ayarlamada biraz esneklik iyi olurdu.')
+on conflict (coach_id, author_id) do nothing;

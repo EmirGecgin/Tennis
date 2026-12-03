@@ -39,6 +39,118 @@ export type Database = {
           },
         ];
       };
+      coach_profile_views: {
+        Row: {
+          coach_id: string;
+          day: string;
+          viewer_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          coach_id: string;
+          day?: string;
+          viewer_id: string;
+        };
+        Update: {
+          coach_id?: string;
+          day?: string;
+          viewer_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'coach_profile_views_coach_id_fkey';
+            columns: ['coach_id'];
+            isOneToOne: false;
+            referencedRelation: 'coach_profiles';
+            referencedColumns: ['user_id'];
+          },
+          {
+            foreignKeyName: 'coach_profile_views_viewer_id_fkey';
+            columns: ['viewer_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      coach_profiles: {
+        Row: {
+          certifications: NonNullable<Json>;
+          created_at: string;
+          description: string;
+          districts: string[];
+          gallery: string[];
+          headline: string;
+          is_featured_until: string | null;
+          is_founding_coach: boolean;
+          is_listed: boolean;
+          listed_until: string | null;
+          price_max: number;
+          price_min: number;
+          rating_avg: number;
+          rating_count: number;
+          updated_at: string;
+          user_id: string;
+          verification_note: string | null;
+          verification_requested_at: string | null;
+          verification_status: Database['public']['Enums']['coach_verification_status'];
+          verified_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          certifications?: NonNullable<Json>;
+          created_at?: string;
+          description: string;
+          districts: string[];
+          gallery?: string[];
+          headline: string;
+          is_featured_until?: string | null;
+          is_founding_coach?: boolean;
+          is_listed?: boolean;
+          listed_until?: string | null;
+          price_max: number;
+          price_min: number;
+          rating_avg?: number;
+          rating_count?: number;
+          updated_at?: string;
+          user_id?: string;
+          verification_note?: string | null;
+          verification_requested_at?: string | null;
+          verification_status?: Database['public']['Enums']['coach_verification_status'];
+          verified_at?: string | null;
+        };
+        Update: {
+          certifications?: NonNullable<Json>;
+          created_at?: string;
+          description?: string;
+          districts?: string[];
+          gallery?: string[];
+          headline?: string;
+          is_featured_until?: string | null;
+          is_founding_coach?: boolean;
+          is_listed?: boolean;
+          listed_until?: string | null;
+          price_max?: number;
+          price_min?: number;
+          rating_avg?: number;
+          rating_count?: number;
+          updated_at?: string;
+          user_id?: string;
+          verification_note?: string | null;
+          verification_requested_at?: string | null;
+          verification_status?: Database['public']['Enums']['coach_verification_status'];
+          verified_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'coach_profiles_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: true;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       conversation_members: {
         Row: {
           conversation_id: string;
@@ -81,6 +193,7 @@ export type Database = {
       };
       conversations: {
         Row: {
+          coach_id: string | null;
           created_at: string;
           id: string;
           last_message_at: string | null;
@@ -88,18 +201,27 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          coach_id?: string | null;
           created_at?: string;
           id?: string;
           last_message_at?: string | null;
           match_request_id?: string | null;
         };
         Update: {
+          coach_id?: string | null;
           created_at?: string;
           id?: string;
           last_message_at?: string | null;
           match_request_id?: string | null;
         };
         Relationships: [
+          {
+            foreignKeyName: 'conversations_coach_id_fkey';
+            columns: ['coach_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
           {
             foreignKeyName: 'conversations_match_request_id_fkey';
             columns: ['match_request_id'];
@@ -707,12 +829,59 @@ export type Database = {
           },
         ];
       };
+      reviews: {
+        Row: {
+          author_id: string;
+          coach_id: string;
+          comment: string | null;
+          created_at: string;
+          id: string;
+          rating: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id?: string;
+          coach_id: string;
+          comment?: string | null;
+          created_at?: string;
+          id?: string;
+          rating: number;
+          updated_at?: string;
+        };
+        Update: {
+          author_id?: string;
+          coach_id?: string;
+          comment?: string | null;
+          created_at?: string;
+          id?: string;
+          rating?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'reviews_author_id_fkey';
+            columns: ['author_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reviews_coach_id_fkey';
+            columns: ['coach_id'];
+            isOneToOne: false;
+            referencedRelation: 'coach_profiles';
+            referencedColumns: ['user_id'];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
     };
     Functions: {
       adjust_trust: { Args: { delta: number; target: string }; Returns: undefined };
+      can_review_coach: { Args: { coach: string }; Returns: boolean };
       can_see_open_request: {
         Args: {
           request: Omit<
@@ -724,6 +893,7 @@ export type Database = {
       };
       can_upload_message_image: { Args: { path: string }; Returns: boolean };
       cancel_match: { Args: { match_id: string }; Returns: undefined };
+      coach_doc_limit: { Args: Record<PropertyKey, never>; Returns: number };
       confirm_match_result: {
         Args: { confirmer?: string; target_match: string };
         Returns: undefined;
@@ -737,6 +907,8 @@ export type Database = {
       is_conversation_member: { Args: { conversation: string }; Returns: boolean };
       is_member_of_image_path: { Args: { path: string }; Returns: boolean };
       is_valid_availability: { Args: { value: Json }; Returns: boolean };
+      is_valid_certifications: { Args: { value: Json }; Returns: boolean };
+      is_valid_coach_gallery: { Args: { owner: string; paths: string[] }; Returns: boolean };
       is_valid_tiebreak: { Args: { target: number; x: number; y: number }; Returns: boolean };
       lock_my_match: {
         Args: { target_match: string };
@@ -784,9 +956,17 @@ export type Database = {
           user_id: string;
         }[];
       };
+      my_coach_stats: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          conversations_30d: number;
+          views_30d: number;
+        }[];
+      };
       my_conversations: {
         Args: Record<PropertyKey, never>;
         Returns: {
+          coach_id: string;
           conversation_id: string;
           is_blocked: boolean;
           last_message_at: string;
@@ -820,11 +1000,13 @@ export type Database = {
         }[];
       };
       process_matches: { Args: Record<PropertyKey, never>; Returns: number };
+      record_coach_view: { Args: { coach: string }; Returns: undefined };
       report_no_show: { Args: { match_id: string }; Returns: undefined };
       report_target_exists: {
         Args: { kind: Database['public']['Enums']['report_target']; target: string };
         Returns: boolean;
       };
+      request_coach_verification: { Args: Record<PropertyKey, never>; Returns: undefined };
       respond_to_match_request: {
         Args: { action: string; chosen_time?: string; request_id: string };
         Returns: string;
@@ -833,7 +1015,12 @@ export type Database = {
         Args: { action: string; match_id: string; reason?: string };
         Returns: undefined;
       };
+      review_coach_verification: {
+        Args: { approve: boolean; coach: string; note?: string };
+        Returns: undefined;
+      };
       score_int: { Args: { value: Json }; Returns: number };
+      start_coach_conversation: { Args: { coach: string; trial?: boolean }; Returns: string };
       starting_elo: { Args: { level: Database['public']['Enums']['self_level'] }; Returns: number };
       submit_match_result: {
         Args: { match_id: string; score?: Json; unfinished?: boolean };
@@ -843,6 +1030,7 @@ export type Database = {
       validate_match_score: { Args: { score: Json; unfinished?: boolean }; Returns: string };
     };
     Enums: {
+      coach_verification_status: 'none' | 'pending' | 'verified' | 'rejected';
       court_surface: 'hard' | 'clay' | 'grass' | 'carpet';
       match_request_status: 'pending' | 'accepted' | 'declined' | 'cancelled' | 'expired';
       match_request_type: 'singles' | 'doubles_fourth' | 'practice';
@@ -965,6 +1153,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      coach_verification_status: ['none', 'pending', 'verified', 'rejected'],
       court_surface: ['hard', 'clay', 'grass', 'carpet'],
       match_request_status: ['pending', 'accepted', 'declined', 'cancelled', 'expired'],
       match_request_type: ['singles', 'doubles_fourth', 'practice'],
