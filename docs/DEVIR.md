@@ -20,7 +20,7 @@
 |---|---|
 | Aktif faz | **Faz 4 tamamlandı**; sıradaki **Faz 5 — Hoca profilleri ve ilanları** (henüz başlanmadı, onay yok) |
 | Git | Faz 4 `main`'e birleştirildi ve pushlandı (2026-12-02); `main` = `origin/main`. Faz branch'leri (`phase-0-setup` … `phase-4-matches`) GitHub'da duruyor, silinmedi |
-| Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör `/Users/emirgecgin/Desktop/Tennis/Tennis` |
+| Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör `/Users/emirgecgin/Developer/Tennis/Tennis` (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31) |
 | Testler | `npm run check` → 194 test, tip, lint, format geçiyor; `npm run test:db` 216 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66); `npm run test:e2e` üç akış, 26 adım; `expo-doctor` 20/20 |
 
 **Son oturumun bıraktığı yerel durum:** Docker'da yerel Supabase açık; veritabanı Faz 4 kapanışında `db reset` ile sıfırlandı (seed: 8 kort, 10 ÖRNEK oyuncu, 1 açık ilan, Zeynep'in 5 tamamlanmış maçı ve Elo geçmişi, Mert'in onay bekleyen sonucu, Deniz'le yarın bir maç). Simülatörde yeni build (`7438bc7e`) kurulu, Zeynep'in eski oturumuyla: `db reset` yüzünden önce "Çıkış yap" (Tuzak 25). Metro başka bir oturumdan açık kalmış olabilir (8081); `start:local` ile mi açıldığını Tuzak 1'deki gibi kontrol et.
@@ -111,6 +111,8 @@ Faz 5 için muhtemel sorular: `coach_profiles` alanları ve fiyat aralığı bi�
 28. **Simülatörde paylaşım sayfası:** Dev client'ın yüzen dişlisi paylaşım sayfasının kapatma (X) düğmesinin üstüne denk gelir; sayfayı aşağı kaydırarak kapat. Paylaşım sayfasında hiçbir hedefi seçme.
 29. **Maç saatini beklemeden deneme (yalnızca yerel):** `docker exec -i supabase_db_viwuflgjwkjtoiggmdpk psql -U postgres -c "update public.matches set scheduled_at = now() - interval '2 hours' where id = '<id>'"`; ya da geçmiş saatli bir maç ekle (oturumdaki örnek: Zeynep–Deniz `…0399`). Uygulama saati geçen `scheduled` maçı sonuç bekler sayar, zamanlanmış görevi beklemez. Derin bağlantı: `xcrun simctl openurl booted "tennisapp://match/<id>"`.
 30. **Kutlama bir kez gösterilir:** Bayrak cihazda (`AsyncStorage`, `celebrated:<maç id>`). Tekrar görmek için uygulamayı silip yeniden kur ya da başka bir kazanılmış maç aç.
+
+31. **Projeyi iCloud klasörüne koyma.** Proje eskiden Masaüstü'ndeydi; Masaüstü iCloud Drive ile eşitlendiği ve "Mac depolama alanını optimize et" açık olduğu için macOS ~47.000 dosyayı (çoğu `node_modules`, ayrıca `eas.json`, `.git` dosyaları) buluta taşıyıp yerine boş yer tutucu bıraktı; `tsc` ve testler dakikalarca takıldı. Belirti: işlem CPU kullanmadan bekler; kontrol: `find . -flags +dataless | wc -l` (0 olmalı). Proje 2026-12-03'te `~/Developer/Tennis` altına taşındı (iCloud dışı), `node_modules` `npm ci` ile yeniden kuruldu. Eski klasör Çöp Sepeti'nde.
 
 ## 7. Kod haritası (kısa)
 
