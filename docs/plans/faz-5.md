@@ -1,6 +1,6 @@
 # Faz 5 planı: hoca profilleri ve ilanları
 
-> Durum: **kapanışta** (2026-12-03): adımlar bitti, bulut ve `main` bekliyor
+> Durum: **kapanışta** (2026-12-03): adımlar ve bulut bitti, `main` bekliyor
 > Branch: `phase-5-coaches`
 
 ## Sıra
@@ -15,7 +15,7 @@ Her adım ayrı commit(ler) olur.
 6. ✅ **Hoca detayı.** Profil, galeri, yorumlar, "Mesaj gönder", "Deneme dersi iste", ödeme notu, şikâyet.
 7. ✅ **Yorum ve puan.** Yazma, düzenleme, silme; kural kontrolü sunucuda.
 8. ✅ **Hoca paneli.** Son 30 günde profil görüntülenmesi ve yeni sohbet sayısı.
-9. ✅ **Kapanış** (buluta uygulama Emir'in onayını bekliyor). `npm run check`, `test:db`, `test:e2e`, simülatörde açık/karanlık ekran görüntüleri, buluta migration, DEVIR ve "Durum" güncellemesi.
+9. ✅ **Kapanış** (bulut 2026-12-03'te uygulandı). `npm run check`, `test:db`, `test:e2e`, simülatörde açık/karanlık ekran görüntüleri, buluta migration, DEVIR ve "Durum" güncellemesi.
 
 **Yeni native paket yok** (karar 9): galeri mevcut `expo-image-picker` ile fotoğraf olarak yüklenir. **Yeni EAS build gerekmiyor.**
 

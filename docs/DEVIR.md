@@ -4,7 +4,7 @@
 > ROADMAP "ne yapacağız ve hangi kurallarla" sorusunun cevabı; bu dosya "şu an neredeyiz ve neye dikkat etmeli" sorusunun cevabı.
 > **Bu dosya her fazın sonunda ve her uzun oturumun sonunda güncellenir** (ROADMAP Bölüm 9, kural 11).
 
-**Son güncelleme:** 2026-12-03, Faz 5 kapanışı (adım 1–9 bitti; bulut ve `main` bekliyor).
+**Son güncelleme:** 2026-12-03, Faz 5 kapanışı (adım 1–9 bitti, bulut uygulandı; push ve `main` bekliyor).
 
 ## 1. Kullanıcı ve çalışma biçimi
 
@@ -22,7 +22,7 @@
 | Git | Branch `phase-5-coaches` (`main`'e birleştirilmedi). Adım 8'e kadarı GitHub'da yedekli; kapanış commit'i yerelde, push ve `main`'e birleştirme Emir'e sorulacak. `main` = `origin/main` Faz 4'te; Faz 4 ve "Kortta" ad değişikliği `main`'de |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
 | Testler | `npm run check` → 257 test, tip, lint, format geçiyor; `npm run test:db` 269 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53); `npm run test:e2e` dört akış (hesap, eşleşme, maç sonucu, hoca), 31 adım; `expo-doctor` 20/20 |
-| Bulut | Faz 5 migration'ları (`coach_profiles`, `coach_social`) ve güncellenen `delete-account` **henüz buluta uygulanmadı/deploy edilmedi.** Kuru çalıştırma (`npx supabase db push --remote --dry-run`) yalnızca bu iki migration'ı gösteriyor, seed yok. Gerçek `db push --remote` komutu oturumun otomatik izin denetimince engellendi; Emir'in onayı/izniyle çalıştırılacak, ardından `npx supabase functions deploy delete-account` |
+| Bulut | Faz 5 dahil tüm migration'lar bulutta (2026-12-03, `coach_profiles` + `coach_social`, seed yok; `migration list --linked` yerel ile aynı). Güncellenen `delete-account` deploy edildi. Not: CLI ajan modunda bulut işleminde `--yes` ister, o da ancak Emir'in onayıyla verilir |
 
 **Faz 5'te yapılanlar (adım 1–2):**
 - `supabase/migrations/20261205090000_coach_profiles.sql`: `coach_profiles` (yalnızca `role = 'coach'` açar; kolon yetkisiyle doğrulama/puan/öne çıkarma/abonelik alanları istemciye kapalı; ilçeler hocanın şehrinden, tetikleyici sıralar ve tekrarı atar), `coach-gallery` bucket'ı (herkese açık; doğrulama belgesi bucket'ı yok), `request_coach_verification()`, `review_coach_verification(coach, approve, note)` (admin ya da oturumsuz SQL konsolu; admin ekranı Faz 6'da), `coach_profile_views` + `record_coach_view()`.
@@ -45,7 +45,7 @@
 
 **Adım 9 (kapanış):** `supabase/tests/e2e/coach-flow.mjs` (hoca profil açar, oyuncu açamaz; başkasının galeri klasörüne yazılamaz; belgesiz doğrulama, hoca kendini onaylayamaz, admin onaylar; öğrenci listede rozetle bulur; görüntülenme günde bir ve hoca kendini saymaz; deneme dersi tek sohbet; hoca yanıtlamadan yorum yok, sonra tek yorum ve puan; hoca paneli 1/1; hesap silinince ilan ve galeri gider) `test:e2e`'ye eklendi. Simülatörde açık ve karanlık modda Hocalar, hoca detayı, yorum ve panel bakıldı.
 
-**Kalan (Emir'in onayıyla):** buluta `db push --remote` + `functions deploy delete-account`, push, `main`'e birleştirme. Sonra Faz 6.
+**Kalan (Emir'in onayıyla):** push ve `main`'e birleştirme. Sonra Faz 6.
 **Not:** Hoca sohbetinde `match_request_id` boş, `coach_id` dolu; sohbet ekranı ikisini de gösterir (adım 6).
 
 **Yerel durum:** Docker'da yerel Supabase **yeni klasörden** açık (`npm run db:start`), seed'li. Simülatörde build `7438bc7e` kurulu; oturum `db reset`'ten önceki Zeynep oturumu olabilir: önce "Çıkış yap" (Tuzak 25). Metro açık değil; `preview_start metro-local` ile yeni klasörden başlat. Eski `~/Desktop/Tennis` kopyası Emir silene kadar durabilir: **orada çalışma** (Tuzak 31).

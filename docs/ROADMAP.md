@@ -378,7 +378,7 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 **Kabul:** Bir kullanıcı hoca profili oluşturup doğrulama isteyebiliyor; admin onaylayınca rozet görünüyor; öğrenci hocayı filtreleyip mesaj atabiliyor ve yorum yapabiliyor.
 
 > **Faz 5 kapanış notu (2026-12-03):** Kabul kriteri yerel Supabase'de sağlandı: pgTAP (`coaches` 53), uçtan uca hoca akışı (`supabase/tests/e2e/coach-flow.mjs`) ve iOS simülatöründe (form, belgesiz doğrulama, liste ve filtre, detay, deneme dersi sohbeti, yorum yaz/sil, panel; açık ve karanlık mod). Doğrulama için belge ve kimlik toplanmıyor (KVKK). Açık maddeler:
-> - **Buluta uygulama** (`db push --remote`, `delete-account` deploy) Emir'in onayını bekliyor.
+> - **Bulut:** migration'lar ve `delete-account` 2026-12-03'te uygulandı.
 > - **Admin doğrulama ve şikâyet ekranı** Faz 6'da; o zamana kadar `review_coach_verification` SQL'den.
 > - **Ekran metinleri** (`coaches`, `coachDetail`, `review`, `coachPanel`, `coachVerify`) diğerleriyle birlikte onaya sunulacak.
 > - Hoca sohbetinde hoca yanıtı için push bildirimi Faz 6'da.
@@ -499,7 +499,7 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 | Faz 2 — Kort haritası | ✅ Tamamlandı (gerçek kort verisi ve Android harita anahtarı açık) |
 | Faz 3 — Eşleşme & mesaj | ✅ Tamamlandı (push bildirimleri ve admin şikâyet ekranı Faz 6'da) |
 | Faz 4 — Maç, Elo, skor kartı | ✅ Tamamlandı (push bildirimi ve itiraz admin ekranı Faz 6'da) |
-| Faz 5 — Hocalar | 🔄 Kapanışta: kod ve testler bitti; buluta uygulama ve `main` bekliyor ([plan](plans/faz-5.md)) |
+| Faz 5 — Hocalar | 🔄 Kapanışta: kod, testler ve bulut tamam; `main` bekliyor ([plan](plans/faz-5.md)) |
 | Faz 6 — Bildirim, moderasyon, MVP | ⬜ |
 | Faz 7 — Para kazanma | ⬜ |
 | Faz 8 — İkinci el | ⬜ |
