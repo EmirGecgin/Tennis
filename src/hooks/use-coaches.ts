@@ -12,10 +12,11 @@ import {
   saveCoachProfile,
   uploadGalleryPhoto,
 } from '@/api/coaches';
-import { listReviews } from '@/api/reviews';
+import { canReviewCoach, deleteReview, listReviews, saveReview } from '@/api/reviews';
 import { conversationsKey } from '@/hooks/use-chat';
 import type { PickedImage } from '@/lib/image';
 import type { CoachInput } from '@/lib/validation/coach';
+import type { ReviewInput } from '@/lib/validation/review';
 
 export const coachProfileKey = (userId: string) => ['coach-profile', userId] as const;
 export const coachesKey = (city: string) => ['coaches', city] as const;
@@ -63,6 +64,41 @@ export function useReviews(coachId: string | undefined) {
     enabled: Boolean(coachId),
     staleTime: 2 * 60 * 1000,
   });
+}
+
+/** Yorum yazma hakkı; sohbette hoca yanıt verince değişebileceği için her açılışta sorulur. */
+export function useCanReview(coachId: string | undefined, enabled = true) {
+  return useQuery({
+    queryKey: ['can-review', coachId ?? ''],
+    queryFn: () => canReviewCoach(coachId as string),
+    enabled: Boolean(coachId) && enabled,
+    refetchOnMount: 'always',
+  });
+}
+
+/** Yorum yazınca ya da silince yorumlar, hoca puanı ve liste tazelenir. */
+function useInvalidateReviews(coachId: string) {
+  const queryClient = useQueryClient();
+  return () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: reviewsKey(coachId) }),
+      queryClient.invalidateQueries({ queryKey: coachKey(coachId) }),
+      queryClient.invalidateQueries({ queryKey: ['coaches'] }),
+    ]);
+}
+
+export function useSaveReview(coachId: string) {
+  const invalidate = useInvalidateReviews(coachId);
+  return useMutation({
+    mutationFn: ({ existingId, input }: { existingId: string | null; input: ReviewInput }) =>
+      saveReview(coachId, existingId, input),
+    onSuccess: invalidate,
+  });
+}
+
+export function useDeleteReview(coachId: string) {
+  const invalidate = useInvalidateReviews(coachId);
+  return useMutation({ mutationFn: deleteReview, onSuccess: invalidate });
 }
 
 /** Detay açılınca bir kez görüntülenme yazar; hata akışı bozmaz (sayı yalnızca hocaya bilgi). */

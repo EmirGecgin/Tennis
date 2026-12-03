@@ -546,7 +546,40 @@
       "notFound": "Bu hoca artık listede değil.",
       "blocked": "Bu hocaya mesaj gönderilemiyor.",
       "unknown": "Sohbet açılamadı. Tekrar dene."
+    },
+    "writeReview": "Yorum yaz",
+    "editReview": "Yorumunu düzenle"
+  },
+  "review": {
+    "title": "Yorum yaz",
+    "editTitle": "Yorumunu düzenle",
+    "about": "{{name}} ile derslerin nasıldı?",
+    "rating": "Puanın",
+    "comment": "Yorumun (isteğe bağlı)",
+    "commentPlaceholder": "Ders nasıl geçti, neyi iyi yapıyor?",
+    "publicNote": "Yorumun adınla birlikte herkese görünür. Dilediğin zaman düzenleyip silebilirsin.",
+    "submit": "Yorumu gönder",
+    "update": "Değişiklikleri kaydet",
+    "delete": "Yorumu sil",
+    "deleteConfirm": {
+      "title": "Yorumun silinsin mi?",
+      "description": "Puanın hocanın ortalamasından çıkar. Bu işlem geri alınamaz.",
+      "confirm": "Yorumu sil"
+    },
+    "notAllowedTitle": "Önce hocayla yazış",
+    "notAllowedDescription": "Yorum yazabilmek için hocayla mesajlaşmış olman ve hocanın sana yanıt vermiş olması gerekiyor.",
+    "ownTitle": "Kendine yorum yazamazsın",
+    "ownDescription": "Yorumları öğrencilerin yazar.",
+    "loadError": "Yorum ekranı açılamadı",
+    "errors": {
+      "ratingRequired": "Bir puan seç.",
+      "commentLong": "Yorum en fazla 500 karakter olabilir.",
+      "notAllowed": "Bu hocaya yorum yazamıyorsun. Hocanın sohbette yanıt vermiş olması gerekiyor.",
+      "unknown": "Yorum kaydedilemedi. Tekrar dene."
     }
+  },
+  "starInput": {
+    "a11y": "{{count}} yıldız"
   },
   "player": {
     "commonTitle": "Ortak boş zamanınız",

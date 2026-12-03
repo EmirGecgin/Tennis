@@ -25,6 +25,7 @@ export * from './score-stepper';
 export * from './segmented-control';
 export * from './sheet';
 export * from './skeleton';
+export * from './star-input';
 export * from './star-rating';
 export * from './step-progress';
 export * from './surface-tag';

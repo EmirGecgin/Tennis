@@ -126,6 +126,7 @@ function CoachContent({
         : null;
 
   const reviewList = reviews.data ?? [];
+  const myReview = reviewList.find((review) => review.author_id === meId);
   const shown = allReviews ? reviewList : reviewList.slice(0, REVIEWS_PREVIEW);
 
   const footer = own ? (
@@ -226,7 +227,19 @@ function CoachContent({
       ) : null}
 
       <View className="gap-3">
-        <Text variant="heading">{t('coachDetail.reviews')}</Text>
+        <View className="flex-row items-center justify-between gap-3">
+          <Text variant="heading">{t('coachDetail.reviews')}</Text>
+          {!own && reviews.isSuccess ? (
+            <Button
+              size="sm"
+              variant="outline"
+              label={myReview ? t('coachDetail.editReview') : t('coachDetail.writeReview')}
+              onPress={() =>
+                router.push({ pathname: '/coach/review', params: { coach: coach.user_id } })
+              }
+            />
+          ) : null}
+        </View>
         {reviews.isPending ? (
           <Skeleton className="h-24" />
         ) : reviewList.length === 0 ? (

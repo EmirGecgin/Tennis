@@ -101,6 +101,7 @@ describe('Hoca detayı', () => {
     jest.mocked(useReviews).mockReturnValue({
       data: reviews,
       isPending: false,
+      isSuccess: true,
     } as unknown as ReturnType<typeof useReviews>);
     jest.mocked(useStartCoachConversation).mockReturnValue({
       mutateAsync: startAsync,
@@ -194,6 +195,16 @@ describe('Hoca detayı', () => {
     await fireEvent.press(screen.getByRole('button', { name: tr.coachDetail.editOwn }));
     expect(router.push).toHaveBeenCalledWith('/coach/edit');
     expect(useRecordCoachView).toHaveBeenLastCalledWith('emre', false);
+  });
+
+  it('kendi yorumu varsa düzenlemeye götürür', async () => {
+    setup(emre);
+    await render(<CoachDetailScreen />, { wrapper });
+    await fireEvent.press(screen.getByRole('button', { name: tr.coachDetail.editReview }));
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/coach/review',
+      params: { coach: 'emre' },
+    });
   });
 
   it('puan dağılımı 5ten 1e', () => {
