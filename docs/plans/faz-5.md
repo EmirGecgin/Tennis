@@ -14,7 +14,7 @@ Her adım ayrı commit(ler) olur.
 5. ✅ **Hocalar sekmesi.** Liste, filtreler (ilçe, fiyat, puan, doğrulanmış), öne çıkanlar üstte.
 6. ✅ **Hoca detayı.** Profil, galeri, yorumlar, "Mesaj gönder", "Deneme dersi iste", ödeme notu, şikâyet.
 7. ✅ **Yorum ve puan.** Yazma, düzenleme, silme; kural kontrolü sunucuda.
-8. **Hoca paneli.** Son 30 günde profil görüntülenmesi ve yeni sohbet sayısı.
+8. ✅ **Hoca paneli.** Son 30 günde profil görüntülenmesi ve yeni sohbet sayısı.
 9. **Kapanış.** `npm run check`, `test:db`, `test:e2e`, simülatörde açık/karanlık ekran görüntüleri, buluta migration, DEVIR ve "Durum" güncellemesi.
 
 **Yeni native paket yok** (karar 9): galeri mevcut `expo-image-picker` ile fotoğraf olarak yüklenir. **Yeni EAS build gerekmiyor.**

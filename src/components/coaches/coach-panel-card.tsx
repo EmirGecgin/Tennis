@@ -4,13 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Badge, Button, Card, Icon, ListItem, Skeleton, Text } from '@/components/ui';
-import { useCoachProfile } from '@/hooks/use-coaches';
+import { useCoachProfile, useCoachStats } from '@/hooks/use-coaches';
 import { formatPriceRange } from '@/lib/format';
 
 /** Profil sekmesinde, rolü hoca olan kullanıcı için hoca profili özeti. */
 export function CoachPanelCard({ userId }: { userId: string }) {
   const { t } = useTranslation();
   const coach = useCoachProfile(userId, { fresh: true });
+  const stats = useCoachStats(userId, Boolean(coach.data));
 
   if (coach.data === undefined) {
     // Hata durumunda kart gizlenir; profil sekmesinin geri kalanı çalışmaya devam eder.
@@ -54,8 +55,26 @@ export function CoachPanelCard({ userId }: { userId: string }) {
           <Badge tone="warning" label={t('coachPanel.rejected')} />
         ) : null}
       </View>
-      <View className="items-start">
+      <View accessible className="gap-2 border-y border-line py-3">
+        <Text variant="label">{t('coachPanel.last30')}</Text>
+        <View className="flex-row gap-4">
+          <Stat
+            value={stats.data ? String(stats.data.views30d) : '–'}
+            label={t('coachPanel.views')}
+          />
+          <Stat
+            value={stats.data ? String(stats.data.conversations30d) : '–'}
+            label={t('coachPanel.conversations')}
+          />
+        </View>
+      </View>
+      <View className="flex-row flex-wrap gap-2">
         <Button variant="outline" label={t('coachPanel.edit')} onPress={open} />
+        <Button
+          variant="ghost"
+          label={t('coachPanel.preview')}
+          onPress={() => router.push({ pathname: '/coach/[id]', params: { id: userId } })}
+        />
       </View>
       {data.verification_status === 'verified' ? null : (
         <ListItem
@@ -71,5 +90,16 @@ export function CoachPanelCard({ userId }: { userId: string }) {
         />
       )}
     </Card>
+  );
+}
+
+function Stat({ value, label }: { value: string; label: string }) {
+  return (
+    <View className="flex-1 gap-0.5">
+      <Text variant="numeric">{value}</Text>
+      <Text variant="caption" numberOfLines={1}>
+        {label}
+      </Text>
+    </View>
   );
 }

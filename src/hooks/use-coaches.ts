@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   getCoach,
   getCoachProfile,
+  getMyCoachStats,
   listCoaches,
   recordCoachView,
   startCoachConversation,
@@ -115,6 +116,16 @@ export function useStartCoachConversation(coachId: string) {
   return useMutation({
     mutationFn: (trial: boolean) => startCoachConversation(coachId, trial),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: conversationsKey }),
+  });
+}
+
+/** Hoca paneli sayıları; profil sekmesi her açıldığında tazelenir. */
+export function useCoachStats(userId: string | undefined, enabled: boolean) {
+  return useQuery({
+    queryKey: ['coach-stats', userId ?? ''],
+    queryFn: getMyCoachStats,
+    enabled: Boolean(userId) && enabled,
+    refetchOnMount: 'always',
   });
 }
 

@@ -1059,7 +1059,11 @@
     "verifyHint": "İsteğe bağlı",
     "pending": "İnceleniyor",
     "rejected": "Onaylanmadı",
-    "verifyStatus": "Doğrulama durumu"
+    "verifyStatus": "Doğrulama durumu",
+    "last30": "Son 30 gün",
+    "views": "görüntülenme",
+    "conversations": "yeni sohbet",
+    "preview": "İlanını gör"
   },
   "coachVerify": {
     "title": "Doğrulama",

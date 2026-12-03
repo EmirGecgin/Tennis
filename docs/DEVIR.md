@@ -18,10 +18,10 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 5 — Hoca profilleri ve ilanları, devam ediyor.** Plan onaylı: [plans/faz-5.md](plans/faz-5.md). Adım 1 (veritabanı), 2 (örnek veri), 3 (hoca profili formu), 4 (doğrulama ekranı) 5 (Hocalar sekmesi), 6 (hoca detayı) ve 7 (yorum) bitti; **sıradaki adım 8: hoca paneli** |
-| Git | Branch `phase-5-coaches`, adım 7 dahil GitHub'a yedek olarak pushlandı (2026-12-03; `main`'e birleştirilmedi), çalışma ağacı temiz. `main` = `origin/main` Faz 4'te; Faz 4 ve "Kortta" ad değişikliği `main`'de |
+| Aktif faz | **Faz 5 — Hoca profilleri ve ilanları, devam ediyor.** Plan onaylı: [plans/faz-5.md](plans/faz-5.md). Adım 1 (veritabanı), 2 (örnek veri), 3 (hoca profili formu), 4 (doğrulama ekranı) 5 (Hocalar sekmesi), 6 (hoca detayı), 7 (yorum) ve 8 (hoca paneli) bitti; **sıradaki adım 9: kapanış** |
+| Git | Branch `phase-5-coaches` (`main`'e birleştirilmedi). Adım 7'ye kadarı GitHub'da yedekli; adım 8 commit'i yerelde, push Emir'e sorulacak. `main` = `origin/main` Faz 4'te; Faz 4 ve "Kortta" ad değişikliği `main`'de |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
-| Testler | `npm run check` → 254 test, tip, lint, format geçiyor; `npm run test:db` 269 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53); `npm run test:e2e` üç akış, 26 adım; `expo-doctor` 20/20 |
+| Testler | `npm run check` → 257 test, tip, lint, format geçiyor; `npm run test:db` 269 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53); `npm run test:e2e` üç akış, 26 adım; `expo-doctor` 20/20 |
 | Bulut | Faz 5 migration'ları (`coach_profiles`, `coach_social`) ve güncellenen `delete-account` **henüz buluta uygulanmadı/deploy edilmedi** (faz kapanışında; plan onayında var) |
 
 **Faz 5'te yapılanlar (adım 1–2):**
@@ -41,7 +41,9 @@
 
 **Adım 7'de yapılanlar:** `app/coach/review.tsx?coach=<id>` (yaz / düzenle / sil; kişi başı tek). `ui/StarInput` (1–5, her yıldız ayrı düğme), `src/lib/validation/review.ts` (puan zorunlu, metin isteğe bağlı ≤ 500, boşsa `null`), `src/api/reviews.ts` `canReviewCoach` / `saveReview` / `deleteReview` (`ReviewError`: RLS reddi `notAllowed`). Kural karşılanmıyorsa ekran "Önce hocayla yazış" der ve "Mesaj gönder" ile sohbeti açar; yazılmış yorum kural sonradan değişse de düzenlenip silinebilir. Kayıt/silme sonrası yorumlar, hoca puanı ve liste tazelenir. Detayda "Yorumlar" başlığının yanında "Yorum yaz" ya da "Yorumunu düzenle". Simülatörde Kaan'a yerelde geçici sohbet açılıp yaz → listede gör (4,0) → sil (4,5'e döndü) denendi, deneme verisi silindi.
 
-**Sıradaki adımlar (plan sırası):** 8 profil sekmesinde hoca paneli → 9 kapanış (buluta migration + `delete-account` deploy dahil).
+**Adım 8'de yapılanlar:** Profil sekmesindeki "Hoca profilin" kartına "Son 30 gün" satırı (görüntülenme ve yeni sohbet, `my_coach_stats()` → `getMyCoachStats` / `useCoachStats`, her açılışta tazelenir) ve "İlanını gör" (kendi detayına gider). Puan bu satıra konmadı (30 günlük değil, yanıltırdı). Simülatörde Kaan için yerelde geçici görüntülenme/sohbet eklenip 2 / 1 görüldü, sonra silindi.
+
+**Sıradaki adımlar (plan sırası):** 9 kapanış (buluta migration + `delete-account` deploy dahil).
 **Not:** Hoca sohbetinde `match_request_id` boş, `coach_id` dolu; sohbet ekranı ikisini de gösterir (adım 6).
 
 **Yerel durum:** Docker'da yerel Supabase **yeni klasörden** açık (`npm run db:start`), seed'li. Simülatörde build `7438bc7e` kurulu; oturum `db reset`'ten önceki Zeynep oturumu olabilir: önce "Çıkış yap" (Tuzak 25). Metro açık değil; `preview_start metro-local` ile yeni klasörden başlat. Eski `~/Desktop/Tennis` kopyası Emir silene kadar durabilir: **orada çalışma** (Tuzak 31).

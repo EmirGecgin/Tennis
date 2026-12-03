@@ -110,6 +110,15 @@ export async function startCoachConversation(coachId: string, trial: boolean): P
   return data;
 }
 
+export type CoachStats = { views30d: number; conversations30d: number };
+
+/** Oturumdaki hocanın son 30 gündeki profil görüntülenmesi ve yeni sohbet sayısı. */
+export async function getMyCoachStats(): Promise<CoachStats> {
+  const { data, error } = await getSupabase().rpc('my_coach_stats').single();
+  if (error) throw error;
+  return { views30d: data.views_30d, conversations30d: data.conversations_30d };
+}
+
 /** Kullanıcının kendi hoca profili; henüz açılmadıysa `null`. */
 export async function getCoachProfile(userId: string): Promise<CoachProfileRow | null> {
   const { data, error } = await getSupabase()
