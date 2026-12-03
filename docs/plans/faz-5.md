@@ -10,7 +10,7 @@ Her adım ayrı commit(ler) olur.
 1. ✅ **Veritabanı.** `coach_profiles`, belge ve galeri bucket'ları, doğrulama talebi ve admin onayı, hoca sohbeti, `reviews`, profil görüntülenmesi; RLS, pgTAP, tip üretimi.
 2. ✅ **Örnek veri.** Yerel `seed.sql`'e 3 ÖRNEK hoca (biri doğrulanmış, biri öne çıkan), birkaç yorum.
 3. ✅ **Hoca olma akışı.** Profil > "Hoca profilini oluştur/düzenle" formu: başlık, açıklama, fiyat, ilçeler, sertifikalar, galeri.
-4. **Doğrulama talebi.** Belge fotoğrafı yükleme (gizli), talep gönderme, durum gösterimi.
+4. ✅ **Doğrulama talebi.** Belge fotoğrafı yükleme (gizli), talep gönderme, durum gösterimi.
 5. **Hocalar sekmesi.** Liste, filtreler (ilçe, fiyat, puan, doğrulanmış), öne çıkanlar üstte.
 6. **Hoca detayı.** Profil, galeri, yorumlar, "Mesaj gönder", "Deneme dersi iste", ödeme notu, şikâyet.
 7. **Yorum ve puan.** Yazma, düzenleme, silme; kural kontrolü sunucuda.
@@ -86,7 +86,7 @@ Her adım ayrı commit(ler) olur.
 |---|---|---|
 | 1 | Kim hoca profili açar | Profilinde rolü "hoca" olan herkes. Rolü oyuncu olan önce profilden rolünü değiştirir. Hoca profili olmayan "hoca" rolündeki kullanıcı Hocalar listesinde görünmez. |
 | 2 | Fiyat | TL, **saatlik ders** (60 dk) için aralık; tek fiyat isteyen min = max girer. 100–20.000 TL. Kartta "₺800–1.200 / ders". |
-| 3 | Doğrulama | Belge **fotoğraf** olarak (PDF yok, yeni paket/build gerekmesin), gizli bucket'ta. Admin ekranı Faz 6'da; o zamana kadar onay/ret SQL'den `review_coach_verification` ile. Reddedilirse kısa not gösterilir, hoca yeniden talep edebilir. |
+| 3 | Doğrulama | **İsteğe bağlı; sertifika şart değil** (Emir, 2026-12-03): sertifikası olmayan hoca da profil açar, listelenir ve ders verir. Doğrulama için antrenörlük belgesi, federasyon lisansı ya da kulüp/okul yazısı kabul edilir; **kimlik istenmez** (KVKK: özel nitelikli veri riski). Belge **fotoğraf** olarak (PDF yok, yeni paket/build gerekmesin), gizli bucket'ta. Admin ekranı Faz 6'da; o zamana kadar onay/ret SQL'den `review_coach_verification` ile. Reddedilirse kısa not gösterilir, hoca yeniden talep edebilir. |
 | 4 | Listelenme | Profil tamamlanınca (başlık, açıklama, fiyat, en az 1 ilçe) hemen listelenir; doğrulama beklemez, rozet doğrulanınca gelir. Hoca listeden kendini gizleyebilir (`is_listed`). |
 | 5 | Hoca sohbeti | Mevcut sohbet altyapısı, `conversations.coach_id` ile. **Veri modeli değişikliği.** Öğrenci–hoca arasında tek sohbet. |
 | 6 | Yorum kuralı | ROADMAP "hocayla mesajlaşmış kullanıcı" diyor. Öneri: sohbette **hocanın da en az bir mesajı** olmalı (yalnızca öğrencinin "merhaba" demesi yetmez). Tek yorum, düzenlenebilir, silinebilir. Hocanın yoruma cevap yazması bu fazda yok. |

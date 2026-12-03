@@ -4,7 +4,7 @@
 > ROADMAP "ne yapacağız ve hangi kurallarla" sorusunun cevabı; bu dosya "şu an neredeyiz ve neye dikkat etmeli" sorusunun cevabı.
 > **Bu dosya her fazın sonunda ve her uzun oturumun sonunda güncellenir** (ROADMAP Bölüm 9, kural 11).
 
-**Son güncelleme:** 2026-12-03, Faz 5 ortası (adım 1–3 bitti).
+**Son güncelleme:** 2026-12-03, Faz 5 ortası (adım 1–4 bitti).
 
 ## 1. Kullanıcı ve çalışma biçimi
 
@@ -18,10 +18,10 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 5 — Hoca profilleri ve ilanları, devam ediyor.** Plan onaylı: [plans/faz-5.md](plans/faz-5.md). Adım 1 (veritabanı), 2 (örnek veri) ve 3 (hoca profili formu) bitti; **sıradaki adım 4: doğrulama ekranı** |
+| Aktif faz | **Faz 5 — Hoca profilleri ve ilanları, devam ediyor.** Plan onaylı: [plans/faz-5.md](plans/faz-5.md). Adım 1 (veritabanı), 2 (örnek veri) 3 (hoca profili formu) ve 4 (doğrulama ekranı) bitti; **sıradaki adım 5: Hocalar sekmesi** |
 | Git | Branch `phase-5-coaches`, GitHub'a yedek olarak pushlandı (2026-12-03; `main`'e birleştirilmedi), çalışma ağacı temiz. `main` = `origin/main` Faz 4'te; Faz 4 ve "Kortta" ad değişikliği `main`'de |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
-| Testler | `npm run check` → 221 test, tip, lint, format geçiyor; `npm run test:db` 273 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 57); `npm run test:e2e` üç akış, 26 adım; `expo-doctor` 20/20 |
+| Testler | `npm run check` → 228 test, tip, lint, format geçiyor; `npm run test:db` 273 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 57); `npm run test:e2e` üç akış, 26 adım; `expo-doctor` 20/20 |
 | Bulut | Faz 5 migration'ları (`coach_profiles`, `coach_social`) ve güncellenen `delete-account` **henüz buluta uygulanmadı/deploy edilmedi** (faz kapanışında; plan onayında var) |
 
 **Faz 5'te yapılanlar (adım 1–2):**
@@ -33,7 +33,9 @@
 
 **Adım 3'te yapılanlar:** `app/coach/edit.tsx` (tek sayfa form: galeri, başlık, açıklama, fiyat aralığı, ilçeler, sertifikalar, listede görün), `src/api/coaches.ts` + `src/hooks/use-coaches.ts` (kayıt; galeri 1280 px JPEG, 1 MB'ı aşarsa daha çok sıkıştırılır; kayıt düşerse yeni yüklenenler, kayıt sonrası çıkarılanlar silinir), `src/lib/validation/coach.ts`, `src/lib/coach-form.ts`, `src/components/coaches/` (çoklu ilçe seçici, galeri, sertifika alanları, profil sekmesindeki "Hoca profilin" kartı), `ui/PhotoGrid`, `Chip`'e `trailing`. Simülatörde açma, düzenleme, fotoğraf ekleme/kapak/silme denendi (yerel Zeynep geçici olarak hoca yapıldı, sonra geri alındı). Profil satırında `upsert` kullanma: `user_id`'ye güncelleme yetkisi yok.
 
-**Sıradaki adımlar (plan sırası):** 4 doğrulama ekranı (`app/coach/verify.tsx`, belge 2000 px JPEG, en fazla 5) → 5 Hocalar sekmesi (şu an `ComingSoon`; mevcut `CoachCard` bileşeni hazır) → 6 hoca detayı (`app/coach/[id].tsx`; `record_coach_view`, "Deneme dersi iste" = `start_coach_conversation(coach, true)`) → 7 yorum ekranı → 8 profil sekmesinde hoca paneli → 9 kapanış (buluta migration + `delete-account` deploy dahil).
+**Adım 4'te yapılanlar:** `app/coach/verify.tsx` (durum kartı: isteğe bağlı / inceleniyor / doğrulandı / onaylanmadı + not; belge ızgarası, inceleme sürerken kilitli), belge API'si `src/api/coaches.ts` (gizli `coach-docs`, 2000 px JPEG ≤ 2 MB, 60 sn imzalı adres, 45 sn'de bir tazelenir; RLS silmeyi reddederse `locked` hatası), profil kartında doğrulama durumu ve bağlantısı. **Karar:** sertifika zorunlu değil, doğrulama isteğe bağlı, **kimlik istenmez** (KVKK). Ekran ve kart açılışta hoca profilini sunucudan tazeler (`useCoachProfile(id, { fresh: true })`). Yerelde reddetme denemesi: `select public.review_coach_verification('<id>', false, 'not')`.
+
+**Sıradaki adımlar (plan sırası):** 5 Hocalar sekmesi (şu an `ComingSoon`; mevcut `CoachCard` bileşeni hazır) → 6 hoca detayı (`app/coach/[id].tsx`; `record_coach_view`, "Deneme dersi iste" = `start_coach_conversation(coach, true)`) → 7 yorum ekranı → 8 profil sekmesinde hoca paneli → 9 kapanış (buluta migration + `delete-account` deploy dahil).
 **Dikkat:** Sohbet listesi/ekranı şimdiye kadar yalnızca teklif sohbetlerini düşündü; hoca sohbetinde `match_request_id` boş, `coach_id` dolu. `trial_requested` sistem mesajı için `tr.json`'da metin ve sohbet ekranında gösterim eklenmeli (adım 6).
 
 **Yerel durum:** Docker'da yerel Supabase **yeni klasörden** açık (`npm run db:start`), seed'li. Simülatörde build `7438bc7e` kurulu; oturum `db reset`'ten önceki Zeynep oturumu olabilir: önce "Çıkış yap" (Tuzak 25). Metro açık değil; `preview_start metro-local` ile yeni klasörden başlat. Eski `~/Desktop/Tennis` kopyası Emir silene kadar durabilir: **orada çalışma** (Tuzak 31).

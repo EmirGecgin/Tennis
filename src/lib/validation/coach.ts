@@ -13,6 +13,8 @@ export const CERT_NAME_MIN = 2;
 export const CERT_TEXT_MAX = 80;
 export const CERT_YEAR_MIN = 1950;
 export const GALLERY_MAX = 6;
+/** Doğrulama talebinde en fazla belge (sunucudaki `coach_doc_limit()` ile aynı). */
+export const DOC_LIMIT = 5;
 
 /** "1.200", "1200 TL" → 1200; rakam yoksa `null`. */
 export function parsePrice(input: string): number | null {
