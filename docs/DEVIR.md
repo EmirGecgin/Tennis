@@ -19,7 +19,7 @@
 | | |
 |---|---|
 | Aktif faz | **Faz 5 — Hoca profilleri ve ilanları, devam ediyor.** Plan onaylı: [plans/faz-5.md](plans/faz-5.md). Adım 1 (veritabanı), 2 (örnek veri), 3 (hoca profili formu), 4 (doğrulama ekranı) ve 5 (Hocalar sekmesi) bitti; **sıradaki adım 6: hoca detayı** |
-| Git | Branch `phase-5-coaches` (`main`'e birleştirilmedi). Adım 4'e kadarı GitHub'da yedekli; adım 5 commit'i yerelde, push Emir'e sorulacak. `main` = `origin/main` Faz 4'te; Faz 4 ve "Kortta" ad değişikliği `main`'de |
+| Git | Branch `phase-5-coaches`, adım 5 dahil GitHub'a yedek olarak pushlandı (2026-12-03; `main`'e birleştirilmedi), çalışma ağacı temiz. `main` = `origin/main` Faz 4'te; Faz 4 ve "Kortta" ad değişikliği `main`'de |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
 | Testler | `npm run check` → 237 test, tip, lint, format geçiyor; `npm run test:db` 269 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53); `npm run test:e2e` üç akış, 26 adım; `expo-doctor` 20/20 |
 | Bulut | Faz 5 migration'ları (`coach_profiles`, `coach_social`) ve güncellenen `delete-account` **henüz buluta uygulanmadı/deploy edilmedi** (faz kapanışında; plan onayında var) |
