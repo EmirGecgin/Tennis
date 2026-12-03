@@ -7,6 +7,7 @@ import { AppState, FlatList, View } from 'react-native';
 import { MessageError } from '@/api/chat';
 import { Composer } from '@/components/chat/composer';
 import { MessageBubble } from '@/components/chat/message-bubble';
+import { useAskForPush } from '@/components/push/push-prompt';
 import { formatProposedTime } from '@/components/requests/format';
 import { Screen } from '@/components/system/screen';
 import { UserActions } from '@/components/safety/user-actions';
@@ -21,6 +22,7 @@ import {
   useSendMessage,
 } from '@/hooks/use-chat';
 import { useUser } from '@/hooks/use-session';
+import { setOpenConversation } from '@/lib/push';
 
 export default function ChatScreen() {
   const { t } = useTranslation();
@@ -32,10 +34,18 @@ export default function ChatScreen() {
   const messages = useMessages(id);
   const send = useSendMessage(id ?? '');
   const markRead = useMarkRead(id, me);
+  const askForPush = useAskForPush();
 
   useChatRealtime(id, markRead);
   // Ekran öndeyken ve uygulama öne gelince okundu sayılır.
   useFocusEffect(markRead);
+  // Açık sohbetin mesajı uygulama içinde ayrıca üstten düşmesin.
+  useFocusEffect(
+    React.useCallback(() => {
+      setOpenConversation(id ?? null);
+      return () => setOpenConversation(null);
+    }, [id]),
+  );
   React.useEffect(() => {
     const subscription = AppState.addEventListener('change', (status) => {
       if (status === 'active') markRead();
@@ -114,7 +124,10 @@ export default function ChatScreen() {
           <Composer
             sending={send.isPending}
             error={sendError}
-            onSend={(content) => send.mutateAsync(content)}
+            onSend={async (content) => {
+              await send.mutateAsync(content);
+              askForPush('message');
+            }}
           />
         )
       }

@@ -269,3 +269,11 @@ values
   ('5eed0000-0000-4000-8000-000000000106', '5eed0000-0000-4000-8000-000000000107', 4,
    'ÖRNEK yorum. Backhand''im oturdu, kort ayarlamada biraz esneklik iyi olurdu.')
 on conflict (coach_id, author_id) do nothing;
+
+-- Push gönderimi (Faz 6A): veritabanı `send-push`'u bu adresten dürter. YALNIZCA YEREL:
+-- sır gerçek değil, `supabase/functions/.env` içindeki `PUSH_DISPATCH_SECRET` ile aynı.
+-- Bulutta bu iki vault kaydını Emir panelden girer (DEVIR'deki adımlar).
+select vault.create_secret(
+  'http://host.docker.internal:54321/functions/v1/send-push', 'send_push_url'
+);
+select vault.create_secret('yerel-push-sirri', 'send_push_secret');

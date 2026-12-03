@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { RequestError } from '@/api/requests';
+import { useAskForPush } from '@/components/push/push-prompt';
 import { CourtPicker, type PickedCourt } from '@/components/requests/court-picker';
 import { TimePicker } from '@/components/requests/time-picker';
 import { Screen } from '@/components/system/screen';
@@ -80,6 +81,7 @@ export default function NewRequestScreen() {
 function RequestForm({ me, target }: { me: ProfileRow; target: ProfileRow | null }) {
   const { t } = useTranslation();
   const create = useCreateRequest();
+  const askForPush = useAskForPush();
   const [court, setCourt] = React.useState<PickedCourt | null>(null);
   const [courtOpen, setCourtOpen] = React.useState(false);
   const isOpen = target === null;
@@ -110,7 +112,10 @@ function RequestForm({ me, target }: { me: ProfileRow; target: ProfileRow | null
 
   const submit = handleSubmit((values) => {
     create.mutate(requestSchema.parse({ ...values, courtId: court?.id ?? null }), {
-      onSuccess: () => haptics.success(),
+      onSuccess: () => {
+        haptics.success();
+        askForPush('request');
+      },
     });
   });
 

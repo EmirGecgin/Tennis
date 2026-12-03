@@ -977,6 +977,17 @@ export type Database = {
       };
       can_upload_message_image: { Args: { path: string }; Returns: boolean };
       cancel_match: { Args: { match_id: string }; Returns: undefined };
+      claim_push_batch: {
+        Args: { max_count?: number };
+        Returns: {
+          badge: number;
+          id: string;
+          kind: Database['public']['Enums']['notification_kind'];
+          payload: Json;
+          tokens: string[];
+          user_id: string;
+        }[];
+      };
       confirm_match_result: {
         Args: { confirmer?: string; target_match: string };
         Returns: undefined;
@@ -1094,6 +1105,10 @@ export type Database = {
       };
       process_matches: { Args: Record<PropertyKey, never>; Returns: number };
       process_notifications: { Args: Record<PropertyKey, never>; Returns: undefined };
+      push_failed: {
+        Args: { dead_tokens: string[]; notification_ids: string[] };
+        Returns: undefined;
+      };
       record_coach_view: { Args: { coach: string }; Returns: undefined };
       register_push_token: { Args: { platform: string; token: string }; Returns: undefined };
       report_no_show: { Args: { match_id: string }; Returns: undefined };

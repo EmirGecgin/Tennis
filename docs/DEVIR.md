@@ -18,10 +18,10 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) bitti; sıradaki adım 2: push gönderimi (`send-push`, `expo-notifications`, yeni EAS build) |
+| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) ve 2 (push gönderimi, kod) bitti. **Yeni iOS simülatör build'i bekliyor** (`expo-notifications` eklendi; eski build yeni JS ile açılmaz, Tuzak 33). Sıradaki adım 3: bildirim merkezi ve tercihler |
 | Git | Faz 5 `main`'de (`main` = `origin/main`). Faz 6 branch'i `phase-6-mvp` açıldı, yalnızca plan commit'i var (pushlanmadı) |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
-| Testler | `npm run check` → 257 test, tip, lint, format geçiyor; `npm run test:db` 308 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39); `npm run test:e2e` dört akış (hesap, eşleşme, maç sonucu, hoca), 31 adım; `expo-doctor` 20/20 |
+| Testler | `npm run check` → 269 test, tip, lint, format geçiyor; `npm run test:db` 308 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39); `npm run test:e2e` beş akış (hesap, eşleşme, maç sonucu, hoca, bildirim), 37 adım; `expo-doctor` 20/20 |
 | Bulut | Faz 5 dahil tüm migration'lar bulutta (2026-12-03, `coach_profiles` + `coach_social`, seed yok; `migration list --linked` yerel ile aynı). Güncellenen `delete-account` deploy edildi. Not: CLI ajan modunda bulut işleminde `--yes` ister, o da ancak Emir'in onayıyla verilir |
 
 **Faz 6A adım 1 (bildirim veritabanı):** `supabase/migrations/20261206090000_notifications.sql`:
@@ -32,6 +32,25 @@
 - **Zamanlanmış görev:** `process_notifications` 10 dakikada bir çalışır. Maçtan 2 saat önce hatırlatır, 60 günden eski bildirimleri siler, takılan push'ları yeniden dürter.
 - **Gönderim:** `notify()` push gerekiyorsa `request_push_dispatch()` ile `send-push`'u pg_net üzerinden dürter. Adres ve paylaşılan sır vault'ta `send_push_url` / `send_push_secret` adıyla durur (yerel seed ve bulut ayarı adım 2'de); yoksa satır `pending` kalır.
 - **Not:** Migration sonrası ilk `test:e2e` koşusunda Realtime bir kez geç kaldı, tekrarında geçti.
+
+**Faz 6A adım 2 (push gönderimi):**
+- **`send-push` Edge Function'ı:** Bekleyen bildirimleri `claim_push_batch` ile kilitleyerek alır, Expo Push Service'e 100'lük parçalar halinde gönderir. Hiçbir telefona ulaşamayan bildirim `failed` olur; `DeviceNotRegistered` adresi silinir (`push_failed`).
+- **Kimlik doğrulama:** `withSupabase({ auth: 'none' })` + `x-push-secret` başlığı, `PUSH_DISPATCH_SECRET` ile sabit sürede karşılaştırılır. `verify_jwt` kapalı (`config.jsonc`).
+- **Push metinleri:** `supabase/functions/send-push/messages.ts` içinde (kilit ekranı metinleri). Bu, "her metin `tr.json`'da" kuralının bilinçli istisnası: Edge Function `src/`'yi içe aktaramıyor. Jest testi `__tests__/send-push.test.ts`.
+- **Yerel ayar:** `supabase/functions/.env` (`.env.example`'dan; sahte Expo adresi ve yerel sır) ve `seed.sql`'deki vault kayıtları. Uçtan uca test `notification-flow.mjs` 54398 portunda sahte Expo sunucusu açar.
+- **Uygulama — paketler ve adres kaydı:**
+  - `expo-notifications` + `expo-device` eklendi (plugin: Android tek renk simge); `expo`, `expo-location`, `expo-router` yama sürümüne güncellendi.
+  - `src/api/push.ts`: adres kaydı; çıkışta `forgetPushToken` (`signOut` içinde); `markNotificationRead`.
+- **Uygulama — açılış, izin ve yönlendirme:**
+  - `src/lib/push.ts`: ön plan davranışı; açık sohbetin mesajı üstten düşmez. Android kanalı. Simülatörde adres `null`.
+  - `src/hooks/use-push.ts`: kök düzende adres eşitleme, bildirime dokununca ekran ve okundu.
+  - `src/lib/notification-routes.ts`: tür → ekran eşlemesi.
+  - `src/components/push/push-prompt.tsx`: izin kartı, teklif gönderince ya da mesaj yazınca. "Şimdi değil" denirse 14 gün sorulmaz; sistem izni reddedildiyse hiç sorulmaz.
+- **Jest:** `standard-navigation` (yeni `expo-router`'ın ESM bağımlılığı) dönüştürme listesine eklendi.
+- **Bulut için (Emir, adım 9'da, sohbete değer yazmadan):**
+  1. `npx supabase secrets set PUSH_DISPATCH_SECRET=<uzun rastgele değer>`
+  2. Panel > Project Settings > Vault: `send_push_url` = `https://<ref>.supabase.co/functions/v1/send-push`, `send_push_secret` = aynı değer.
+  3. `npx supabase functions deploy send-push`.
 
 **Faz 5'te yapılanlar (adım 1–2):**
 - `supabase/migrations/20261205090000_coach_profiles.sql`: `coach_profiles` (yalnızca `role = 'coach'` açar; kolon yetkisiyle doğrulama/puan/öne çıkarma/abonelik alanları istemciye kapalı; ilçeler hocanın şehrinden, tetikleyici sıralar ve tekrarı atar), `coach-gallery` bucket'ı (herkese açık; doğrulama belgesi bucket'ı yok), `request_coach_verification()`, `review_coach_verification(coach, approve, note)` (admin ya da oturumsuz SQL konsolu; admin ekranı Faz 6'da), `coach_profile_views` + `record_coach_view()`.
@@ -145,6 +164,9 @@
 
 31. **Projeyi iCloud klasörüne koyma.** Proje eskiden Masaüstü'ndeydi; Masaüstü iCloud Drive ile eşitlendiği ve "Mac depolama alanını optimize et" açık olduğu için macOS ~47.000 dosyayı (çoğu `node_modules`, ayrıca `eas.json`, `.git` dosyaları) buluta taşıyıp yerine boş yer tutucu bıraktı; `tsc` ve testler dakikalarca takıldı. Belirti: işlem CPU kullanmadan bekler; kontrol: `find . -flags +dataless | wc -l` (0 olmalı). Proje 2026-12-03'te `~/Developer/Tennis` altına taşındı (iCloud dışı), `node_modules` `npm ci` ile yeniden kuruldu. Masaüstü'ndeki eski kopya (`~/Desktop/Tennis`) yerinde duruyor: terminalden Çöp Sepeti'ne taşıma iCloud yüzünden takıldı; Emir Finder'dan sürükleyip silecek. Eski kopyada çalışma; tek geçerli klasör `~/Developer/Tennis`.
 32. **`coach_profiles` → `profiles` gömme belirsiz:** `coach_profile_views` tablosu da iki tabloyu bağladığı için PostgREST `profiles(...)` gömmesini reddeder (PGRST201). Her zaman `profiles!coach_profiles_user_id_fkey(...)` yaz.
+33. **Yeni native paket eklenince eski build açılmaz:** `expo-notifications` JS'te içe aktarıldığı için `7438bc7e` build'i yeni kodla Metro'ya bağlanınca "native module not found" verir. Yeni development build kurulana kadar simülatörde deneme yapılamaz.
+34. **Yığın yeniden başlayınca ilk `test:e2e` Realtime'da takılabilir:** `supabase stop/start` ya da yeni migration sonrası ilk koşuda `matchmaking-flow` "Realtime olayı gelmedi" diyebilir; ikinci koşu geçer. Kalıcı hata değil.
+35. **Yeni Edge Function yerelde görünmüyorsa** (`Function not found`): `npx supabase stop` + `npm run db:start` (edge runtime yeni klasörü ancak yeniden başlayınca okur; `supabase/functions/.env` de o zaman yüklenir).
 
 ## 7. Kod haritası (kısa)
 

@@ -10,6 +10,7 @@ import { AppProviders } from '@/components/system/app-providers';
 import { ProfileLoadError } from '@/components/system/profile-load-error';
 import { useSignOut } from '@/hooks/use-auth';
 import { useProfile } from '@/hooks/use-profile';
+import { usePushNotifications } from '@/hooks/use-push';
 import { useSession } from '@/hooks/use-session';
 import { useTouchLastActive } from '@/hooks/use-touch-last-active';
 import '@/lib/i18n';
@@ -36,6 +37,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   });
 
   useTouchLastActive(state === 'member');
+  usePushNotifications(state === 'member' && user ? user.id : null);
 
   // Açılış ekranı yalnızca ilk karar verilene kadar kalır.
   const ready = fontsReady && state !== 'loading';

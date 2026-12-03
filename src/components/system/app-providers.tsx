@@ -7,6 +7,7 @@ import * as React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { PushPromptProvider } from '@/components/push/push-prompt';
 import { SessionProvider } from '@/hooks/use-session';
 import { queryClient, subscribeToAppFocus } from '@/lib/query-client';
 import { useThemeColors } from '@/theme';
@@ -39,7 +40,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
           <SessionProvider>
             <ThemeProvider value={navigationTheme}>
               <BottomSheetModalProvider>
-                {children}
+                <PushPromptProvider>{children}</PushPromptProvider>
                 <PortalHost />
               </BottomSheetModalProvider>
             </ThemeProvider>

@@ -479,6 +479,10 @@
     "delete-account": {
       "verify_jwt": false,
     },
+    // Veritabanı dürter; kimlik `x-push-secret` başlığıyla fonksiyon içinde doğrulanır.
+    "send-push": {
+      "verify_jwt": false,
+    },
   },
 
   "edge_runtime": {

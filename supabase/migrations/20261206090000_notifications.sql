@@ -497,3 +497,54 @@ select cron.schedule(
   '*/10 * * * *',
   $$select public.process_notifications()$$
 );
+
+-- `send-push` için: bekleyen push'ları kilitleyerek alır ve "gitti" sayar (aynı anda iki
+-- dürtme aynı bildirimi iki kez göndermesin). Telefon adresleri ve uygulama simgesindeki
+-- okunmamış sayısıyla döner. Expo reddederse fonksiyon `push_failed` ile düzeltir.
+create function public.claim_push_batch(max_count integer default 100)
+returns table (
+  id uuid,
+  user_id uuid,
+  kind public.notification_kind,
+  payload jsonb,
+  tokens text[],
+  badge integer
+)
+language sql
+security definer
+set search_path = ''
+as $$
+  with claimed as (
+    update public.notifications n
+    set push_status = 'sent', pushed_at = now()
+    where n.id in (
+      select p.id from public.notifications p
+      where p.push_status = 'pending'
+      order by p.created_at
+      limit max_count
+      for update skip locked
+    )
+    returning n.id, n.user_id, n.kind, n.payload
+  )
+  select c.id, c.user_id, c.kind, c.payload,
+    coalesce((select array_agg(t.token) from public.push_tokens t where t.user_id = c.user_id), '{}'),
+    (select count(*)::integer from public.notifications u
+     where u.user_id = c.user_id and u.read_at is null)
+  from claimed c;
+$$;
+
+-- Hiçbir telefona ulaşamayan bildirim `failed`; geçersiz adresler silinir.
+create function public.push_failed(notification_ids uuid[], dead_tokens text[])
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  update public.notifications set push_status = 'failed' where id = any (notification_ids);
+  delete from public.push_tokens where token = any (dead_tokens);
+$$;
+
+revoke execute on function public.claim_push_batch(integer) from public, anon, authenticated;
+revoke execute on function public.push_failed(uuid[], text[]) from public, anon, authenticated;
+grant execute on function public.claim_push_batch(integer) to service_role;
+grant execute on function public.push_failed(uuid[], text[]) to service_role;

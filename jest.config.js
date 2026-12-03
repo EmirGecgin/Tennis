@@ -5,7 +5,7 @@ module.exports = {
   resolver: 'react-native-reanimated/jest/resolver.js',
   // ESM/JSX olarak dağıtılan paketler dönüştürülmeli.
   transformIgnorePatterns: [
-    'node_modules/(?!(?:.*/)?(?:(jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|@sentry/.*|@rn-primitives/.*|@gorhom/.*|nativewind|react-native-css-interop|lucide-react-native)(?:[/-]|$))',
+    'node_modules/(?!(?:.*/)?(?:(jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|@sentry/.*|@rn-primitives/.*|@gorhom/.*|nativewind|react-native-css-interop|lucide-react-native|standard-navigation)(?:[/-]|$))',
   ],
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   moduleNameMapper: {

@@ -2,6 +2,7 @@ import type { Session } from '@supabase/supabase-js';
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 
+import { forgetPushToken } from '@/api/push';
 import { parseAuthCallback } from '@/lib/oauth';
 import { getSupabase } from '@/lib/supabase';
 import { isSupabaseConfigured } from '@/lib/supabase-config';
@@ -55,6 +56,8 @@ export async function signInWithGoogle(): Promise<void> {
 }
 
 export async function signOut(): Promise<void> {
+  // Önce bu telefonun push adresi hesaptan çözülür (oturum hâlâ açıkken).
+  await forgetPushToken();
   // Sunucuya ulaşılamasa da cihazdaki oturum kapanır.
   const { error } = await getSupabase().auth.signOut({ scope: 'local' });
   if (error) throw error;

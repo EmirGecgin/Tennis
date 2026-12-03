@@ -1089,5 +1089,19 @@
       "alreadyVerified": "Zaten doğrulandın.",
       "unknown": "Talep gönderilemedi. Tekrar dene."
     }
+  },
+  "push": {
+    "prompt": {
+      "request": {
+        "title": "Rakibin cevap verince haber verelim mi?",
+        "description": "Teklifin kabul edilince, mesaj gelince ve maçından 2 saat önce bildirim gönderelim. Ayarlar'dan istediğin zaman kapatabilirsin."
+      },
+      "message": {
+        "title": "Cevap gelince haber verelim mi?",
+        "description": "Yeni mesaj gelince ve maçından 2 saat önce bildirim gönderelim. Ayarlar'dan istediğin zaman kapatabilirsin."
+      },
+      "allow": "Haber ver",
+      "later": "Şimdi değil"
+    }
   }
 }

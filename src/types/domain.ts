@@ -75,3 +75,10 @@ export type CoachReview = Pick<
   ReviewRow,
   'id' | 'author_id' | 'rating' | 'comment' | 'created_at' | 'updated_at'
 > & { author: Pick<ProfileRow, 'full_name' | 'avatar_url'> | null };
+
+/** Bildirim merkezi satırı (Faz 6A). `payload` türüne göre id'ler ve metin parametreleri taşır. */
+export type NotificationKind = Database['public']['Enums']['notification_kind'];
+export type NotificationRow = Pick<
+  Database['public']['Tables']['notifications']['Row'],
+  'id' | 'kind' | 'read_at' | 'created_at'
+> & { payload: Record<string, unknown> };

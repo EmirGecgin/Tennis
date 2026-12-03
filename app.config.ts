@@ -83,6 +83,11 @@ const config: ExpoConfig = {
       },
     ],
     [
+      'expo-notifications',
+      // Android bildirim çubuğundaki simge tek renk olmalı (Faz 6A).
+      { icon: './assets/images/android-icon-monochrome.png', color: palette.light.court },
+    ],
+    [
       '@sentry/react-native/expo',
       { organization: process.env.SENTRY_ORG, project: process.env.SENTRY_PROJECT },
     ],
