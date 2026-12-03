@@ -1,5 +1,5 @@
--- Faz 5: hoca profilleri, galeri ve belge bucket'ları, doğrulama, profil görüntülenmesi
--- (docs/plans/faz-5.md, karar 1–4, 8, 9).
+-- Faz 5: hoca profilleri, galeri bucket'ı, doğrulama, profil görüntülenmesi
+-- (docs/plans/faz-5.md, karar 1–4, 8, 9). Doğrulama belgesi alınmaz (KVKK; karar 3).
 
 create type public.coach_verification_status as enum ('none', 'pending', 'verified', 'rejected');
 
@@ -175,9 +175,7 @@ create policy "coach_profiles_update_own" on public.coach_profiles
 -- Bucket'lar --------------------------------------------------------------------
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values
-  ('coach-gallery', 'coach-gallery', true, 1048576, array['image/jpeg']),
-  ('coach-docs', 'coach-docs', false, 2097152, array['image/jpeg'])
+values ('coach-gallery', 'coach-gallery', true, 1048576, array['image/jpeg'])
 on conflict (id) do update
   set public = excluded.public,
       file_size_limit = excluded.file_size_limit,
@@ -199,44 +197,10 @@ create policy "coach_gallery_delete_own" on storage.objects
   for delete to authenticated
   using (bucket_id = 'coach-gallery' and (storage.foldername(name))[1] = (select auth.uid())::text);
 
--- Doğrulama belgeleri gizli (kişisel veri): yalnızca sahibi ve admin okur.
-create policy "coach_docs_select_own_or_admin" on storage.objects
-  for select to authenticated
-  using (
-    bucket_id = 'coach-docs'
-    and ((storage.foldername(name))[1] = (select auth.uid())::text or public.is_admin())
-  );
-
-create policy "coach_docs_insert_own" on storage.objects
-  for insert to authenticated
-  with check (
-    bucket_id = 'coach-docs'
-    and name ~ ('^' || (select auth.uid())::text || '/[A-Za-z0-9_-]+\.jpg$')
-  );
-
--- Doğrulama beklerken belge silinemez (incelenen belge değişmesin).
-create policy "coach_docs_delete_own" on storage.objects
-  for delete to authenticated
-  using (
-    bucket_id = 'coach-docs'
-    and (storage.foldername(name))[1] = (select auth.uid())::text
-    and not exists (
-      select 1 from public.coach_profiles c
-      where c.user_id = (select auth.uid()) and c.verification_status = 'pending'
-    )
-  );
-
 -- Doğrulama (karar 3) -------------------------------------------------------------
 
-/** Doğrulama talebinde en fazla belge sayısı. */
-create function public.coach_doc_limit()
-returns integer
-language sql
-immutable
-set search_path = ''
-as $$ select 5 $$;
-
--- Hoca doğrulama ister: en az bir belge yüklemiş olmalı; zaten bekliyor ya da doğrulanmışsa olmaz.
+-- Hoca doğrulama ister; zaten bekliyor ya da doğrulanmışsa olmaz. Belge yüklenmez: admin hocanın
+-- profilinde yazdığı sertifika ve kulüp bilgisine bakar (gerekirse kulübü arar).
 create function public.request_coach_verification()
 returns void
 language plpgsql
@@ -246,7 +210,6 @@ as $$
 declare
   me uuid := (select auth.uid());
   coach public.coach_profiles;
-  docs integer;
 begin
   select * into coach from public.coach_profiles where user_id = me for update;
   if not found then
@@ -257,15 +220,6 @@ begin
   end if;
   if coach.verification_status = 'verified' then
     raise exception 'already verified' using errcode = 'P0001', hint = 'already_verified';
-  end if;
-
-  select count(*) into docs from storage.objects
-  where bucket_id = 'coach-docs' and (storage.foldername(name))[1] = me::text;
-  if docs = 0 then
-    raise exception 'upload at least one document' using errcode = 'P0001', hint = 'no_documents';
-  end if;
-  if docs > public.coach_doc_limit() then
-    raise exception 'too many documents' using errcode = 'P0001', hint = 'too_many_documents';
   end if;
 
   update public.coach_profiles

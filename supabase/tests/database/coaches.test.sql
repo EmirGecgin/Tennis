@@ -3,7 +3,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(57);
+select plan(53);
 
 -- H: İstanbul hocası, H2: Ankara hocası, S ve P: oyuncular, A: admin.
 insert into auth.users (id, instance_id, aud, role, email)
@@ -40,9 +40,9 @@ select ok(
   'yeni tablolarda RLS açık'
 );
 select results_eq(
-  $$select id, public from storage.buckets where id in ('coach-docs', 'coach-gallery') order by id$$,
-  $$values ('coach-docs'::text, false), ('coach-gallery'::text, true)$$,
-  'belgeler gizli, galeri herkese açık bucket'
+  $$select id, public from storage.buckets where id like 'coach-%' order by id$$,
+  $$values ('coach-gallery'::text, true)$$,
+  'galeri herkese açık; doğrulama belgesi bucket''ı yok (KVKK)'
 );
 
 -- Hoca profili ----------------------------------------------------------------------
@@ -175,18 +175,15 @@ select throws_ok(
 
 -- Doğrulama (karar 3) ---------------------------------------------------------------
 
-set local request.jwt.claims to '{"sub": "00000000-0000-0000-0000-0000000005a1", "role": "authenticated"}';
+set local request.jwt.claims to '{"sub": "00000000-0000-0000-0000-0000000005b1", "role": "authenticated"}';
 select throws_ok(
   $$select public.request_coach_verification()$$,
-  'P0001', null,
-  'belge yüklemeden doğrulama istenemez'
+  'P0002', null,
+  'hoca profili olmayan doğrulama isteyemez'
 );
-select lives_ok(
-  $$insert into storage.objects (bucket_id, name)
-    values ('coach-docs', '00000000-0000-0000-0000-0000000005a1/sertifika.jpg')$$,
-  'hoca kendi klasörüne belge yükler'
-);
-select lives_ok($$select public.request_coach_verification()$$, 'hoca doğrulama ister');
+
+set local request.jwt.claims to '{"sub": "00000000-0000-0000-0000-0000000005a1", "role": "authenticated"}';
+select lives_ok($$select public.request_coach_verification()$$, 'hoca belgesiz doğrulama ister');
 select results_eq(
   $$select verification_status::text, verification_requested_at is not null
     from public.coach_profiles where user_id = '00000000-0000-0000-0000-0000000005a1'$$,
@@ -198,39 +195,13 @@ select throws_ok(
   'P0001', null,
   'bekleyen talep tekrar gönderilemez'
 );
--- Storage API silmeyi bu ayarla ve kullanıcının yetkisiyle yapar; testte aynısı.
-set local storage.allow_delete_query = 'true';
-delete from storage.objects where bucket_id = 'coach-docs';
-select is(
-  (select count(*)::int from storage.objects where bucket_id = 'coach-docs'),
-  1,
-  'inceleme beklerken belge silinemez'
-);
 select throws_ok(
   $$select public.review_coach_verification('00000000-0000-0000-0000-0000000005a1', true)$$,
   '42501', null,
   'hoca kendi talebini onaylayamaz'
 );
 
-set local request.jwt.claims to '{"sub": "00000000-0000-0000-0000-0000000005b1", "role": "authenticated"}';
-select is(
-  (select count(*)::int from storage.objects where bucket_id = 'coach-docs'),
-  0,
-  'başkası belgeleri göremez'
-);
-select throws_ok(
-  $$insert into storage.objects (bucket_id, name)
-    values ('coach-docs', '00000000-0000-0000-0000-0000000005a1/sahte.jpg')$$,
-  '42501', null,
-  'başkasının klasörüne belge yüklenemez'
-);
-
 set local request.jwt.claims to '{"sub": "00000000-0000-0000-0000-0000000005d1", "role": "authenticated"}';
-select is(
-  (select count(*)::int from storage.objects where bucket_id = 'coach-docs'),
-  1,
-  'admin belgeleri görür'
-);
 select lives_ok(
   $$select public.review_coach_verification('00000000-0000-0000-0000-0000000005a1', true)$$,
   'admin onaylar'
@@ -241,8 +212,16 @@ select results_eq(
   $$values ('verified'::text, true)$$,
   'hoca doğrulandı'
 );
+set local request.jwt.claims to '{"sub": "00000000-0000-0000-0000-0000000005a1", "role": "authenticated"}';
+select throws_ok(
+  $$select public.request_coach_verification()$$,
+  'P0001', null,
+  'doğrulanmış hoca yeniden isteyemez'
+);
 
 reset role;
+-- SQL konsolu: oturum yok.
+set local request.jwt.claims to '{}';
 update public.coach_profiles set verification_status = 'pending'
 where user_id = '00000000-0000-0000-0000-0000000005a2';
 select lives_ok(

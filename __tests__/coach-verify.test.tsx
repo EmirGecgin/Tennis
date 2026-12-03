@@ -1,16 +1,11 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import CoachVerifyScreen from '@/../app/coach/verify';
 import tr from '@/i18n/tr.json';
-import {
-  useCoachDocs,
-  useCoachProfile,
-  useRemoveCoachDoc,
-  useRequestVerification,
-  useUploadCoachDoc,
-} from '@/hooks/use-coaches';
+import { useCoachProfile, useRequestVerification } from '@/hooks/use-coaches';
 import type { CoachProfileRow } from '@/types/domain';
 
 jest.mock('expo-router', () => ({
@@ -28,9 +23,6 @@ jest.mock('@/api/coaches', () => ({
 jest.mock('@/hooks/use-session', () => ({ useUser: () => ({ id: 'hoca' }) }));
 jest.mock('@/hooks/use-coaches', () => ({
   useCoachProfile: jest.fn(),
-  useCoachDocs: jest.fn(),
-  useUploadCoachDoc: jest.fn(),
-  useRemoveCoachDoc: jest.fn(),
   useRequestVerification: jest.fn(),
 }));
 
@@ -45,34 +37,20 @@ function wrapper({ children }: { children: ReactNode }) {
 const coach = (status: CoachProfileRow['verification_status'], note: string | null = null) =>
   ({ user_id: 'hoca', verification_status: status, verification_note: note }) as CoachProfileRow;
 
-const doc = { path: 'hoca/a.jpg', url: 'https://ornek/a.jpg' };
-
 describe('Doğrulama ekranı', () => {
   const requestAsync = jest.fn();
-  const removeDoc = jest.fn();
 
   const setup = (
     status: CoachProfileRow['verification_status'] | null,
-    docs = [doc],
     requestState: object = {},
   ) => {
     jest.mocked(useCoachProfile).mockReturnValue({
       data:
-        status === null ? null : coach(status, status === 'rejected' ? 'Belge okunmuyor' : null),
+        status === null
+          ? null
+          : coach(status, status === 'rejected' ? 'Kulüp bilgisi doğrulanamadı' : null),
       isError: false,
     } as unknown as ReturnType<typeof useCoachProfile>);
-    jest.mocked(useCoachDocs).mockReturnValue({
-      data: docs,
-      isError: false,
-    } as unknown as ReturnType<typeof useCoachDocs>);
-    jest.mocked(useUploadCoachDoc).mockReturnValue({
-      mutateAsync: jest.fn(),
-      error: null,
-    } as unknown as ReturnType<typeof useUploadCoachDoc>);
-    jest.mocked(useRemoveCoachDoc).mockReturnValue({
-      mutate: removeDoc,
-      error: null,
-    } as unknown as ReturnType<typeof useRemoveCoachDoc>);
     jest.mocked(useRequestVerification).mockReturnValue({
       mutateAsync: requestAsync,
       isPending: false,
@@ -83,7 +61,7 @@ describe('Doğrulama ekranı', () => {
 
   beforeEach(() => {
     requestAsync.mockReset().mockResolvedValue(undefined);
-    removeDoc.mockReset();
+    jest.mocked(router.push).mockReset();
   });
 
   it('hoca profili yoksa önce profil açtırır', async () => {
@@ -92,48 +70,49 @@ describe('Doğrulama ekranı', () => {
     expect(screen.getByText(tr.coachVerify.noProfileTitle)).toBeTruthy();
   });
 
-  it('rozetin isteğe bağlı olduğunu söyler; kimlik istemez', async () => {
+  it('belge ya da kimlik istemeden talep gönderir', async () => {
     setup('none');
     await render(<CoachVerifyScreen />, { wrapper });
     expect(screen.getByText(tr.coachVerify.introTitle)).toBeTruthy();
-    expect(tr.coachVerify.docsHint).toContain('Kimlik yükleme');
-  });
-
-  it('belge yoksa talep düğmesi kapalı', async () => {
-    setup('none', []);
-    await render(<CoachVerifyScreen />, { wrapper });
-    await fireEvent.press(screen.getByRole('button', { name: tr.coachVerify.request }));
-    expect(requestAsync).not.toHaveBeenCalled();
-  });
-
-  it('belge varsa talep gönderir ve belge silinebilir', async () => {
-    setup('none');
-    await render(<CoachVerifyScreen />, { wrapper });
-    await fireEvent.press(screen.getByRole('button', { name: '1. belge: kaldır' }));
-    expect(removeDoc).toHaveBeenCalledWith('hoca/a.jpg');
+    expect(tr.coachVerify.how).toContain('Belge ya da kimlik istemiyoruz');
     await fireEvent.press(screen.getByRole('button', { name: tr.coachVerify.request }));
     expect(requestAsync).toHaveBeenCalled();
   });
 
-  it('incelenirken belgeler kilitli, talep düğmesi yok', async () => {
+  it('bilgileri düzenlemek için profil formuna götürür', async () => {
+    setup('none');
+    await render(<CoachVerifyScreen />, { wrapper });
+    await fireEvent.press(screen.getByRole('button', { name: tr.coachVerify.editProfile }));
+    expect(router.push).toHaveBeenCalledWith('/coach/edit');
+  });
+
+  it('incelenirken talep düğmesi yok', async () => {
     setup('pending');
     await render(<CoachVerifyScreen />, { wrapper });
     expect(screen.getByText(tr.coachVerify.pendingTitle)).toBeTruthy();
-    expect(screen.queryByRole('button', { name: '1. belge: kaldır' })).toBeNull();
     expect(screen.queryByRole('button', { name: tr.coachVerify.request })).toBeNull();
+  });
+
+  it('doğrulanınca yalnızca durumu gösterir', async () => {
+    setup('verified');
+    await render(<CoachVerifyScreen />, { wrapper });
+    expect(screen.getByText(tr.coachVerify.verifiedTitle)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: tr.coachVerify.request })).toBeNull();
+    expect(screen.queryByRole('button', { name: tr.coachVerify.editProfile })).toBeNull();
   });
 
   it('reddedilince notu gösterir ve yeniden istetir', async () => {
     setup('rejected');
     await render(<CoachVerifyScreen />, { wrapper });
-    expect(screen.getByText('Belge okunmuyor')).toBeTruthy();
-    expect(screen.getByRole('button', { name: tr.coachVerify.requestAgain })).toBeTruthy();
+    expect(screen.getByText('Kulüp bilgisi doğrulanamadı')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: tr.coachVerify.requestAgain }));
+    expect(requestAsync).toHaveBeenCalled();
   });
 
   it('sunucu hatasını anlaşılır metne çevirir', async () => {
     const { VerificationError } = jest.requireMock('@/api/coaches');
-    setup('none', [doc], { error: new VerificationError('tooManyDocuments') });
+    setup('none', { error: new VerificationError('alreadyPending') });
     await render(<CoachVerifyScreen />, { wrapper });
-    expect(screen.getByText(tr.coachVerify.errors.tooManyDocuments)).toBeTruthy();
+    expect(screen.getByText(tr.coachVerify.errors.alreadyPending)).toBeTruthy();
   });
 });

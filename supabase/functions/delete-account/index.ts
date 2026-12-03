@@ -2,9 +2,9 @@
 // Gizli anahtar sadece burada, sunucuda kullanılır (ROADMAP 9.6).
 import { withSupabase } from 'npm:@supabase/server@1.10.0';
 
-// Kullanıcı klasörü (`<id>/…`) tutan bucket'lar: profil fotoğrafı, hoca galerisi ve hoca
-// doğrulama belgeleri (kişisel veri). Sohbet fotoğrafları sohbet klasöründedir, burada değil.
-const BUCKETS = ['avatars', 'coach-gallery', 'coach-docs'] as const;
+// Kullanıcı klasörü (`<id>/…`) tutan bucket'lar: profil fotoğrafı ve hoca galerisi.
+// Sohbet fotoğrafları sohbet klasöründedir, burada değil.
+const BUCKETS = ['avatars', 'coach-gallery'] as const;
 
 type Bucket = {
   list(

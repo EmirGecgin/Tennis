@@ -368,7 +368,7 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 
 ### Faz 5 — Hoca profilleri ve ilanları
 - [ ] Hoca olma akışı: `coach_profiles` formu (başlık, açıklama, fiyat aralığı, semtler, müsaitlik, galeri)
-- [ ] Sertifika/belge yükleme (private bucket) → doğrulama talebi → admin onayı → "Doğrulanmış" rozeti
+- [ ] Doğrulama talebi (belge/kimlik alınmaz; admin profildeki sertifika ve kulüp bilgisine bakar) → admin onayı → "Doğrulanmış" rozeti
 - [ ] Hocalar sekmesi: liste + filtreler (semt, fiyat, puan, doğrulanmış); öne çıkanlar üstte (alan şimdiden var, satın alma Faz 7'de)
 - [ ] Hoca detay: profil, galeri, yorumlar, "Mesaj gönder", "Deneme dersi iste"
 - [ ] Yorum ve puan (sadece hocayla mesajlaşmış kullanıcı yorum yapabilir; tek yorum)
@@ -548,5 +548,5 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 - **2026-12-02:** Skor kartı telefonun modundan bağımsız açık paletle çizilir (Kort ve Açık tema); paylaşan oyuncu üst satırda. Kutlama her maç için cihazda bir kez gösterilir.
 - **2026-12-02:** Faz 4 tamamlandı; migration'lar (`matches`, `match_results`) buluta uygulandı. Yeni iOS geliştirme build'i `7438bc7e` (view-shot, sharing, Lottie).
 - **2026-12-02:** Uygulamanın adı **Kortta** ("Kort" yerine). Bundle ID `com.emirgecgin.tennis`, slug `tennis` ve URL şeması `tennisapp` değişmedi (addan bilerek bağımsız). Ana ekrandaki ad yeni native build'de güncellenir.
-- **2026-12-03:** Faz 5 planı onaylandı ([plans/faz-5.md](plans/faz-5.md)). Hoca profilini rolü "hoca" olan açar; profil tamamlanınca listelenir, doğrulama rozeti admin onayıyla gelir (admin ekranı Faz 6'da, o zamana kadar SQL). Belgeler fotoğraf olarak gizli `coach-docs` bucket'ında, galeri herkese açık `coach-gallery`'de (yeni paket/build yok). Fiyat saatlik ders için TL aralığı (100–20.000). Hoca sohbeti `conversations.coach_id` ile; "Deneme dersi iste" sohbeti açıp sistem mesajı ekler. Yorum yalnızca hocanın da mesaj yazdığı sohbeti olan kullanıcıya, kişi başı tek, düzenlenebilir. Profil görüntülenmesi `coach_profile_views` ile kişi başı günde bir. `verification_docs` kolonu yerine belgeler bucket klasöründe.
-- **2026-12-03:** Hoca olmak için sertifika şart değil; sertifikasız hoca da profil açar ve listelenir. Doğrulama rozeti isteğe bağlı; belge olarak antrenörlük belgesi, federasyon lisansı ya da kulüp/okul yazısı kabul edilir, KVKK riski nedeniyle kimlik istenmez.
+- **2026-12-03:** Faz 5 planı onaylandı ([plans/faz-5.md](plans/faz-5.md)). Hoca profilini rolü "hoca" olan açar; profil tamamlanınca listelenir, doğrulama rozeti admin onayıyla gelir (admin ekranı Faz 6'da, o zamana kadar SQL). Galeri herkese açık `coach-gallery`'de (yeni paket/build yok). Fiyat saatlik ders için TL aralığı (100–20.000). Hoca sohbeti `conversations.coach_id` ile; "Deneme dersi iste" sohbeti açıp sistem mesajı ekler. Yorum yalnızca hocanın da mesaj yazdığı sohbeti olan kullanıcıya, kişi başı tek, düzenlenebilir. Profil görüntülenmesi `coach_profile_views` ile kişi başı günde bir.
+- **2026-12-03:** Hoca olmak için sertifika şart değil; sertifikasız hoca da profil açar ve listelenir. Doğrulama rozeti isteğe bağlı. KVKK riskinden uzak durmak için **belge ve kimlik hiç toplanmaz**: hoca talep gönderir, admin profilde yazan sertifika ve kulüp bilgisine bakar, gerekirse kulübü arar.

@@ -1,14 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
-  DOC_URL_SECONDS,
   getCoachProfile,
-  listCoachDocs,
-  removeCoachDoc,
   removeGalleryPhotos,
   requestCoachVerification,
   saveCoachProfile,
-  uploadCoachDoc,
   uploadGalleryPhoto,
 } from '@/api/coaches';
 import type { PickedImage } from '@/lib/image';
@@ -71,35 +67,6 @@ export function useSaveCoachProfile(userId: string) {
       return saved;
     },
     onSuccess: (coach) => queryClient.setQueryData(coachProfileKey(userId), coach),
-  });
-}
-
-export const coachDocsKey = (userId: string) => ['coach-docs', userId] as const;
-
-/** Doğrulama belgeleri; adresler 60 sn geçerli olduğu için sık tazelenir. */
-export function useCoachDocs(userId: string | undefined) {
-  return useQuery({
-    queryKey: coachDocsKey(userId ?? 'anonymous'),
-    queryFn: () => listCoachDocs(userId as string),
-    enabled: Boolean(userId),
-    staleTime: (DOC_URL_SECONDS - 15) * 1000,
-    refetchInterval: (DOC_URL_SECONDS - 15) * 1000,
-  });
-}
-
-export function useUploadCoachDoc(userId: string) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (image: PickedImage) => uploadCoachDoc(userId, image),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: coachDocsKey(userId) }),
-  });
-}
-
-export function useRemoveCoachDoc(userId: string) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (path: string) => removeCoachDoc(path),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: coachDocsKey(userId) }),
   });
 }
 

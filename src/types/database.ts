@@ -893,7 +893,6 @@ export type Database = {
       };
       can_upload_message_image: { Args: { path: string }; Returns: boolean };
       cancel_match: { Args: { match_id: string }; Returns: undefined };
-      coach_doc_limit: { Args: Record<PropertyKey, never>; Returns: number };
       confirm_match_result: {
         Args: { confirmer?: string; target_match: string };
         Returns: undefined;
