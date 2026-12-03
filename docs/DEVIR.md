@@ -4,7 +4,7 @@
 > ROADMAP "ne yapacağız ve hangi kurallarla" sorusunun cevabı; bu dosya "şu an neredeyiz ve neye dikkat etmeli" sorusunun cevabı.
 > **Bu dosya her fazın sonunda ve her uzun oturumun sonunda güncellenir** (ROADMAP Bölüm 9, kural 11).
 
-**Son güncelleme:** 2026-12-02, Faz 4 kapanışı ve `main`'e birleştirme sonrası.
+**Son güncelleme:** 2026-12-03, Faz 5 ortası (adım 1–2 bitti) ve projenin `~/Developer/Tennis`'e taşınması sonrası.
 
 ## 1. Kullanıcı ve çalışma biçimi
 
@@ -18,15 +18,23 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 4 tamamlandı**; sıradaki **Faz 5 — Hoca profilleri ve ilanları** (henüz başlanmadı, onay yok) |
-| Git | Faz 4 `main`'e birleştirildi ve pushlandı (2026-12-02); `main` = `origin/main`. Faz branch'leri (`phase-0-setup` … `phase-4-matches`) GitHub'da duruyor, silinmedi |
-| Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör `/Users/emirgecgin/Developer/Tennis/Tennis` (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31) |
-| Testler | `npm run check` → 194 test, tip, lint, format geçiyor; `npm run test:db` 216 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66); `npm run test:e2e` üç akış, 26 adım; `expo-doctor` 20/20 |
+| Aktif faz | **Faz 5 — Hoca profilleri ve ilanları, devam ediyor.** Plan onaylı: [plans/faz-5.md](plans/faz-5.md). Adım 1 (veritabanı) ve 2 (örnek veri) bitti; **sıradaki adım 3: hoca profili formu** |
+| Git | Branch `phase-5-coaches` (yerel, **pushlanmadı**), çalışma ağacı temiz. `main` = `origin/main` Faz 4'te; Faz 4 ve "Kortta" ad değişikliği `main`'de |
+| Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
+| Testler | `npm run check` → 194 test, tip, lint, format geçiyor; `npm run test:db` 273 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 57); `npm run test:e2e` üç akış, 26 adım; `expo-doctor` 20/20 |
+| Bulut | Faz 5 migration'ları (`coach_profiles`, `coach_social`) ve güncellenen `delete-account` **henüz buluta uygulanmadı/deploy edilmedi** (faz kapanışında; plan onayında var) |
 
-**Son oturumun bıraktığı yerel durum:** Docker'da yerel Supabase açık; veritabanı Faz 4 kapanışında `db reset` ile sıfırlandı (seed: 8 kort, 10 ÖRNEK oyuncu, 1 açık ilan, Zeynep'in 5 tamamlanmış maçı ve Elo geçmişi, Mert'in onay bekleyen sonucu, Deniz'le yarın bir maç). Simülatörde yeni build (`7438bc7e`) kurulu, Zeynep'in eski oturumuyla: `db reset` yüzünden önce "Çıkış yap" (Tuzak 25). Metro başka bir oturumdan açık kalmış olabilir (8081); `start:local` ile mi açıldığını Tuzak 1'deki gibi kontrol et.
+**Faz 5'te yapılanlar (adım 1–2):**
+- `supabase/migrations/20261205090000_coach_profiles.sql`: `coach_profiles` (yalnızca `role = 'coach'` açar; kolon yetkisiyle doğrulama/puan/öne çıkarma/abonelik alanları istemciye kapalı; ilçeler hocanın şehrinden, tetikleyici sıralar ve tekrarı atar), `coach-gallery` (herkese açık) ve `coach-docs` (gizli; sahibi ve admin okur, beklerken silinemez) bucket'ları, `request_coach_verification()`, `review_coach_verification(coach, approve, note)` (admin ya da oturumsuz SQL konsolu; admin ekranı Faz 6'da), `coach_profile_views` + `record_coach_view()`.
+- `…090100_coach_social.sql`: `conversations.coach_id` (teklif sohbetiyle birlikte dolu olamaz), `start_coach_conversation(coach, trial)` (öğrenci–hoca arası tek sohbet; deneme dersi 24 saatte bir `trial_requested` sistem mesajı), `my_conversations()` artık `coach_id` da döndürür (dönüş tipi değişti, fonksiyon yeniden oluşturuldu), `reviews` + `can_review_coach()` (hoca o sohbette en az bir mesaj yazmış olmalı) + puan tetikleyicisi, şikâyette `coach` ve `review` hedefleri, `my_coach_stats()`.
+- `delete-account` artık `avatars`, `coach-gallery`, `coach-docs` klasörlerini siler (yerelde e2e ile doğrulandı).
+- Seed: Emre Doğan (doğrulanmış, 2 yorum, 4,5), Gizem Arslan (öne çıkan, `ornek-gizem@test.local`), Kaan Öztürk (`ornek-kaan@test.local`); Zeynep ve Deniz'in Emre Hoca ile sohbetleri.
+- Tipler yerelden üretildi (`npm run db:types -- --local`).
 
-Faz 5'e başlamadan önce: ROADMAP Bölüm 9, kural 2 gereği **kısa plan yaz** (`docs/plans/faz-5.md`), belirsiz noktaları sor, onay al, sonra `phase-5-coaches` branch'i aç.
-Faz 5 için muhtemel sorular: `coach_profiles` alanları ve fiyat aralığı biçimi; sertifika belgeleri için gizli bucket ve admin onayı (admin ekranı Faz 6'da; o zamana kadar SQL mi?); "sadece hocayla mesajlaşmış kullanıcı yorum yapabilir" kuralı mevcut `conversations` ile nasıl kontrol edilir; hoca sohbeti `conversations.match_request_id` boş olarak açılır; Hocalar sekmesi şu an "yakında" ekranı; hoca paneli metrikleri (`profile_views` nasıl sayılır); `is_featured_until` satın alma Faz 7'de.
+**Sıradaki adımlar (plan sırası):** 3 hoca profili formu (`app/coach/edit.tsx`, react-hook-form + zod, galeri `expo-image-picker` ile 1280 px JPEG) → 4 doğrulama ekranı (`app/coach/verify.tsx`, belge 2000 px JPEG, en fazla 5) → 5 Hocalar sekmesi (şu an `ComingSoon`; mevcut `CoachCard` bileşeni hazır) → 6 hoca detayı (`app/coach/[id].tsx`; `record_coach_view`, "Deneme dersi iste" = `start_coach_conversation(coach, true)`) → 7 yorum ekranı → 8 profil sekmesinde hoca paneli → 9 kapanış (buluta migration + `delete-account` deploy dahil).
+**Dikkat:** Sohbet listesi/ekranı şimdiye kadar yalnızca teklif sohbetlerini düşündü; hoca sohbetinde `match_request_id` boş, `coach_id` dolu. `trial_requested` sistem mesajı için `tr.json`'da metin ve sohbet ekranında gösterim eklenmeli (adım 6).
+
+**Yerel durum:** Docker'da yerel Supabase **yeni klasörden** açık (`npm run db:start`), seed'li. Simülatörde build `7438bc7e` kurulu; oturum `db reset`'ten önceki Zeynep oturumu olabilir: önce "Çıkış yap" (Tuzak 25). Metro açık değil; `preview_start metro-local` ile yeni klasörden başlat. Eski `~/Desktop/Tennis` kopyası Emir silene kadar durabilir: **orada çalışma** (Tuzak 31).
 
 ## 3. Açık maddeler (Faz 1–3'ten taşındı, hiçbiri şimdi bloklamıyor)
 
