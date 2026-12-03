@@ -499,7 +499,7 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 | Faz 2 — Kort haritası | ✅ Tamamlandı (gerçek kort verisi ve Android harita anahtarı açık) |
 | Faz 3 — Eşleşme & mesaj | ✅ Tamamlandı (push bildirimleri ve admin şikâyet ekranı Faz 6'da) |
 | Faz 4 — Maç, Elo, skor kartı | ✅ Tamamlandı (push bildirimi ve itiraz admin ekranı Faz 6'da) |
-| Faz 5 — Hocalar | 🔄 Kapanışta: kod, testler ve bulut tamam; `main` bekliyor ([plan](plans/faz-5.md)) |
+| Faz 5 — Hocalar | ✅ Tamamlandı (admin doğrulama ekranı ve hoca push bildirimi Faz 6'da) |
 | Faz 6 — Bildirim, moderasyon, MVP | ⬜ |
 | Faz 7 — Para kazanma | ⬜ |
 | Faz 8 — İkinci el | ⬜ |

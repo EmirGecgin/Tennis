@@ -1,6 +1,6 @@
 # Faz 5 planı: hoca profilleri ve ilanları
 
-> Durum: **kapanışta** (2026-12-03): adımlar ve bulut bitti, `main` bekliyor
+> Durum: **tamamlandı** (2026-12-03); açık maddeler için ROADMAP'e bak.
 > Branch: `phase-5-coaches`
 
 ## Sıra
