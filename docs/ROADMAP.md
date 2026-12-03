@@ -493,7 +493,7 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 | Faz 2 — Kort haritası | ✅ Tamamlandı (gerçek kort verisi ve Android harita anahtarı açık) |
 | Faz 3 — Eşleşme & mesaj | ✅ Tamamlandı (push bildirimleri ve admin şikâyet ekranı Faz 6'da) |
 | Faz 4 — Maç, Elo, skor kartı | ✅ Tamamlandı (push bildirimi ve itiraz admin ekranı Faz 6'da) |
-| Faz 5 — Hocalar | ⏳ Sıradaki |
+| Faz 5 — Hocalar | 🔄 Devam ediyor ([plan](plans/faz-5.md)) |
 | Faz 6 — Bildirim, moderasyon, MVP | ⬜ |
 | Faz 7 — Para kazanma | ⬜ |
 | Faz 8 — İkinci el | ⬜ |
@@ -548,3 +548,4 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 - **2026-12-02:** Skor kartı telefonun modundan bağımsız açık paletle çizilir (Kort ve Açık tema); paylaşan oyuncu üst satırda. Kutlama her maç için cihazda bir kez gösterilir.
 - **2026-12-02:** Faz 4 tamamlandı; migration'lar (`matches`, `match_results`) buluta uygulandı. Yeni iOS geliştirme build'i `7438bc7e` (view-shot, sharing, Lottie).
 - **2026-12-02:** Uygulamanın adı **Kortta** ("Kort" yerine). Bundle ID `com.emirgecgin.tennis`, slug `tennis` ve URL şeması `tennisapp` değişmedi (addan bilerek bağımsız). Ana ekrandaki ad yeni native build'de güncellenir.
+- **2026-12-03:** Faz 5 planı onaylandı ([plans/faz-5.md](plans/faz-5.md)). Hoca profilini rolü "hoca" olan açar; profil tamamlanınca listelenir, doğrulama rozeti admin onayıyla gelir (admin ekranı Faz 6'da, o zamana kadar SQL). Belgeler fotoğraf olarak gizli `coach-docs` bucket'ında, galeri herkese açık `coach-gallery`'de (yeni paket/build yok). Fiyat saatlik ders için TL aralığı (100–20.000). Hoca sohbeti `conversations.coach_id` ile; "Deneme dersi iste" sohbeti açıp sistem mesajı ekler. Yorum yalnızca hocanın da mesaj yazdığı sohbeti olan kullanıcıya, kişi başı tek, düzenlenebilir. Profil görüntülenmesi `coach_profile_views` ile kişi başı günde bir. `verification_docs` kolonu yerine belgeler bucket klasöründe.
