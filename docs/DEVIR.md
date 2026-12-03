@@ -18,10 +18,10 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 5 — Hoca profilleri ve ilanları, devam ediyor.** Plan onaylı: [plans/faz-5.md](plans/faz-5.md). Adım 1 (veritabanı), 2 (örnek veri) 3 (hoca profili formu) ve 4 (doğrulama ekranı) bitti; **sıradaki adım 5: Hocalar sekmesi** |
-| Git | Branch `phase-5-coaches`, adım 4 dahil GitHub'a yedek olarak pushlandı (2026-12-03; `main`'e birleştirilmedi), çalışma ağacı temiz. `main` = `origin/main` Faz 4'te; Faz 4 ve "Kortta" ad değişikliği `main`'de |
+| Aktif faz | **Faz 5 — Hoca profilleri ve ilanları, devam ediyor.** Plan onaylı: [plans/faz-5.md](plans/faz-5.md). Adım 1 (veritabanı), 2 (örnek veri), 3 (hoca profili formu), 4 (doğrulama ekranı) ve 5 (Hocalar sekmesi) bitti; **sıradaki adım 6: hoca detayı** |
+| Git | Branch `phase-5-coaches` (`main`'e birleştirilmedi). Adım 4'e kadarı GitHub'da yedekli; adım 5 commit'i yerelde, push Emir'e sorulacak. `main` = `origin/main` Faz 4'te; Faz 4 ve "Kortta" ad değişikliği `main`'de |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
-| Testler | `npm run check` → 228 test, tip, lint, format geçiyor; `npm run test:db` 269 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53); `npm run test:e2e` üç akış, 26 adım; `expo-doctor` 20/20 |
+| Testler | `npm run check` → 237 test, tip, lint, format geçiyor; `npm run test:db` 269 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53); `npm run test:e2e` üç akış, 26 adım; `expo-doctor` 20/20 |
 | Bulut | Faz 5 migration'ları (`coach_profiles`, `coach_social`) ve güncellenen `delete-account` **henüz buluta uygulanmadı/deploy edilmedi** (faz kapanışında; plan onayında var) |
 
 **Faz 5'te yapılanlar (adım 1–2):**
@@ -35,7 +35,9 @@
 
 **Adım 4'te yapılanlar:** `app/coach/verify.tsx` (durum kartı: isteğe bağlı / inceleniyor / doğrulandı / onaylanmadı + not; "Nasıl doğruluyoruz?" açıklaması ve profili düzenle bağlantısı; talep düğmesi yalnızca `none`/`rejected` iken), `requestCoachVerification()` (`src/api/coaches.ts`), profil kartında doğrulama durumu ve bağlantısı. **Karar:** sertifika zorunlu değil, doğrulama isteğe bağlı, **belge ve kimlik hiç toplanmaz** (KVKK); admin profildeki sertifika/kulüp bilgisine bakar, gerekirse kulübü arar. İlk sürümdeki belge yükleme (`coach-docs`) bulut öncesi kaldırıldı; migration yerinde düzenlendi (bulutta yoktu). Ekran ve kart açılışta hoca profilini sunucudan tazeler (`useCoachProfile(id, { fresh: true })`). Yerelde reddetme denemesi: `select public.review_coach_verification('<id>', false, 'not')`.
 
-**Sıradaki adımlar (plan sırası):** 5 Hocalar sekmesi (şu an `ComingSoon`; mevcut `CoachCard` bileşeni hazır) → 6 hoca detayı (`app/coach/[id].tsx`; `record_coach_view`, "Deneme dersi iste" = `start_coach_conversation(coach, true)`) → 7 yorum ekranı → 8 profil sekmesinde hoca paneli → 9 kapanış (buluta migration + `delete-account` deploy dahil).
+**Adım 5'te yapılanlar:** `app/(tabs)/coaches.tsx` (öne çıkanlar yatay şerit, altında "Tüm hocalar"; filtre varken şerit gizlenir, hepsi tek listede), `listCoaches(city)` (`src/api/coaches.ts`; hoca adı/fotoğrafı/şehri `profiles` gömülerek, `.eq('profile.city', city)`), `useCoaches`, `src/lib/coach-filters.ts` (filtre: ilçe, en fazla fiyat 750/1000/1500/2000, en az puan 4/4,5, yalnızca doğrulanmış; sıra: öne çıkan → doğrulanmış → yorum sayısıyla ağırlıklı puan (3 adet 3,5 puanlık sanal yorum) → yeni; `listed_until` geçmişse gizlenir), `components/coaches/coach-filter-sheet.tsx`, `coach-list-card.tsx` (kapak: galerinin ilki, yoksa profil fotoğrafı). Hoca kendi ilanını da listede görür; kayıt sonrası liste tazelenir. **Kartlara dokunma henüz bir şey yapmıyor** (detay ekranı adım 6'da bağlanacak).
+
+**Sıradaki adımlar (plan sırası):** 6 hoca detayı (`app/coach/[id].tsx`; `record_coach_view`, "Deneme dersi iste" = `start_coach_conversation(coach, true)`) → 7 yorum ekranı → 8 profil sekmesinde hoca paneli → 9 kapanış (buluta migration + `delete-account` deploy dahil).
 **Dikkat:** Sohbet listesi/ekranı şimdiye kadar yalnızca teklif sohbetlerini düşündü; hoca sohbetinde `match_request_id` boş, `coach_id` dolu. `trial_requested` sistem mesajı için `tr.json`'da metin ve sohbet ekranında gösterim eklenmeli (adım 6).
 
 **Yerel durum:** Docker'da yerel Supabase **yeni klasörden** açık (`npm run db:start`), seed'li. Simülatörde build `7438bc7e` kurulu; oturum `db reset`'ten önceki Zeynep oturumu olabilir: önce "Çıkış yap" (Tuzak 25). Metro açık değil; `preview_start metro-local` ile yeni klasörden başlat. Eski `~/Desktop/Tennis` kopyası Emir silene kadar durabilir: **orada çalışma** (Tuzak 31).
@@ -125,6 +127,7 @@
 30. **Kutlama bir kez gösterilir:** Bayrak cihazda (`AsyncStorage`, `celebrated:<maç id>`). Tekrar görmek için uygulamayı silip yeniden kur ya da başka bir kazanılmış maç aç.
 
 31. **Projeyi iCloud klasörüne koyma.** Proje eskiden Masaüstü'ndeydi; Masaüstü iCloud Drive ile eşitlendiği ve "Mac depolama alanını optimize et" açık olduğu için macOS ~47.000 dosyayı (çoğu `node_modules`, ayrıca `eas.json`, `.git` dosyaları) buluta taşıyıp yerine boş yer tutucu bıraktı; `tsc` ve testler dakikalarca takıldı. Belirti: işlem CPU kullanmadan bekler; kontrol: `find . -flags +dataless | wc -l` (0 olmalı). Proje 2026-12-03'te `~/Developer/Tennis` altına taşındı (iCloud dışı), `node_modules` `npm ci` ile yeniden kuruldu. Masaüstü'ndeki eski kopya (`~/Desktop/Tennis`) yerinde duruyor: terminalden Çöp Sepeti'ne taşıma iCloud yüzünden takıldı; Emir Finder'dan sürükleyip silecek. Eski kopyada çalışma; tek geçerli klasör `~/Developer/Tennis`.
+32. **`coach_profiles` → `profiles` gömme belirsiz:** `coach_profile_views` tablosu da iki tabloyu bağladığı için PostgREST `profiles(...)` gömmesini reddeder (PGRST201). Her zaman `profiles!coach_profiles_user_id_fkey(...)` yaz.
 
 ## 7. Kod haritası (kısa)
 

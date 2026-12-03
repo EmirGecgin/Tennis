@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
   getCoachProfile,
+  listCoaches,
   removeGalleryPhotos,
   requestCoachVerification,
   saveCoachProfile,
@@ -11,6 +12,17 @@ import type { PickedImage } from '@/lib/image';
 import type { CoachInput } from '@/lib/validation/coach';
 
 export const coachProfileKey = (userId: string) => ['coach-profile', userId] as const;
+export const coachesKey = (city: string) => ['coaches', city] as const;
+
+/** Hocalar listesi: 2 dakika taze sayılır, ekrana dönünce arkada tazelenir. */
+export function useCoaches(city: string | undefined) {
+  return useQuery({
+    queryKey: coachesKey(city ?? ''),
+    queryFn: () => listCoaches(city as string),
+    enabled: Boolean(city),
+    staleTime: 2 * 60 * 1000,
+  });
+}
 
 /**
  * Kullanıcının kendi hoca profili (`null`: henüz açılmadı). `fresh`: ekran her açıldığında
@@ -66,7 +78,11 @@ export function useSaveCoachProfile(userId: string) {
       await removeGalleryPhotos(dropped).catch(() => {});
       return saved;
     },
-    onSuccess: (coach) => queryClient.setQueryData(coachProfileKey(userId), coach),
+    onSuccess: (coach) => {
+      queryClient.setQueryData(coachProfileKey(userId), coach);
+      // Hoca kendi ilanını listede güncel görsün.
+      void queryClient.invalidateQueries({ queryKey: ['coaches'] });
+    },
   });
 }
 

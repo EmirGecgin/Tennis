@@ -4,7 +4,7 @@ import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import type { PickedImage } from '@/lib/image';
 import { getSupabase } from '@/lib/supabase';
 import type { CoachInput } from '@/lib/validation/coach';
-import type { CoachProfileRow } from '@/types/domain';
+import type { CoachListing, CoachProfileRow } from '@/types/domain';
 
 const GALLERY_BUCKET = 'coach-gallery';
 /** Galeri fotoğrafının uzun kenarı (Faz 5 karar 9); bucket sınırı 1 MB. */
@@ -39,6 +39,28 @@ const toColumns = (input: CoachInput, gallery: string[]) => ({
   gallery,
   is_listed: input.isListed,
 });
+
+/** Bir şehirde listelenen en fazla hoca; filtre ve sıra telefonda yapılır (Keşfet'teki gibi). */
+const COACH_LIMIT = 300;
+
+const LISTING_COLUMNS =
+  'user_id, headline, price_min, price_max, districts, gallery, verification_status, listed_until, is_featured_until, rating_avg, rating_count, created_at, profile:profiles!coach_profiles_user_id_fkey!inner(full_name, avatar_url, city)';
+
+/**
+ * Şehrin listelenen hocaları. Gizli, rolü artık hoca olmayan ya da aranızda engel bulunan
+ * hocalar RLS ile zaten gelmez.
+ */
+export async function listCoaches(city: string): Promise<CoachListing[]> {
+  const { data, error } = await getSupabase()
+    .from('coach_profiles')
+    .select(LISTING_COLUMNS)
+    .eq('is_listed', true)
+    .eq('profile.city', city)
+    .order('created_at', { ascending: false })
+    .limit(COACH_LIMIT);
+  if (error) throw error;
+  return data;
+}
 
 /** Kullanıcının kendi hoca profili; henüz açılmadıysa `null`. */
 export async function getCoachProfile(userId: string): Promise<CoachProfileRow | null> {

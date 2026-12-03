@@ -367,9 +367,9 @@ Ayrıntılı plan: [docs/plans/faz-4.md](plans/faz-4.md)
 > - **Skor girişi çipleri** ~42pt genişliğinde; gerçek cihazda dar gelirse 0–7 satırı kaydırılabilir yapılır.
 
 ### Faz 5 — Hoca profilleri ve ilanları
-- [ ] Hoca olma akışı: `coach_profiles` formu (başlık, açıklama, fiyat aralığı, semtler, müsaitlik, galeri)
-- [ ] Doğrulama talebi (belge/kimlik alınmaz; admin profildeki sertifika ve kulüp bilgisine bakar) → admin onayı → "Doğrulanmış" rozeti
-- [ ] Hocalar sekmesi: liste + filtreler (semt, fiyat, puan, doğrulanmış); öne çıkanlar üstte (alan şimdiden var, satın alma Faz 7'de)
+- [x] Hoca olma akışı: `coach_profiles` formu (başlık, açıklama, fiyat aralığı, semtler, müsaitlik, galeri)
+- [x] Doğrulama talebi (belge/kimlik alınmaz; admin profildeki sertifika ve kulüp bilgisine bakar) → admin onayı → "Doğrulanmış" rozeti
+- [x] Hocalar sekmesi: liste + filtreler (semt, fiyat, puan, doğrulanmış); öne çıkanlar üstte (alan şimdiden var, satın alma Faz 7'de)
 - [ ] Hoca detay: profil, galeri, yorumlar, "Mesaj gönder", "Deneme dersi iste"
 - [ ] Yorum ve puan (sadece hocayla mesajlaşmış kullanıcı yorum yapabilir; tek yorum)
 - [ ] Hoca paneli: profil görüntülenme ve gelen mesaj sayısı

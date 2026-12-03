@@ -11,7 +11,7 @@ Her adım ayrı commit(ler) olur.
 2. ✅ **Örnek veri.** Yerel `seed.sql`'e 3 ÖRNEK hoca (biri doğrulanmış, biri öne çıkan), birkaç yorum.
 3. ✅ **Hoca olma akışı.** Profil > "Hoca profilini oluştur/düzenle" formu: başlık, açıklama, fiyat, ilçeler, sertifikalar, galeri.
 4. ✅ **Doğrulama talebi.** Belgesiz talep (admin profildeki sertifika/kulüp bilgisine bakar), durum gösterimi.
-5. **Hocalar sekmesi.** Liste, filtreler (ilçe, fiyat, puan, doğrulanmış), öne çıkanlar üstte.
+5. ✅ **Hocalar sekmesi.** Liste, filtreler (ilçe, fiyat, puan, doğrulanmış), öne çıkanlar üstte.
 6. **Hoca detayı.** Profil, galeri, yorumlar, "Mesaj gönder", "Deneme dersi iste", ödeme notu, şikâyet.
 7. **Yorum ve puan.** Yazma, düzenleme, silme; kural kontrolü sunucuda.
 8. **Hoca paneli.** Son 30 günde profil görüntülenmesi ve yeni sohbet sayısı.

@@ -31,3 +31,20 @@ export type MatchType = Database['public']['Enums']['match_request_type'];
 
 export type CoachProfileRow = Database['public']['Tables']['coach_profiles']['Row'];
 export type CoachVerificationStatus = Database['public']['Enums']['coach_verification_status'];
+
+/** Hocalar listesindeki satır: ilan + hocanın adı, fotoğrafı ve şehri. */
+export type CoachListing = Pick<
+  CoachProfileRow,
+  | 'user_id'
+  | 'headline'
+  | 'price_min'
+  | 'price_max'
+  | 'districts'
+  | 'gallery'
+  | 'verification_status'
+  | 'listed_until'
+  | 'is_featured_until'
+  | 'rating_avg'
+  | 'rating_count'
+  | 'created_at'
+> & { profile: Pick<ProfileRow, 'full_name' | 'avatar_url' | 'city'> };

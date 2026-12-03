@@ -482,6 +482,41 @@
     },
     "sendRequest": "Teklif gönder"
   },
+  "coaches": {
+    "title": "Hocalar",
+    "summary": "{{city}} · {{count}} hoca",
+    "featured": "Öne çıkanlar",
+    "all": "Tüm hocalar",
+    "filters": "Filtreler",
+    "filtersA11y": "Filtreler, {{count}} seçili",
+    "filter": {
+      "price": "Ders ücreti",
+      "any": "Fark etmez",
+      "priceUpTo": "En fazla {{price}}",
+      "rating": "Puan",
+      "ratingAtLeast": "{{rating}} ve üstü",
+      "trust": "Güven",
+      "verifiedOnly": "Yalnızca doğrulanmış",
+      "district": "İlçe",
+      "clear": "Temizle",
+      "show": "{{count}} hocayı göster"
+    },
+    "error": {
+      "title": "Hocalar yüklenemedi",
+      "description": "Bağlantını kontrol edip tekrar dene."
+    },
+    "empty": {
+      "city": {
+        "title": "Bu şehirde henüz hoca yok",
+        "description": "{{city}} için hoca ilanı açıldığında burada göreceksin."
+      },
+      "filtered": {
+        "title": "Bu filtrelere uyan hoca yok",
+        "description": "Birkaç filtreyi kaldırıp tekrar bak.",
+        "action": "Filtreleri temizle"
+      }
+    }
+  },
   "player": {
     "commonTitle": "Ortak boş zamanınız",
     "notFound": {
