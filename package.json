@@ -18,7 +18,7 @@
     "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
     "db:types": "node scripts/gen-types.mjs",
     "test:db": "supabase test db",
-    "test:e2e": "node supabase/tests/e2e/account-flow.mjs && node supabase/tests/e2e/matchmaking-flow.mjs && node supabase/tests/e2e/match-result-flow.mjs && node supabase/tests/e2e/coach-flow.mjs && node supabase/tests/e2e/notification-flow.mjs",
+    "test:e2e": "node supabase/tests/e2e/account-flow.mjs && node supabase/tests/e2e/matchmaking-flow.mjs && node supabase/tests/e2e/match-result-flow.mjs && node supabase/tests/e2e/coach-flow.mjs && node supabase/tests/e2e/notification-flow.mjs && node supabase/tests/e2e/moderation-flow.mjs",
     "db:start": "supabase start -x studio,logflare,vector,imgproxy",
     "fonts": "node scripts/patch-fonts.mjs"
   },
