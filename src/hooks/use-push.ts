@@ -4,9 +4,17 @@ import { router } from 'expo-router';
 import * as React from 'react';
 import { AppState } from 'react-native';
 
-import { markNotificationRead, registerPushToken } from '@/api/push';
+import { markNotificationRead } from '@/api/notifications';
+import { registerPushToken } from '@/api/push';
 import { routeForNotification } from '@/lib/notification-routes';
-import { configureNotifications, getPushPermission, getPushToken, pushPlatform } from '@/lib/push';
+import {
+  configureNotifications,
+  getPushPermission,
+  getPushToken,
+  pushPlatform,
+  requestPushPermission,
+  type PushPermission,
+} from '@/lib/push';
 import type { NotificationKind } from '@/types/domain';
 
 /** İzin verilmişse bu telefonun adresini kaydeder (adres zamanla değişebilir). */
@@ -74,4 +82,29 @@ export function usePushNotifications(userId: string | null) {
       arrived.remove();
     };
   }, [userId, queryClient]);
+}
+
+/** Telefonun bildirim izni; uygulamaya dönünce (ör. telefon ayarlarından) yeniden okunur. */
+export function usePushPermission() {
+  const [permission, setPermission] = React.useState<PushPermission | null>(null);
+  const refresh = React.useCallback(() => {
+    void getPushPermission()
+      .then(setPermission)
+      .catch(() => setPermission('undetermined'));
+  }, []);
+  React.useEffect(() => {
+    refresh();
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') refresh();
+    });
+    return () => subscription.remove();
+  }, [refresh]);
+
+  const request = React.useCallback(async () => {
+    const result = await requestPushPermission().catch(() => 'denied' as const);
+    setPermission(result);
+    if (result === 'granted') await syncPushToken();
+  }, []);
+
+  return { permission, request };
 }

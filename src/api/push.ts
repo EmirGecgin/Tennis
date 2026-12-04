@@ -24,13 +24,3 @@ export async function forgetPushToken() {
     );
   await AsyncStorage.removeItem(STORED_TOKEN_KEY).catch(() => undefined);
 }
-
-/** Bildirime dokunulunca okundu işaretlenir. */
-export async function markNotificationRead(id: string) {
-  const { error } = await getSupabase()
-    .from('notifications')
-    .update({ read_at: new Date().toISOString() })
-    .eq('id', id)
-    .is('read_at', null);
-  if (error) throw error;
-}

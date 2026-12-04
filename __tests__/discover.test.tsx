@@ -22,6 +22,9 @@ jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn() } }
 jest.mock('@/hooks/use-session', () => ({ useUser: () => ({ id: 'me' }) }));
 jest.mock('@/hooks/use-players', () => ({ usePlayers: jest.fn() }));
 jest.mock('@/hooks/use-avatar-url', () => ({ useAvatarUrl: () => null }));
+jest.mock('@/hooks/use-notifications', () => ({
+  useUnreadNotificationCount: () => ({ data: 3 }),
+}));
 jest.mock('@/components/players/discover-filter-sheet', () => ({
   DiscoverFilterSheet: () => null,
 }));

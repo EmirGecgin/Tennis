@@ -18,10 +18,10 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) ve 2 (push gönderimi) bitti. Yeni iOS simülatör build'i `bd74a477` kuruldu ve denendi (2026-12-04): uygulama açılıyor, teklif sonrası izin kartı çıkıyor, "Şimdi değil" kapatıyor, bildirim satırı yazılıyor. Bildirime dokununca yönlendirme simülatörde denenmedi (sistem izin penceresini Emir onaylamalı; mantık birim testli). Sıradaki adım 3: bildirim merkezi ve tercihler |
+| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) ve 2 (push gönderimi) bitti. Yeni iOS simülatör build'i `bd74a477` kuruldu ve denendi (2026-12-04): uygulama açılıyor, teklif sonrası izin kartı çıkıyor, "Şimdi değil" kapatıyor, bildirim satırı yazılıyor. Bildirime dokununca yönlendirme simülatörde denenmedi (sistem izin penceresini Emir onaylamalı; mantık birim testli). Adım 3 (bildirim merkezi ve tercihler) bitti (2026-12-04). Sıradaki adım 4 |
 | Git | Faz 5 `main`'de (`main` = `origin/main`). Faz 6 branch'i `phase-6-mvp` açıldı, yalnızca plan commit'i var (pushlanmadı) |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
-| Testler | `npm run check` → 269 test, tip, lint, format geçiyor; `npm run test:db` 308 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39); `npm run test:e2e` beş akış (hesap, eşleşme, maç sonucu, hoca, bildirim), 37 adım; `expo-doctor` 20/20 |
+| Testler | `npm run check` → 284 test, tip, lint, format geçiyor; `npm run test:db` 308 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39); `npm run test:e2e` beş akış (hesap, eşleşme, maç sonucu, hoca, bildirim), 37 adım; `expo-doctor` 20/20 |
 | Bulut | Faz 5 dahil tüm migration'lar bulutta (2026-12-03, `coach_profiles` + `coach_social`, seed yok; `migration list --linked` yerel ile aynı). Güncellenen `delete-account` deploy edildi. Not: CLI ajan modunda bulut işleminde `--yes` ister, o da ancak Emir'in onayıyla verilir |
 
 **Faz 6A adım 1 (bildirim veritabanı):** `supabase/migrations/20261206090000_notifications.sql`:
@@ -51,6 +51,14 @@
   1. `npx supabase secrets set PUSH_DISPATCH_SECRET=<uzun rastgele değer>`
   2. Panel > Project Settings > Vault: `send_push_url` = `https://<ref>.supabase.co/functions/v1/send-push`, `send_push_secret` = aynı değer.
   3. `npx supabase functions deploy send-push`.
+
+**Faz 6A adım 3 (bildirim merkezi ve tercihler):**
+- `app/notifications.tsx`: son 50 bildirim, çekip tazele, "Tümünü okundu say"; dokununca okundu + ilgili ekran (`routeForNotification`).
+- Keşfet başlığında zil (`ui/IconButton`, okunmamış rozeti, 9 üstü "9+"); `notifications` tablosu realtime ile dinlenir, sayı hemen güncellenir.
+- `app/notification-settings.tsx` (Ayarlar > Bildirimler): izin kartı (kapalıysa sistem ayarlarına, sorulmadıysa izin iste) ve 4 kategori anahtarı (`ui/SwitchRow`, `set_notification_prefs` RPC; iyimser, hata olursa geri alınır).
+- `src/api/notifications.ts` (liste, sayı, okundu, tercihler; `markNotificationRead` push.ts'ten buraya taşındı), `src/hooks/use-notifications.ts`, `src/lib/notification-text.ts` (tür → başlık/gövde, liste zamanı), `components/notifications/notification-row.tsx`.
+- Simülatörde zil rozeti, liste, satıra dokununca sohbet açılması ve okundu, tercih kaydı (`profile_private.notify_matches`) denendi.
+- **Dikkat:** bu denemede simülatörün bildirim izni "izin verildi" oldu (büyük olasılıkla bir sistem izin penceresine dokunuşla). Sıfırlamak için uygulamayı simülatörden silip yeniden kur ya da Ayarlar > Bildirimler > Kortta'dan kapat.
 
 **Faz 5'te yapılanlar (adım 1–2):**
 - `supabase/migrations/20261205090000_coach_profiles.sql`: `coach_profiles` (yalnızca `role = 'coach'` açar; kolon yetkisiyle doğrulama/puan/öne çıkarma/abonelik alanları istemciye kapalı; ilçeler hocanın şehrinden, tetikleyici sıralar ve tekrarı atar), `coach-gallery` bucket'ı (herkese açık; doğrulama belgesi bucket'ı yok), `request_coach_verification()`, `review_coach_verification(coach, approve, note)` (admin ya da oturumsuz SQL konsolu; admin ekranı Faz 6'da), `coach_profile_views` + `record_coach_view()`.

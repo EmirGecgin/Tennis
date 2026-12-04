@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { Bell } from 'lucide-react-native';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
@@ -10,7 +11,8 @@ import {
 import { PlayerRow } from '@/components/players/player-row';
 import { TonightStrip } from '@/components/players/tonight-strip';
 import { Screen } from '@/components/system/screen';
-import { EmptyState, FilterButton, Skeleton, Text } from '@/components/ui';
+import { EmptyState, FilterButton, IconButton, Skeleton, Text } from '@/components/ui';
+import { useUnreadNotificationCount } from '@/hooks/use-notifications';
 import { usePlayers } from '@/hooks/use-players';
 import { useProfile } from '@/hooks/use-profile';
 import { useUser } from '@/hooks/use-session';
@@ -31,6 +33,7 @@ export default function DiscoverScreen() {
   const playersQuery = usePlayers(me?.city, user?.id);
   const [filters, setFilters] = React.useState<DiscoverFilters>(EMPTY_DISCOVER_FILTERS);
   const sheetRef = React.useRef<DiscoverFilterSheetHandle>(null);
+  const unread = useUnreadNotificationCount(Boolean(user)).data ?? 0;
 
   const players = React.useMemo(() => playersQuery.data ?? [], [playersQuery.data]);
   // Oyun türü ortak olanlar: filtre sayıları ve ilçe listesi bunlardan hesaplanır.
@@ -61,12 +64,21 @@ export default function DiscoverScreen() {
           </Text>
         ) : null}
       </View>
-      <FilterButton
-        count={activeFilters}
-        label={t('discover.filters')}
-        activeLabel={t('discover.filtersA11y', { count: activeFilters })}
-        onPress={() => sheetRef.current?.present()}
-      />
+      <View className="flex-row gap-2">
+        <IconButton
+          icon={Bell}
+          count={unread}
+          label={t('notifications.bellA11y')}
+          activeLabel={t('notifications.bellUnreadA11y', { count: unread })}
+          onPress={() => router.push('/notifications')}
+        />
+        <FilterButton
+          count={activeFilters}
+          label={t('discover.filters')}
+          activeLabel={t('discover.filtersA11y', { count: activeFilters })}
+          onPress={() => sheetRef.current?.present()}
+        />
+      </View>
     </View>
   );
 

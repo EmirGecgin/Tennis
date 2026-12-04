@@ -28,6 +28,15 @@ export default function SettingsScreen() {
       </View>
 
       <View>
+        <Text variant="label">{t('settings.notifications')}</Text>
+        <ListItem
+          title={t('settings.notifications')}
+          onPress={() => router.push('/notification-settings')}
+          divider={false}
+        />
+      </View>
+
+      <View>
         <Text variant="label">{t('settings.privacy')}</Text>
         <ListItem
           title={t('settings.blocked')}

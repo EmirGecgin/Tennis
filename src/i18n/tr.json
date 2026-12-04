@@ -322,7 +322,8 @@
     "deleteError": "Hesap silinemedi. Tekrar dene.",
     "developer": "Geliştirici",
     "blocked": "Engellenenler",
-    "privacy": "Gizlilik ve güvenlik"
+    "privacy": "Gizlilik ve güvenlik",
+    "notifications": "Bildirimler"
   },
   "legal": {
     "privacy": "Gizlilik politikası",
@@ -1102,6 +1103,102 @@
       },
       "allow": "Haber ver",
       "later": "Şimdi değil"
+    }
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "bellA11y": "Bildirimler",
+    "bellUnreadA11y": "Bildirimler, {{count}} okunmamış",
+    "markAllRead": "Tümünü okundu say",
+    "unreadA11y": "Okunmadı",
+    "empty": {
+      "title": "Henüz bildirim yok",
+      "description": "Teklif, mesaj ve maç haberlerin burada toplanır."
+    },
+    "error": {
+      "title": "Bildirimler yüklenemedi",
+      "description": "Bağlantını kontrol edip tekrar dene."
+    },
+    "someone": "Bir oyuncu",
+    "justNow": "Şimdi",
+    "minutesAgo": "{{count}} dk",
+    "requestReceived": {
+      "title": {
+        "singles": "Tekler maçı teklifi",
+        "doubles_fourth": "Çiftlere 4. kişi aranıyor",
+        "practice": "Antrenman teklifi",
+        "other": "Maç teklifi"
+      },
+      "body": "{{name}} sana teklif gönderdi. Saatlerden birini seç ya da geri çevir."
+    },
+    "requestAccepted": {
+      "title": "Teklifin kabul edildi",
+      "body": "{{name}} kabul etti. Sohbet açıldı.",
+      "bodyWithTime": "{{name}} kabul etti: {{when}}. Sohbet açıldı."
+    },
+    "message": {
+      "photo": "Fotoğraf gönderdi.",
+      "fallback": "Yeni mesaj"
+    },
+    "resultPending": {
+      "title": "Skor onayını bekliyor",
+      "body": "{{name}} maç sonucunu girdi. Onayla ya da itiraz et.",
+      "noShowTitle": "Gelmediğin bildirildi",
+      "noShowBody": "{{name}} maça gelmediğini bildirdi. Onayla ya da itiraz et."
+    },
+    "resultDisputed": {
+      "title": "Sonuca itiraz edildi",
+      "body": "{{name}} girdiğin sonuca itiraz etti. Ekibimiz inceleyecek."
+    },
+    "matchReminder": {
+      "title": "Maçın {{when}}",
+      "titleFallback": "Maçın 2 saat sonra",
+      "body": "Rakibin {{name}}",
+      "bodyWithCourt": "Rakibin {{name}} · {{court}}"
+    },
+    "coachConversation": {
+      "title": "Deneme dersi isteği",
+      "body": "{{name}} senden deneme dersi istiyor. Sohbetten yanıt ver."
+    },
+    "coachVerification": {
+      "verifiedTitle": "Hoca profilin doğrulandı",
+      "verifiedBody": "İlanında artık doğrulanmış rozeti görünüyor.",
+      "rejectedTitle": "Doğrulama onaylanmadı",
+      "rejectedBody": "Nedenini hoca profilinin doğrulama bölümünde görebilirsin."
+    },
+    "prefs": {
+      "title": "Bildirimler",
+      "intro": "Hangi durumlarda telefonuna bildirim gelsin? Kapattıkların da Bildirimler listesinde görünmeye devam eder.",
+      "requests": {
+        "title": "Teklifler",
+        "description": "Sana teklif gelince ve teklifin kabul edilince"
+      },
+      "messages": {
+        "title": "Mesajlar",
+        "description": "Sohbetlerde yeni mesaj gelince"
+      },
+      "matches": {
+        "title": "Maçlar",
+        "description": "Maçtan 2 saat önce, skor onayı ve itirazlarda"
+      },
+      "coach": {
+        "title": "Hocalık",
+        "description": "Deneme dersi isteği ve doğrulama sonucu"
+      },
+      "saveError": "Kaydedilemedi. Tekrar dene.",
+      "loadError": "Tercihler yüklenemedi.",
+      "permission": {
+        "off": {
+          "title": "Telefonun bildirimlere kapalı",
+          "description": "Bu ayarlar ancak telefonun Kortta'ya izin verince işe yarar.",
+          "action": "Telefon ayarlarını aç"
+        },
+        "ask": {
+          "title": "Bildirimler henüz açık değil",
+          "description": "İzin verirsen aşağıda seçtiklerin telefonuna gelir.",
+          "action": "Bildirimleri aç"
+        }
+      }
     }
   }
 }
