@@ -4,7 +4,7 @@
 > ROADMAP "ne yapacağız ve hangi kurallarla" sorusunun cevabı; bu dosya "şu an neredeyiz ve neye dikkat etmeli" sorusunun cevabı.
 > **Bu dosya her fazın sonunda ve her uzun oturumun sonunda güncellenir** (ROADMAP Bölüm 9, kural 11).
 
-**Son güncelleme:** 2026-12-05, Faz 6A adım 8 (cilalama) bitti; sıradaki adım 9 (kapanış).
+**Son güncelleme:** 2026-12-05, Faz 6A adım 9 (kapanış) yerel kısmı bitti; bulut adımları bekliyor.
 
 ## 1. Kullanıcı ve çalışma biçimi
 
@@ -18,11 +18,11 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) ve 2 (push gönderimi) bitti. Yeni iOS simülatör build'i `bd74a477` kuruldu ve denendi (2026-12-04): uygulama açılıyor, teklif sonrası izin kartı çıkıyor, "Şimdi değil" kapatıyor, bildirim satırı yazılıyor. Bildirime dokununca yönlendirme simülatörde denenmedi (sistem izin penceresini Emir onaylamalı; mantık birim testli). Adım 3 (bildirim merkezi ve tercihler), 4 (moderasyon veritabanı) 5 (admin ekranları) 6 (askıdaki kullanıcı) ve 7 (davet, zorunlu güncelleme; geri bildirim 6'da) bitti (2026-12-04). Adım 8 (cilalama: çevrimdışı şeridi, yükleme hatası durumları, kontrast) bitti (2026-12-05), yeni build `b0fcc32b` kuruldu. Sıradaki adım 9: kapanış (bulut adımları Emir'in onayıyla) |
-| Git | Faz 5 `main`'de (`main` = `origin/main`). Faz 6 branch'i `phase-6-mvp`: plan + 6A adım 1–8 commit'leri (pushlanmadı) |
+| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) ve 2 (push gönderimi) bitti. Yeni iOS simülatör build'i `bd74a477` kuruldu ve denendi (2026-12-04): uygulama açılıyor, teklif sonrası izin kartı çıkıyor, "Şimdi değil" kapatıyor, bildirim satırı yazılıyor. Bildirime dokununca yönlendirme simülatörde denenmedi (sistem izin penceresini Emir onaylamalı; mantık birim testli). Adım 3 (bildirim merkezi ve tercihler), 4 (moderasyon veritabanı) 5 (admin ekranları) 6 (askıdaki kullanıcı) ve 7 (davet, zorunlu güncelleme; geri bildirim 6'da) bitti (2026-12-04). Adım 8 (cilalama: çevrimdışı şeridi, yükleme hatası durumları, kontrast) bitti (2026-12-05), yeni build `b0fcc32b` kuruldu. Adım 9 (kapanış): yerel testler (moderasyon e2e akışı eklendi) ve simülatörde açık/karanlık tur bitti; **bekleyen: buluta 2 migration + `send-push`** (Emir'in açık onayı ve push sırrı gerekli, aşağıdaki 'Bulut için' maddeleri), sonra `main`'e birleştirme (sor) |
+| Git | Faz 5 `main`'de (`main` = `origin/main`). Faz 6 branch'i `phase-6-mvp`: plan + 6A adım 1–9 commit'leri ve ad değişikliği (pushlanmadı) |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
-| Testler | `npm run check` → 320 test, tip, lint, format geçiyor; `npm run test:db` 384 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39, moderation 76); `npm run test:e2e` beş akış (hesap, eşleşme, maç sonucu, hoca, bildirim), 37 adım; `expo-doctor` 20/20 |
-| Bulut | Faz 5 dahil tüm migration'lar bulutta (2026-12-03, `coach_profiles` + `coach_social`, seed yok; `migration list --linked` yerel ile aynı). Güncellenen `delete-account` deploy edildi. Not: CLI ajan modunda bulut işleminde `--yes` ister, o da ancak Emir'in onayıyla verilir |
+| Testler | `npm run check` → 320 test, tip, lint, format geçiyor; `npm run test:db` 384 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39, moderation 76); `npm run test:e2e` altı akış (hesap, eşleşme, maç sonucu, hoca, bildirim, moderasyon), 42 adım; `expo-doctor` 20/20 |
+| Bulut | **Faz 6 migration'ları (`…06090000_notifications`, `…07090000_moderation`) ve `send-push` henüz bulutta değil** (`db push --remote --dry-run` yalnızca bu ikisini gösteriyor; uygulama 2026-12-05'te otomatik modda izin reddiyle durdu, Emir onaylayacak). Faz 5 dahil önceki tüm migration'lar bulutta (2026-12-03, `coach_profiles` + `coach_social`, seed yok; `migration list --linked` yerel ile aynı). Güncellenen `delete-account` deploy edildi. Not: CLI ajan modunda bulut işleminde `--yes` ister, o da ancak Emir'in onayıyla verilir |
 
 **Faz 6A adım 1 (bildirim veritabanı):** `supabase/migrations/20261206090000_notifications.sql`:
 - **Push adresleri:** `push_tokens` tablosu (çok telefon; istemci okumaz, `register_push_token` / `unregister_push_token` ile yazar). Eski `profile_private.expo_push_token` kaldırıldı.
@@ -102,6 +102,12 @@
 - Testler: `__tests__/invite-update.test.tsx` ve `use-profile.test.tsx` içindeki davet kodu senaryoları.
 - Simülatörde şunlar denendi: kart ve paylaşım; en düşük sürüm yerelde `9.0.0` yapılınca güncelleme ekranı, geri alınınca normal açılış. Geçici bir kullanıcıyla onboarding de denendi: olmayan kod uyarı verip ekranda tutuyor, Zeynep'in koduyla `invited_by` yazıldı. Ardından kullanıcı silindi, `app_config` geri alındı.
 - **Bilinen:** `__tests__/use-profile.test.tsx` tek başına çalıştırılınca jest kapanmıyor (önceden de böyleydi); `npm test` içinde sorun çıkarmıyor.
+
+**Faz 6A adım 9 (kapanış):**
+- `supabase/tests/e2e/moderation-flow.mjs` (`test:e2e`'ye eklendi): istemci kendini admin yapamaz, admin olmayan admin RPC'si çağıramaz; itiraz → admin `void` → maç iptal, Elo değişmez; şikâyet edilen mesajı admin kaldırır, `admin_reports('actioned')`'da kopyası kalır; askıdaki kişi mesaj/teklif yazamaz (`42501`, ipucu `suspended`), profili gizli, `my_suspension` nedeni verir, geri bildirim yazabilir; askı kalkınca yazabilir. Admin rolünü test yalnızca yerelde servis anahtarıyla verir.
+- Simülatörde açık ve karanlık modda Keşfet, Hocalar, Maçlar, Profil bakıldı; sorun yok.
+- **Uygulama adı Tenisle** (2026-12-05, ROADMAP karar günlüğü): `app-identity.json`; metinlerde `{{appName}}`. Ana ekrandaki ad bir sonraki native build'de değişir.
+- **Dağınık klasörler:** `app/dev 2` ve `supabase/functions/delete-account 2` boş, git dışı (iCloud/Finder kalıntısı, Tuzak 31). `functions deploy` adsız çalıştırılırsa sorun çıkarabilir: fonksiyonları **adıyla** deploy et. Emir onaylarsa silinebilir.
 
 **Faz 6A adım 8 (cilalama):**
 - **Çevrimdışı şeridi (karar 10):** `@react-native-community/netinfo` eklendi (native → yeni build `b0fcc32b`). `src/lib/network.ts` NetInfo'yu TanStack Query `onlineManager`'a bağlar (`AppProviders`); bağlantı yokken sorgular bekler, gelince devam eder. `isInternetReachable` ilk anda `null` gelir: yalnızca açıkça `false` ise çevrimdışı sayılır. `components/system/offline-banner.tsx` güvenli alanın hemen altında koyu hap (dokunuşu engellemez), `useOnline()` `onlineManager`'dan okur. Jest'te paketin resmî taklidi (`jest.setup.ts`).
