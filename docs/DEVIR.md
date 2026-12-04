@@ -18,7 +18,7 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) ve 2 (push gönderimi, kod) bitti. **Yeni iOS simülatör build'i bekliyor** (`expo-notifications` eklendi; eski build yeni JS ile açılmaz, Tuzak 33). Sıradaki adım 3: bildirim merkezi ve tercihler |
+| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) ve 2 (push gönderimi) bitti. Yeni iOS simülatör build'i `bd74a477` kuruldu ve denendi (2026-12-04): uygulama açılıyor, teklif sonrası izin kartı çıkıyor, "Şimdi değil" kapatıyor, bildirim satırı yazılıyor. Bildirime dokununca yönlendirme simülatörde denenmedi (sistem izin penceresini Emir onaylamalı; mantık birim testli). Sıradaki adım 3: bildirim merkezi ve tercihler |
 | Git | Faz 5 `main`'de (`main` = `origin/main`). Faz 6 branch'i `phase-6-mvp` açıldı, yalnızca plan commit'i var (pushlanmadı) |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
 | Testler | `npm run check` → 269 test, tip, lint, format geçiyor; `npm run test:db` 308 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39); `npm run test:e2e` beş akış (hesap, eşleşme, maç sonucu, hoca, bildirim), 37 adım; `expo-doctor` 20/20 |
@@ -76,7 +76,7 @@
 **Kalan:** yok.
 **Not:** Hoca sohbetinde `match_request_id` boş, `coach_id` dolu; sohbet ekranı ikisini de gösterir (adım 6).
 
-**Yerel durum:** Docker'da yerel Supabase **yeni klasörden** açık (`npm run db:start`), seed'li. Simülatörde build `7438bc7e` kurulu; oturum `db reset`'ten önceki Zeynep oturumu olabilir: önce "Çıkış yap" (Tuzak 25). Metro açık değil; `preview_start metro-local` ile yeni klasörden başlat. Eski `~/Desktop/Tennis` kopyası Emir silene kadar durabilir: **orada çalışma** (Tuzak 31).
+**Yerel durum:** Docker'da yerel Supabase **yeni klasörden** açık (`npm run db:start`), seed'li. Simülatörde build `bd74a477` kurulu, yerelde Zeynep oturumu açık (bildirim izni henüz sorulmadı, "Şimdi değil" denildi: 14 gün kart çıkmaz; sıfırlamak için uygulamayı silip yeniden kur). Metro açık değil; `preview_start metro-local` ile yeni klasörden başlat. Eski `~/Desktop/Tennis` kopyası Emir silene kadar durabilir: **orada çalışma** (Tuzak 31).
 
 ## 3. Açık maddeler (Faz 1–3'ten taşındı, hiçbiri şimdi bloklamıyor)
 
@@ -106,7 +106,7 @@
 - **Expo/EAS:** kullanıcı `thegecgin`, proje `@thegecgin/tennis` (id `app.config.ts` içinde). Bundle ID `com.emirgecgin.tennis`, scheme `tennisapp`.
 - **Supabase (bulut):** proje `tennis`, ref `viwuflgjwkjtoiggmdpk`, Frankfurt, ücretsiz plan. `kararsizim` projesi alakasız, dokunma. Bulutta şu an 1 gerçek kullanıcı (Emir'in Google hesabı), 1 profil, 130 ilçe, 0 kort, 0 teklif/sohbet/maç; `court-photos` (herkese açık) ve `message-images` (gizli) bucket'ları var; `expire-match-requests` (dakika 7) ve `process-matches` (dakika 17) zamanlanmış görevleri saatte bir çalışıyor. Güvenlik danışmanı iki tür uyarı veriyor, ikisi de bilinçli: 16 `security definer` fonksiyon giriş yapan kullanıcıya açık (`is_admin`, `is_blocked_with`, `is_conversation_member`, `conversation_has_block`, `my_blocked_users`, `respond_to_match_request`, Faz 4'te `submit_match_result`, `respond_to_match_result`, `report_no_show`, `cancel_match`, `player_match_stats`, `player_recent_matches` vb.; hepsi yalnızca çağıranın kendi ilişkisini söyler ya da bilerek açık bir işlemdir; iç fonksiyonlar (`confirm_match_result`, `adjust_trust`, `process_matches`…) istemciye kapalı; Faz 4 kapanışında gözden geçirildi) ve sızmış parola koruması kapalı (uygulamada parola yok). Supabase CLI girişli.
 - **Google OAuth:** Emir Google Cloud'da Web istemcisi açtı; bulut panelinde Google sağlayıcısı açık, `tennisapp://auth/callback` izinli adreslerde. Yerel anahtarlar `supabase/.env` içinde (git'e girmez; yoksa `npm run db:start` hata verir).
-- **EAS build'leri (iOS simülatör):** güncel `7438bc7e-bb54-47c0-8920-abee9bff029a` (Faz 4: react-native-view-shot, expo-sharing, lottie-react-native eklendi; öncesi `78dd8e3c…` Faz 2, `ffde75f2…`). Yeni native paket eklenince yeni build şart: `npx eas-cli build --profile development --platform ios`, sonra `npx eas-cli build:run --platform ios --id <id>`. Yerel build yok (Xcode 16.4, SDK 58 için 26.4+ gerekir).
+- **EAS build'leri (iOS simülatör):** güncel `bd74a477-ad1d-4497-9084-a7e364ea84f2` (Faz 6A: expo-notifications, expo-device); öncesi `7438bc7e…` (Faz 4: react-native-view-shot, expo-sharing, lottie-react-native; `78dd8e3c…` Faz 2, `ffde75f2…`). Yeni native paket eklenince yeni build şart: `npx eas-cli build --profile development --platform ios`, sonra `npx eas-cli build:run --platform ios --id <id>`. Yerel build yok (Xcode 16.4, SDK 58 için 26.4+ gerekir).
 - **Simülatör:** iPhone 16 Pro, UDID `3831642C-1F6B-4C39-B1E8-5F31512DDF0C`, iOS 18.6, dokunma alanı 402×874 nokta. Uygulama dosyası simülatörde kurulu.
 - **Docker Desktop** kurulu (yerel Supabase için açık olmalı).
 
@@ -116,7 +116,7 @@
 |---|---|
 | Tüm kontroller | `npm run check` |
 | Yerel Supabase'i başlat | `npm run db:start` (Docker açıkken; studio/logflare/vector/imgproxy kapalı) |
-| Uygulamayı **yerel** Supabase'e bağlı başlat | `npm run start:local` (`.env`'i okumaz, `EXPO_NO_DOTENV`) |
+| Uygulamayı **yerel** Supabase'e bağlı başlat | `npm run start:local` (yerel adresi geçici `.env.development.local`'a yazar, Metro kapanınca siler) |
 | Uygulamayı **bulut**'a bağlı başlat | `npm start` (`.env`'i kullanır) |
 | Veritabanı testleri (pgTAP) | `npm run test:db` |
 | Hesap akışı uçtan uca | `npm run test:e2e` |
@@ -130,7 +130,7 @@
 
 ## 6. Tuzaklar (bunları yaşadık)
 
-1. **Hangi Supabase'e bağlı olduğuna emin ol.** `.env` bulut adresini taşır; Expo, ortamdaki değişkenin önüne `.env`'i geçirebiliyordu ve uygulama yerel yerine buluta bağlanıyordu. `start:local` bu yüzden `EXPO_NO_DOTENV=1` kullanır. Şüphede paketi indirip adresi ara: `curl "http://localhost:8081/node_modules/expo-router/entry.bundle?platform=ios&dev=true&lazy=true"`.
+1. **Hangi Supabase'e bağlı olduğuna emin ol.** `.env` bulut adresini taşır. Expo (SDK 58) geliştirme modunda `.env*` dosyalarını pakete ayrı modül olarak gömer ve ortam değişkenlerinin **üstüne** yazar (`expo/virtual/env`); `EXPO_NO_DOTENV` bunu kapatmaz. `start:local` bu yüzden yerel adresi en son okunan `.env.development.local`'a yazar (git dışı, işaret satırlı) ve Metro kapanınca siler; Metro zorla öldürülürse dosya kalabilir, o zaman elle sil. Şüphede paketi indirip adresi ara: `curl "http://localhost:8081/node_modules/expo-router/entry.bundle?platform=ios&dev=true&minify=false" | grep -n '127.0.0.1:54321\|supabase.co'`. Ayarlar > Geliştirici "Sunucu bağlantısı" iki ortamda da "Bağlandı" der; ayırt etmez.
 2. **Kodla giriş yalnızca yerelde çalışır.** Kodlar <http://127.0.0.1:54324> (Mailpit) kutusunda; API: `/api/v1/search?query=to:<eposta>` ve `/api/v1/message/<id>`. Yerelde ilk e-posta, şablon geç yüklendiği için bağlantı içerebilir; tekrar iste. Google girişi iki ortamda da çalışır (şifreyi Emir girer).
 3. **`supabase config push` kullanma:** yerel auth ayarları (örn. saatte 100 e-posta, şablonlar) buluta yazılır. Bulut auth ayarı panelden yapılır.
 4. **Kolon bazlı yetki:** `profiles` için `elo`, `trust_score`, `is_supporter`, `invite_code`, `invited_by`, `expo_push_token`, `last_active_at` istemciden yazılamaz; `admin` rolü tetikleyiciyle engelli. Yeni tabloda aynı disiplin: RLS + her policy'nin yanına yorum + pgTAP testi.
@@ -167,6 +167,7 @@
 33. **Yeni native paket eklenince eski build açılmaz:** `expo-notifications` JS'te içe aktarıldığı için `7438bc7e` build'i yeni kodla Metro'ya bağlanınca "native module not found" verir. Yeni development build kurulana kadar simülatörde deneme yapılamaz.
 34. **Yığın yeniden başlayınca ilk `test:e2e` Realtime'da takılabilir:** `supabase stop/start` ya da yeni migration sonrası ilk koşuda `matchmaking-flow` "Realtime olayı gelmedi" diyebilir; ikinci koşu geçer. Kalıcı hata değil.
 35. **Yeni Edge Function yerelde görünmüyorsa** (`Function not found`): `npx supabase stop` + `npm run db:start` (edge runtime yeni klasörü ancak yeniden başlayınca okur; `supabase/functions/.env` de o zaman yüklenir).
+36. **Yerelde giriş e-postası sınırı:** Kodu Mailpit'ten bekleyemiyorsan `auth.admin.generateLink({ type: 'magiclink', email })` ile `email_otp` üret, `tennisapp://verify?email=<eposta>` aç, kodu yaz. Yalnızca yerel yönetici anahtarıyla.
 
 ## 7. Kod haritası (kısa)
 
