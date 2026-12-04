@@ -1,7 +1,12 @@
-import { focusManager, QueryClient } from '@tanstack/react-query';
+import { focusManager, MutationCache, QueryClient } from '@tanstack/react-query';
 import { AppState, Platform } from 'react-native';
 
-export const queryClient = new QueryClient({
+export const queryClient: QueryClient = new QueryClient({
+  // Uygulama açıkken askıya alınan kişinin yazması reddedilir; profil yeniden okununca askı
+  // ekranına geçer. Hata türleri ekranlarda sarmalandığı için her yazma hatasında bakılır.
+  mutationCache: new MutationCache({
+    onError: () => void queryClient.invalidateQueries({ queryKey: ['profile'], exact: false }),
+  }),
   defaultOptions: {
     queries: { staleTime: 30_000, retry: 2 },
   },

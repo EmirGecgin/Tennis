@@ -2,6 +2,8 @@ import type { TFunction } from 'i18next';
 
 import { describeTime, istanbulDate } from '@/lib/time-slots';
 
+export { isPermanentSuspension, isSuspended } from '@/lib/suspension';
+
 export const SUSPENSION_CHOICES = ['1d', '7d', '30d', 'permanent'] as const;
 export type SuspensionChoice = (typeof SUSPENSION_CHOICES)[number];
 
@@ -22,15 +24,6 @@ export function suspensionEnd(choice: SuspensionChoice, now: Date = new Date()):
     return end.toISOString();
   }
   return new Date(now.getTime() + DAYS[choice] * DAY_MS).toISOString();
-}
-
-/** Askı 50 yıldan uzunsa "kalıcı" gösterilir. */
-export function isPermanentSuspension(until: string, now: Date = new Date()): boolean {
-  return Date.parse(until) - now.getTime() > 50 * 365 * DAY_MS;
-}
-
-export function isSuspended(until: string | null, now: Date = new Date()): boolean {
-  return Boolean(until && Date.parse(until) > now.getTime());
 }
 
 /** "12 Ara 2026, 18:00" (İstanbul saati). */

@@ -325,7 +325,8 @@
     "privacy": "Gizlilik ve güvenlik",
     "notifications": "Bildirimler",
     "admin": "Yönetim",
-    "adminPanel": "Yönetim paneli"
+    "adminPanel": "Yönetim paneli",
+    "feedback": "Geri bildirim gönder"
   },
   "legal": {
     "privacy": "Gizlilik politikası",
@@ -1374,6 +1375,32 @@
         "android": "Android",
         "web": "Web"
       }
+    }
+  },
+  "suspended": {
+    "title": "Hesabın askıya alındı",
+    "until": "{{when}} tarihine kadar uygulamayı kullanamazsın.",
+    "permanent": "Hesabın süresiz olarak askıda.",
+    "reason": "Neden",
+    "body": "Bu sürede profilin başkalarına görünmez; teklif, mesaj ve yorum gönderemezsin. Bir yanlışlık olduğunu düşünüyorsan bize yaz.",
+    "contact": "Bize yaz",
+    "signOut": "Çıkış yap"
+  },
+  "feedback": {
+    "title": "Geri bildirim",
+    "intro": "Hata, öneri ya da itiraz: ne olursa yaz. Ekibimiz okur; gerekirse sana döner.",
+    "label": "Mesajın",
+    "placeholder": "Ne oldu, ne bekliyordun?",
+    "send": "Gönder",
+    "errors": {
+      "tooShort": "En az 5 karakter yaz.",
+      "rateLimited": "Bugün için yeterince mesaj gönderdin. Yarın tekrar dene.",
+      "unknown": "Gönderilemedi. Tekrar dene."
+    },
+    "done": {
+      "title": "Teşekkürler",
+      "description": "Mesajın bize ulaştı.",
+      "action": "Tamam"
     }
   }
 }

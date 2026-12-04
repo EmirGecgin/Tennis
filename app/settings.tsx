@@ -47,6 +47,15 @@ export default function SettingsScreen() {
         />
       </View>
 
+      <View>
+        <Text variant="label">{t('feedback.title')}</Text>
+        <ListItem
+          title={t('settings.feedback')}
+          onPress={() => router.push('/feedback')}
+          divider={false}
+        />
+      </View>
+
       {profile.data?.role === 'admin' ? (
         <View>
           <Text variant="label">{t('settings.admin')}</Text>

@@ -6,7 +6,13 @@ import { entryState } from '@/lib/entry-state';
 import { codeSchema, emailSchema } from '@/lib/validation/auth';
 
 describe('giriş durumu', () => {
-  const base = { sessionReady: true, signedIn: true, profile: undefined, profileFailed: false };
+  const base = {
+    sessionReady: true,
+    signedIn: true,
+    profile: undefined,
+    profileFailed: false,
+    now: new Date('2026-12-04T12:00:00Z'),
+  };
 
   it.each([
     [{ sessionReady: false }, 'loading'],
@@ -17,6 +23,10 @@ describe('giriş durumu', () => {
     [{ profileFailed: true }, 'error'],
     // Eldeki profil, arka plandaki yenileme hatasından etkilenmez.
     [{ profile: {}, profileFailed: true }, 'member'],
+    // Askı yalnızca bitiş gelecekteyse geçerli.
+    [{ profile: { suspended_until: '2026-12-05T00:00:00Z' } }, 'suspended'],
+    [{ profile: { suspended_until: '2026-12-03T00:00:00Z' } }, 'member'],
+    [{ profile: { suspended_until: null } }, 'member'],
   ])('%j → %s', (change, expected) => {
     expect(entryState({ ...base, ...change })).toBe(expected);
   });

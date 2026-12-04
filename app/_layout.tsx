@@ -13,6 +13,7 @@ import { useProfile } from '@/hooks/use-profile';
 import { useNotificationsRealtime } from '@/hooks/use-notifications';
 import { usePushNotifications } from '@/hooks/use-push';
 import { useSession } from '@/hooks/use-session';
+import { useSuspensionExpiry } from '@/hooks/use-suspension-expiry';
 import { useTouchLastActive } from '@/hooks/use-touch-last-active';
 import '@/lib/i18n';
 import { entryState } from '@/lib/entry-state';
@@ -37,6 +38,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
     profileFailed: profile.isError,
   });
 
+  useSuspensionExpiry(profile.data?.suspended_until, profile.refetch);
   useTouchLastActive(state === 'member');
   usePushNotifications(state === 'member' && user ? user.id : null);
   useNotificationsRealtime(state === 'member' && user ? user.id : null);
@@ -48,7 +50,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   }, [ready]);
 
   // Profil beklenirken giriş ekranları açık kalır; kod ekranı yükleniyor gösterir.
-  const showAuth = state !== 'onboarding' && state !== 'member';
+  const showAuth = state !== 'onboarding' && state !== 'member' && state !== 'suspended';
 
   return (
     <>
@@ -58,6 +60,13 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
         </Stack.Protected>
         <Stack.Protected guard={state === 'onboarding'}>
           <Stack.Screen name="(onboarding)" />
+        </Stack.Protected>
+        {/* Askıdaki üye yalnızca askı ekranını ve "Bize yaz"ı görür (karar 5). */}
+        <Stack.Protected guard={state === 'suspended'}>
+          <Stack.Screen name="(suspended)" />
+        </Stack.Protected>
+        <Stack.Protected guard={state === 'member' || state === 'suspended'}>
+          <Stack.Screen name="feedback" />
         </Stack.Protected>
         <Stack.Protected guard={state === 'member'}>
           <Stack.Screen name="(tabs)" />
