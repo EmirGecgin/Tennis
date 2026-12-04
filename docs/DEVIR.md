@@ -4,7 +4,7 @@
 > ROADMAP "ne yapacağız ve hangi kurallarla" sorusunun cevabı; bu dosya "şu an neredeyiz ve neye dikkat etmeli" sorusunun cevabı.
 > **Bu dosya her fazın sonunda ve her uzun oturumun sonunda güncellenir** (ROADMAP Bölüm 9, kural 11).
 
-**Son güncelleme:** 2026-12-03, Faz 5 tamamlandı, `main`'de.
+**Son güncelleme:** 2026-12-05, Faz 6A adım 8 (cilalama) bitti; sıradaki adım 9 (kapanış).
 
 ## 1. Kullanıcı ve çalışma biçimi
 
@@ -18,10 +18,10 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) ve 2 (push gönderimi) bitti. Yeni iOS simülatör build'i `bd74a477` kuruldu ve denendi (2026-12-04): uygulama açılıyor, teklif sonrası izin kartı çıkıyor, "Şimdi değil" kapatıyor, bildirim satırı yazılıyor. Bildirime dokununca yönlendirme simülatörde denenmedi (sistem izin penceresini Emir onaylamalı; mantık birim testli). Adım 3 (bildirim merkezi ve tercihler), 4 (moderasyon veritabanı) 5 (admin ekranları) 6 (askıdaki kullanıcı) ve 7 (davet, zorunlu güncelleme; geri bildirim 6'da) bitti (2026-12-04). Sıradaki adım 8: cilalama |
-| Git | Faz 5 `main`'de (`main` = `origin/main`). Faz 6 branch'i `phase-6-mvp` açıldı, yalnızca plan commit'i var (pushlanmadı) |
+| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) ve 2 (push gönderimi) bitti. Yeni iOS simülatör build'i `bd74a477` kuruldu ve denendi (2026-12-04): uygulama açılıyor, teklif sonrası izin kartı çıkıyor, "Şimdi değil" kapatıyor, bildirim satırı yazılıyor. Bildirime dokununca yönlendirme simülatörde denenmedi (sistem izin penceresini Emir onaylamalı; mantık birim testli). Adım 3 (bildirim merkezi ve tercihler), 4 (moderasyon veritabanı) 5 (admin ekranları) 6 (askıdaki kullanıcı) ve 7 (davet, zorunlu güncelleme; geri bildirim 6'da) bitti (2026-12-04). Adım 8 (cilalama: çevrimdışı şeridi, yükleme hatası durumları, kontrast) bitti (2026-12-05), yeni build `b0fcc32b` kuruldu. Sıradaki adım 9: kapanış (bulut adımları Emir'in onayıyla) |
+| Git | Faz 5 `main`'de (`main` = `origin/main`). Faz 6 branch'i `phase-6-mvp`: plan + 6A adım 1–8 commit'leri (pushlanmadı) |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
-| Testler | `npm run check` → 306 test, tip, lint, format geçiyor; `npm run test:db` 384 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39, moderation 76); `npm run test:e2e` beş akış (hesap, eşleşme, maç sonucu, hoca, bildirim), 37 adım; `expo-doctor` 20/20 |
+| Testler | `npm run check` → 320 test, tip, lint, format geçiyor; `npm run test:db` 384 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39, moderation 76); `npm run test:e2e` beş akış (hesap, eşleşme, maç sonucu, hoca, bildirim), 37 adım; `expo-doctor` 20/20 |
 | Bulut | Faz 5 dahil tüm migration'lar bulutta (2026-12-03, `coach_profiles` + `coach_social`, seed yok; `migration list --linked` yerel ile aynı). Güncellenen `delete-account` deploy edildi. Not: CLI ajan modunda bulut işleminde `--yes` ister, o da ancak Emir'in onayıyla verilir |
 
 **Faz 6A adım 1 (bildirim veritabanı):** `supabase/migrations/20261206090000_notifications.sql`:
@@ -103,6 +103,11 @@
 - Simülatörde şunlar denendi: kart ve paylaşım; en düşük sürüm yerelde `9.0.0` yapılınca güncelleme ekranı, geri alınınca normal açılış. Geçici bir kullanıcıyla onboarding de denendi: olmayan kod uyarı verip ekranda tutuyor, Zeynep'in koduyla `invited_by` yazıldı. Ardından kullanıcı silindi, `app_config` geri alındı.
 - **Bilinen:** `__tests__/use-profile.test.tsx` tek başına çalıştırılınca jest kapanmıyor (önceden de böyleydi); `npm test` içinde sorun çıkarmıyor.
 
+**Faz 6A adım 8 (cilalama):**
+- **Çevrimdışı şeridi (karar 10):** `@react-native-community/netinfo` eklendi (native → yeni build `b0fcc32b`). `src/lib/network.ts` NetInfo'yu TanStack Query `onlineManager`'a bağlar (`AppProviders`); bağlantı yokken sorgular bekler, gelince devam eder. `isInternetReachable` ilk anda `null` gelir: yalnızca açıkça `false` ise çevrimdışı sayılır. `components/system/offline-banner.tsx` güvenli alanın hemen altında koyu hap (dokunuşu engellemez), `useOnline()` `onlineManager`'dan okur. Jest'te paketin resmî taklidi (`jest.setup.ts`).
+- **Yükleme hatası:** ortak `components/system/load-error.tsx` (`common.loadError`, "Tekrar dene"). Bağlantı hatasında "bulunamadı/boş" diyen ekranlar düzeltildi: Engellenenler, sohbet, skor girişi, skor kartı, teklif formu (hedef oyuncu), kort seçici. Taramada diğer ekranların yükleniyor/boş/hata durumları zaten vardı; admin listeleri `AdminQuery` ile, davet kartı bilerek gizlenir.
+- **Kontrast:** açık modda `textMuted` `#5F6963` (5.34:1), `danger` `#C53030` (5.13:1); ROADMAP renk tablosu güncellendi. Karanlık mod değişmedi.
+
 **Faz 5'te yapılanlar (adım 1–2):**
 - `supabase/migrations/20261205090000_coach_profiles.sql`: `coach_profiles` (yalnızca `role = 'coach'` açar; kolon yetkisiyle doğrulama/puan/öne çıkarma/abonelik alanları istemciye kapalı; ilçeler hocanın şehrinden, tetikleyici sıralar ve tekrarı atar), `coach-gallery` bucket'ı (herkese açık; doğrulama belgesi bucket'ı yok), `request_coach_verification()`, `review_coach_verification(coach, approve, note)` (admin ya da oturumsuz SQL konsolu; admin ekranı Faz 6'da), `coach_profile_views` + `record_coach_view()`.
 - `…090100_coach_social.sql`: `conversations.coach_id` (teklif sohbetiyle birlikte dolu olamaz), `start_coach_conversation(coach, trial)` (öğrenci–hoca arası tek sohbet; deneme dersi 24 saatte bir `trial_requested` sistem mesajı), `my_conversations()` artık `coach_id` da döndürür (dönüş tipi değişti, fonksiyon yeniden oluşturuldu), `reviews` + `can_review_coach()` (hoca o sohbette en az bir mesaj yazmış olmalı) + puan tetikleyicisi, şikâyette `coach` ve `review` hedefleri, `my_coach_stats()`.
@@ -127,7 +132,7 @@
 **Kalan:** yok.
 **Not:** Hoca sohbetinde `match_request_id` boş, `coach_id` dolu; sohbet ekranı ikisini de gösterir (adım 6).
 
-**Yerel durum:** Docker'da yerel Supabase **yeni klasörden** açık (`npm run db:start`), seed'li. Simülatörde build `bd74a477` kurulu, yerelde Zeynep oturumu açık (bildirim izni henüz sorulmadı, "Şimdi değil" denildi: 14 gün kart çıkmaz; sıfırlamak için uygulamayı silip yeniden kur). Metro açık değil; `preview_start metro-local` ile yeni klasörden başlat. Eski `~/Desktop/Tennis` kopyası Emir silene kadar durabilir: **orada çalışma** (Tuzak 31).
+**Yerel durum:** Docker'da yerel Supabase **yeni klasörden** açık (`npm run db:start`), seed'li. Simülatörde build `b0fcc32b` kurulu (netinfo; 2026-12-05), yerelde Zeynep oturumu açık (bildirim izni henüz sorulmadı, "Şimdi değil" denildi: 14 gün kart çıkmaz; sıfırlamak için uygulamayı silip yeniden kur). Metro açık değil; `preview_start metro-local` ile yeni klasörden başlat. Eski `~/Desktop/Tennis` kopyası Emir silene kadar durabilir: **orada çalışma** (Tuzak 31).
 
 ## 3. Açık maddeler (Faz 1–3'ten taşındı, hiçbiri şimdi bloklamıyor)
 
@@ -148,7 +153,6 @@
 | Instagram Stories doğrudan paylaşım, çiftler Elo'su | Şimdilik sistem paylaşımı; çiftler/antrenman Elo'ya girmez (Faz 4 karar 2, 8) | Sonra |
 | Skor girişi çipleri | 0–7 çipleri ~42pt genişliğinde (44pt önerisinin biraz altı); gerçek cihazda denenmeli | Gerçek iPhone testi |
 | `dev-player.mjs` maç komutları | Planda vardı, yapılmadı: karşı tarafı simülatörde oynatmak için şimdilik SQL (Tuzak 29) | İhtiyaç olunca |
-| Fotoğraf izni metni | `tr.json`'da sohbet fotoğraflarını da kapsayacak şekilde güncellendi; yalnızca yeni build'de Info.plist'e girer (iOS galeri seçicisi şu an izin sormuyor) | Sonraki EAS build |
 | Sentry DSN, uygulama ikonu, kontrast | `.env`'de DSN boş (Sentry kapalı); ikon şablon; açık modda `textMuted`, `danger` kontrastı 4.5:1'in biraz altında | Faz 6 |
 
 ## 4. Altyapı ve hesaplar (gizli değer yok)
@@ -157,7 +161,7 @@
 - **Expo/EAS:** kullanıcı `thegecgin`, proje `@thegecgin/tennis` (id `app.config.ts` içinde). Bundle ID `com.emirgecgin.tennis`, scheme `tennisapp`.
 - **Supabase (bulut):** proje `tennis`, ref `viwuflgjwkjtoiggmdpk`, Frankfurt, ücretsiz plan. `kararsizim` projesi alakasız, dokunma. Bulutta şu an 1 gerçek kullanıcı (Emir'in Google hesabı), 1 profil, 130 ilçe, 0 kort, 0 teklif/sohbet/maç; `court-photos` (herkese açık) ve `message-images` (gizli) bucket'ları var; `expire-match-requests` (dakika 7) ve `process-matches` (dakika 17) zamanlanmış görevleri saatte bir çalışıyor. Güvenlik danışmanı iki tür uyarı veriyor, ikisi de bilinçli: 16 `security definer` fonksiyon giriş yapan kullanıcıya açık (`is_admin`, `is_blocked_with`, `is_conversation_member`, `conversation_has_block`, `my_blocked_users`, `respond_to_match_request`, Faz 4'te `submit_match_result`, `respond_to_match_result`, `report_no_show`, `cancel_match`, `player_match_stats`, `player_recent_matches` vb.; hepsi yalnızca çağıranın kendi ilişkisini söyler ya da bilerek açık bir işlemdir; iç fonksiyonlar (`confirm_match_result`, `adjust_trust`, `process_matches`…) istemciye kapalı; Faz 4 kapanışında gözden geçirildi) ve sızmış parola koruması kapalı (uygulamada parola yok). Supabase CLI girişli.
 - **Google OAuth:** Emir Google Cloud'da Web istemcisi açtı; bulut panelinde Google sağlayıcısı açık, `tennisapp://auth/callback` izinli adreslerde. Yerel anahtarlar `supabase/.env` içinde (git'e girmez; yoksa `npm run db:start` hata verir).
-- **EAS build'leri (iOS simülatör):** güncel `bd74a477-ad1d-4497-9084-a7e364ea84f2` (Faz 6A: expo-notifications, expo-device); öncesi `7438bc7e…` (Faz 4: react-native-view-shot, expo-sharing, lottie-react-native; `78dd8e3c…` Faz 2, `ffde75f2…`). Yeni native paket eklenince yeni build şart: `npx eas-cli build --profile development --platform ios`, sonra `npx eas-cli build:run --platform ios --id <id>`. Yerel build yok (Xcode 16.4, SDK 58 için 26.4+ gerekir).
+- **EAS build'leri (iOS simülatör):** güncel `b0fcc32b-2553-47d9-8c78-0b1908597f1c` (Faz 6A adım 8: netinfo); öncesi `bd74a477…` (Faz 6A: expo-notifications, expo-device), `7438bc7e…` (Faz 4: react-native-view-shot, expo-sharing, lottie-react-native; `78dd8e3c…` Faz 2, `ffde75f2…`). Yeni native paket eklenince yeni build şart: `npx eas-cli build --profile development --platform ios`, sonra `npx eas-cli build:run --platform ios --id <id>`. Yerel build yok (Xcode 16.4, SDK 58 için 26.4+ gerekir).
 - **Simülatör:** iPhone 16 Pro, UDID `3831642C-1F6B-4C39-B1E8-5F31512DDF0C`, iOS 18.6, dokunma alanı 402×874 nokta. Uygulama dosyası simülatörde kurulu.
 - **Docker Desktop** kurulu (yerel Supabase için açık olmalı).
 

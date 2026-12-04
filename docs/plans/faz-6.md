@@ -18,12 +18,12 @@ Her adım ayrı commit(ler) olur.
 
 1. ✅ **Veritabanı: bildirimler.** `push_tokens`, `notifications`, `notification_prefs`; bildirim üreten tetikleyiciler; maç hatırlatma zamanlanmış görevi; RLS, pgTAP.
 2. ✅ **Push gönderimi** (kod; simülatörde deneme yeni build'le). `send-push` Edge Function (Expo Push Service), `expo-notifications` + `expo-device`, izin isteme anı, token kaydı, bildirime dokununca doğru ekrana gitme. **Yeni native paket → yeni EAS development build** (karar 2).
-3. **Bildirim merkezi ve tercihler.** Keşfet başlığında zil + okunmamış sayısı, liste ekranı, Ayarlar > Bildirimler (kategori başına aç/kapa).
-4. **Veritabanı: moderasyon.** Askıya alma, admin işlemleri için fonksiyonlar, itirazlı maçta Elo geri alma, `feedback`, `app_config`, davet kodu; RLS, pgTAP.
-5. **Admin ekranları.** Ayarlar'da yalnızca `role = admin` görür: şikâyetler, hoca doğrulama, kort önerileri, itirazlı maçlar, kullanıcılar (askıya al / kaldır).
-6. **Askıya alınan kullanıcı deneyimi.** Giriş yapınca "Hesabın askıya alındı" ekranı (neden ve bitiş tarihi), başka hiçbir yere geçemez.
-7. **Geri bildirim, davet, zorunlu güncelleme.** Ayarlar > Geri bildirim gönder; Profil > Arkadaşını davet et (paylaşım); açılışta sürüm kontrolü ve "Güncelleme gerekli" ekranı.
-8. **Cilalama.** Bütün ekranlarda iskelet / boş / hata durumlarının taranması, çevrimdışı uyarı şeridi (karar 10), açık moddaki kontrast açığı (`textMuted`, `danger`).
+3. ✅ **Bildirim merkezi ve tercihler.** Keşfet başlığında zil + okunmamış sayısı, liste ekranı, Ayarlar > Bildirimler (kategori başına aç/kapa).
+4. ✅ **Veritabanı: moderasyon.** Askıya alma, admin işlemleri için fonksiyonlar, itirazlı maçta Elo geri alma, `feedback`, `app_config`, davet kodu; RLS, pgTAP.
+5. ✅ **Admin ekranları.** Ayarlar'da yalnızca `role = admin` görür: şikâyetler, hoca doğrulama, kort önerileri, itirazlı maçlar, kullanıcılar (askıya al / kaldır).
+6. ✅ **Askıya alınan kullanıcı deneyimi.** Giriş yapınca "Hesabın askıya alındı" ekranı (neden ve bitiş tarihi), başka hiçbir yere geçemez.
+7. ✅ **Geri bildirim, davet, zorunlu güncelleme.** Ayarlar > Geri bildirim gönder; Profil > Arkadaşını davet et (paylaşım); açılışta sürüm kontrolü ve "Güncelleme gerekli" ekranı.
+8. ✅ **Cilalama.** Bütün ekranlarda iskelet / boş / hata durumlarının taranması, çevrimdışı uyarı şeridi (karar 10), açık moddaki kontrast açığı (`textMuted`, `danger`).
 9. **Kapanış (6A).** `check`, `test:db`, `test:e2e` (bildirim ve moderasyon akışları), simülatörde açık/karanlık, buluta migration + fonksiyonlar, DEVIR ve "Durum".
 
 ## Veritabanı
