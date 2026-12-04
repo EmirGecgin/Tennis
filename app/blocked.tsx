@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { LoadError } from '@/components/system/load-error';
 import { Screen } from '@/components/system/screen';
 import { ScreenHeader } from '@/components/system/screen-header';
 import { Avatar, Button, EmptyState, ListItem, Skeleton } from '@/components/ui';
@@ -46,7 +47,9 @@ export default function BlockedScreen() {
           <Skeleton className="h-14" />
           <Skeleton className="h-14" />
         </View>
-      ) : !blocked.data?.length ? (
+      ) : blocked.isError ? (
+        <LoadError onRetry={() => void blocked.refetch()} />
+      ) : !blocked.data.length ? (
         <EmptyState
           title={t('safety.blockedEmpty.title')}
           description={t('safety.blockedEmpty.description')}

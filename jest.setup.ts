@@ -34,3 +34,8 @@ jest.mock('expo-sharing', () => ({
 jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
+
+// Bağlantı izleme native paket; testte resmî taklidi (her zaman çevrimiçi).
+jest.mock('@react-native-community/netinfo', () =>
+  jest.requireActual('@react-native-community/netinfo/jest/netinfo-mock'),
+);

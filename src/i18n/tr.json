@@ -137,7 +137,14 @@
     "loading": "Yükleniyor",
     "retry": "Tekrar dene",
     "cancel": "Vazgeç",
-    "done": "Tamam"
+    "done": "Tamam",
+    "loadError": {
+      "title": "Yüklenemedi",
+      "description": "Bağlantını kontrol edip tekrar dene."
+    }
+  },
+  "offline": {
+    "banner": "İnternet yok. Bağlanınca kaldığın yerden devam eder."
   },
   "auth": {
     "emailLabel": "E-posta",

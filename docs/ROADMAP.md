@@ -176,8 +176,8 @@ Kopyalanmaz, **neyi iyi yaptıklarına** bakılır:
 | `clay` | `#D9653B` (toprak kort) | İkincil vurgu, uyarılar |
 | `background` | `#F7F8F5` | Arka plan |
 | `surface` | `#FFFFFF` | Kartlar |
-| `text` / `textMuted` | `#111814` / `#6B756F` | Metin |
-| `success` / `danger` | `#1F9D55` / `#D64545` | Durumlar |
+| `text` / `textMuted` | `#111814` / `#5F6963` | Metin |
+| `success` / `danger` | `#1F9D55` / `#C53030` | Durumlar (Faz 6: `textMuted` ve `danger` açık modda 4.5:1 için koyulaştırıldı) |
 
 Karanlık mod karşılıklarını geliştirici türetir (arka plan ~`#0B120F`, kart ~`#141D19`).
 

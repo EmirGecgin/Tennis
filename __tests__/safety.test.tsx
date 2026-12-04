@@ -123,4 +123,19 @@ describe('Engellenenler', () => {
     await render(<BlockedScreen />, { wrapper });
     expect(screen.getByText('Engellediğin kimse yok')).toBeTruthy();
   });
+
+  it('okunamazsa "boş" demez, tekrar denetir', async () => {
+    const refetch = jest.fn();
+    jest.mocked(useBlockedUsers).mockReturnValue({
+      isPending: false,
+      isError: true,
+      data: undefined,
+      refetch,
+    } as unknown as ReturnType<typeof useBlockedUsers>);
+    await render(<BlockedScreen />, { wrapper });
+    expect(screen.queryByText('Engellediğin kimse yok')).toBeNull();
+    expect(screen.getByText('Yüklenemedi')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Tekrar dene' }));
+    expect(refetch).toHaveBeenCalled();
+  });
 });

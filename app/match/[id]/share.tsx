@@ -6,6 +6,7 @@ import { View } from 'react-native';
 
 import { SCORE_CARD_SIZE, ScoreCard, type ScoreCardTheme } from '@/components/matches/score-card';
 import { formatLongDate } from '@/components/requests/format';
+import { LoadError } from '@/components/system/load-error';
 import { Screen } from '@/components/system/screen';
 import { ScreenHeader } from '@/components/system/screen-header';
 import { Button, EmptyState, SegmentedControl, Skeleton, Text } from '@/components/ui';
@@ -21,7 +22,7 @@ export default function MatchShareScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const user = useUser();
   const me = user?.id ?? '';
-  const { data: match, isPending } = useMatch(id);
+  const { data: match, isPending, isError, refetch } = useMatch(id);
   const card = React.useRef<React.ComponentRef<typeof View>>(null);
   const [theme, setTheme] = React.useState<ScoreCardTheme>('court');
   const [sharing, setSharing] = React.useState(false);
@@ -33,6 +34,14 @@ export default function MatchShareScreen() {
     return (
       <Screen header={header}>
         <Skeleton className="h-96" />
+      </Screen>
+    );
+  }
+
+  if (isError) {
+    return (
+      <Screen header={header}>
+        <LoadError onRetry={() => void refetch()} />
       </Screen>
     );
   }

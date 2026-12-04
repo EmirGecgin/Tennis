@@ -8,7 +8,9 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { PushPromptProvider } from '@/components/push/push-prompt';
+import { OfflineBanner } from '@/components/system/offline-banner';
 import { SessionProvider } from '@/hooks/use-session';
+import { subscribeToNetwork } from '@/lib/network';
 import { queryClient, subscribeToAppFocus } from '@/lib/query-client';
 import { useThemeColors } from '@/theme';
 
@@ -19,6 +21,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   const base = colorScheme === 'dark' ? DarkTheme : DefaultTheme;
 
   React.useEffect(subscribeToAppFocus, []);
+  React.useEffect(subscribeToNetwork, []);
 
   const navigationTheme = {
     ...base,
@@ -42,6 +45,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
               <BottomSheetModalProvider>
                 <PushPromptProvider>{children}</PushPromptProvider>
                 <PortalHost />
+                <OfflineBanner />
               </BottomSheetModalProvider>
             </ThemeProvider>
           </SessionProvider>

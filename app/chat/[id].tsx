@@ -9,6 +9,7 @@ import { Composer } from '@/components/chat/composer';
 import { MessageBubble } from '@/components/chat/message-bubble';
 import { useAskForPush } from '@/components/push/push-prompt';
 import { formatProposedTime } from '@/components/requests/format';
+import { LoadError } from '@/components/system/load-error';
 import { Screen } from '@/components/system/screen';
 import { UserActions } from '@/components/safety/user-actions';
 import { ScreenHeader } from '@/components/system/screen-header';
@@ -81,6 +82,19 @@ export default function ChatScreen() {
       </Screen>
     );
   }
+  if (conversation.isError || messages.isError) {
+    return (
+      <Screen header={header}>
+        <LoadError
+          onRetry={() => {
+            if (conversation.isError) void conversation.refetch();
+            if (messages.isError) void messages.refetch();
+          }}
+        />
+      </Screen>
+    );
+  }
+
   if (!conversation.data) {
     return (
       <Screen header={header}>

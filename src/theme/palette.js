@@ -16,9 +16,9 @@ const light = {
   surfaceMuted: '#ECEFE8',
   line: '#DCE2D9',
   text: '#111814',
-  textMuted: '#6B756F',
+  textMuted: '#5F6963',
   success: '#1F9D55',
-  danger: '#D64545',
+  danger: '#C53030',
   onDanger: '#FFFFFF',
   // Kort zemini panelleri ve skor tabelası: iki modda da koyu.
   court: '#0F3D2E',

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Modal, ScrollView, View } from 'react-native';
 
 import { ScreenHeader } from '@/components/system/screen-header';
-import { Icon, Input, ListItem, Skeleton, Text } from '@/components/ui';
+import { Button, Icon, Input, ListItem, Skeleton, Text } from '@/components/ui';
 import { useCourts } from '@/hooks/use-courts';
 import { foldTurkish } from '@/lib/locations';
 
@@ -71,6 +71,16 @@ export function CourtPicker({ visible, city, value, onSelect, onClose }: CourtPi
               <View className="gap-3 pt-3">
                 <Skeleton className="h-14" />
                 <Skeleton className="h-14" />
+              </View>
+            ) : courts.isError ? (
+              <View className="items-start gap-2 py-4">
+                <Text className="text-text-muted">{t('common.loadError.description')}</Text>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  label={t('common.retry')}
+                  onPress={() => void courts.refetch()}
+                />
               </View>
             ) : results.length === 0 ? (
               <Text className="py-4 text-text-muted">{t('request.new.courtEmpty')}</Text>

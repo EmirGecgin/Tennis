@@ -5,6 +5,7 @@ import { View } from 'react-native';
 
 import { MatchError } from '@/api/matches';
 import { formatProposedTime } from '@/components/requests/format';
+import { LoadError } from '@/components/system/load-error';
 import { Screen } from '@/components/system/screen';
 import { ScreenHeader } from '@/components/system/screen-header';
 import {
@@ -137,7 +138,7 @@ export default function MatchScoreScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const user = useUser();
   const me = user?.id ?? '';
-  const { data: match, isPending } = useMatch(id);
+  const { data: match, isPending, isError, refetch } = useMatch(id);
   const elo = useMyEloHistory(match?.type === 'singles');
   const submit = useSubmitResult();
 
@@ -172,6 +173,14 @@ export default function MatchScoreScreen() {
     );
   }
   const action = match ? matchAction(match, me) : null;
+  if (isError) {
+    return (
+      <Screen header={header}>
+        <LoadError onRetry={() => void refetch()} />
+      </Screen>
+    );
+  }
+
   if (!match || (action !== 'enter' && action !== 'waiting') || match.no_show_user) {
     return (
       <Screen header={header}>

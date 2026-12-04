@@ -9,6 +9,7 @@ import { RequestError } from '@/api/requests';
 import { useAskForPush } from '@/components/push/push-prompt';
 import { CourtPicker, type PickedCourt } from '@/components/requests/court-picker';
 import { TimePicker } from '@/components/requests/time-picker';
+import { LoadError } from '@/components/system/load-error';
 import { Screen } from '@/components/system/screen';
 import { ScreenHeader } from '@/components/system/screen-header';
 import {
@@ -64,6 +65,14 @@ export default function NewRequestScreen() {
       </Screen>
     );
   }
+  if (to && target.isError) {
+    return (
+      <Screen header={header}>
+        <LoadError onRetry={() => void target.refetch()} />
+      </Screen>
+    );
+  }
+
   if (to && !target.data) {
     return (
       <Screen header={header}>
