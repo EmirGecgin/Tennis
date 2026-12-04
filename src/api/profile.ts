@@ -13,7 +13,7 @@ const BUCKET = 'avatars';
  * eklenen bir kolon fark edilmeden ekranlara ve önbelleğe akmasın.
  */
 export const PROFILE_COLUMNS =
-  'id, full_name, avatar_url, bio, city, district, self_level, elo, trust_score, plays_singles, plays_doubles, availability, role, is_supporter, last_active_at, created_at, updated_at';
+  'id, full_name, avatar_url, bio, city, district, self_level, elo, trust_score, plays_singles, plays_doubles, availability, role, is_supporter, last_active_at, suspended_until, created_at, updated_at';
 const AVATAR_SIZE = 512;
 
 const toColumns = (input: ProfileInput) => ({

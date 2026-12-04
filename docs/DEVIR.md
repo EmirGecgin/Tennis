@@ -18,10 +18,10 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) ve 2 (push gönderimi) bitti. Yeni iOS simülatör build'i `bd74a477` kuruldu ve denendi (2026-12-04): uygulama açılıyor, teklif sonrası izin kartı çıkıyor, "Şimdi değil" kapatıyor, bildirim satırı yazılıyor. Bildirime dokununca yönlendirme simülatörde denenmedi (sistem izin penceresini Emir onaylamalı; mantık birim testli). Adım 3 (bildirim merkezi ve tercihler) bitti (2026-12-04). Sıradaki adım 4 |
+| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) ve 2 (push gönderimi) bitti. Yeni iOS simülatör build'i `bd74a477` kuruldu ve denendi (2026-12-04): uygulama açılıyor, teklif sonrası izin kartı çıkıyor, "Şimdi değil" kapatıyor, bildirim satırı yazılıyor. Bildirime dokununca yönlendirme simülatörde denenmedi (sistem izin penceresini Emir onaylamalı; mantık birim testli). Adım 3 (bildirim merkezi ve tercihler) ve 4 (moderasyon veritabanı) bitti (2026-12-04). Sıradaki adım 5: admin ekranları |
 | Git | Faz 5 `main`'de (`main` = `origin/main`). Faz 6 branch'i `phase-6-mvp` açıldı, yalnızca plan commit'i var (pushlanmadı) |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
-| Testler | `npm run check` → 284 test, tip, lint, format geçiyor; `npm run test:db` 308 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39); `npm run test:e2e` beş akış (hesap, eşleşme, maç sonucu, hoca, bildirim), 37 adım; `expo-doctor` 20/20 |
+| Testler | `npm run check` → 284 test, tip, lint, format geçiyor; `npm run test:db` 384 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39, moderation 76); `npm run test:e2e` beş akış (hesap, eşleşme, maç sonucu, hoca, bildirim), 37 adım; `expo-doctor` 20/20 |
 | Bulut | Faz 5 dahil tüm migration'lar bulutta (2026-12-03, `coach_profiles` + `coach_social`, seed yok; `migration list --linked` yerel ile aynı). Güncellenen `delete-account` deploy edildi. Not: CLI ajan modunda bulut işleminde `--yes` ister, o da ancak Emir'in onayıyla verilir |
 
 **Faz 6A adım 1 (bildirim veritabanı):** `supabase/migrations/20261206090000_notifications.sql`:
@@ -59,6 +59,24 @@
 - `src/api/notifications.ts` (liste, sayı, okundu, tercihler; `markNotificationRead` push.ts'ten buraya taşındı), `src/hooks/use-notifications.ts`, `src/lib/notification-text.ts` (tür → başlık/gövde, liste zamanı), `components/notifications/notification-row.tsx`.
 - Simülatörde zil rozeti, liste, satıra dokununca sohbet açılması ve okundu, tercih kaydı (`profile_private.notify_matches`) denendi.
 - **Dikkat:** bu denemede simülatörün bildirim izni "izin verildi" oldu (büyük olasılıkla bir sistem izin penceresine dokunuşla). Sıfırlamak için uygulamayı simülatörden silip yeniden kur ya da Ayarlar > Bildirimler > Kortta'dan kapat.
+
+**Faz 6A adım 4 (moderasyon veritabanı):** `supabase/migrations/20261207090000_moderation.sql`, testi `moderation.test.sql`.
+- **Askıya alma:** `profiles.suspended_until`, `profile_private.suspension_reason`. `is_active_user()`. Askıdaki kişi yazamaz: tek tetikleyici `enforce_active_user` (teklif, sohbet, mesaj, maç, yorum, hoca ilanı, kort önerisi, şikâyet). JWT `security definer` fonksiyonların içinde de aynı olduğu için RPC yolunu da yakalar. Profil düzenleme RLS'de kapalı. Geri bildirim ve son aktiflik serbest. Hata `42501` + ipucu `suspended`.
+- **Görünürlük:** askıdakinin profili ve hoca ilanı başkalarına görünmez; admin her profili ve ilanı görür. `my_suspension()` askı ekranı için.
+- **Askının yan etkileri:** `admin_suspend_user` bekleyen teklifleri kapatır, yaklaşan maçları iptal eder. Biten askıyı `clear-expired-suspensions` (saatte bir) siler, eski askı profil satırında iz bırakmaz.
+- **Admin fonksiyonları:** hepsi `assert_admin()` ister.
+  - Liste ve özet: `admin_counts`, `admin_users(query)`, `admin_reports(status)`, `admin_pending_coaches`, `admin_pending_courts`, `admin_disputed_matches`, `admin_feedback`.
+  - İşlemler: `admin_resolve_report(id, 'dismiss'|'remove', note)`, `admin_set_coach_hidden`, `admin_suspend_user` / `admin_unsuspend_user`, `admin_review_court`, `admin_resolve_dispute(match, 'confirm'|'void')`.
+  - Hoca doğrulama için mevcut `review_coach_verification` kullanılır.
+- **Şikâyet kapatma:** aynı hedefin bütün açık şikâyetleri birlikte kapanır. `remove` şunları yapar:
+  - mesaj ve yorum silinir, kopyası `reports.target_snapshot`'ta kanıt olarak kalır;
+  - hoca ilanında `coach_profiles.admin_hidden_at` dolar; hoca bunu kendisi geri açamaz.
+  Admin yalnızca şikâyet edilen mesajların fotoğrafını görebilir (storage policy).
+- **İtiraz:** `void` maçı iptal eder ve `elo_history`'den Elo'yu geri alır (sonraki maçların etkisi korunur). Not: itirazlı maçta Elo henüz işlenmemiş olur, bu yüzden geri alma pratikte güvenlik ağı. `confirm` normal onay yolundan geçer.
+- **Yeni tablolar:** `feedback` (günde 5, yalnızca admin okur), `app_config` (anon da okur; `min_supported_version` "0.1.0", mağaza adresleri boş, `monetization_enabled` false).
+- **Davet kodu:** profil oluşunca `profile_private` satırı ve 6 karakterlik kod kendiliğinden açılır (var olanlara da üretildi; 0/O/1/I/L yok). `redeem_invite_code` profil açıldıktan sonra 7 gün içinde ve bir kez kullanılabilir. `my_invite()` kod ve getirilen kişi sayısını döner.
+- **Açık:** silinen mesajın fotoğraf dosyası storage'da kalıyor (SQL'den silinemiyor, `protect_objects_delete`); 6B'de `delete-account` ile birlikte bir temizlik görevi düşünülecek.
+- **Yerel veri:** testler için `db reset` yapıldı; simülatördeki yerel Zeynep oturumu düşmüş olabilir (yeniden giriş: Tuzak 36).
 
 **Faz 5'te yapılanlar (adım 1–2):**
 - `supabase/migrations/20261205090000_coach_profiles.sql`: `coach_profiles` (yalnızca `role = 'coach'` açar; kolon yetkisiyle doğrulama/puan/öne çıkarma/abonelik alanları istemciye kapalı; ilçeler hocanın şehrinden, tetikleyici sıralar ve tekrarı atar), `coach-gallery` bucket'ı (herkese açık; doğrulama belgesi bucket'ı yok), `request_coach_verification()`, `review_coach_verification(coach, approve, note)` (admin ya da oturumsuz SQL konsolu; admin ekranı Faz 6'da), `coach_profile_views` + `record_coach_view()`.
@@ -176,6 +194,7 @@
 34. **Yığın yeniden başlayınca ilk `test:e2e` Realtime'da takılabilir:** `supabase stop/start` ya da yeni migration sonrası ilk koşuda `matchmaking-flow` "Realtime olayı gelmedi" diyebilir; ikinci koşu geçer. Kalıcı hata değil.
 35. **Yeni Edge Function yerelde görünmüyorsa** (`Function not found`): `npx supabase stop` + `npm run db:start` (edge runtime yeni klasörü ancak yeniden başlayınca okur; `supabase/functions/.env` de o zaman yüklenir).
 36. **Yerelde giriş e-postası sınırı:** Kodu Mailpit'ten bekleyemiyorsan `auth.admin.generateLink({ type: 'magiclink', email })` ile `email_otp` üret, `tennisapp://verify?email=<eposta>` aç, kodu yaz. Yalnızca yerel yönetici anahtarıyla.
+37. **`npm run db:types` buluttan okur:** `.env`'de `SUPABASE_PROJECT_ID` varken buluttaki şemayı alır; buluta henüz uygulanmamış migration'ların tipleri gelmez, `tsc` bozulur. Yerel migration sonrası `npm run db:types -- --local` kullan.
 
 ## 7. Kod haritası (kısa)
 

@@ -15,8 +15,9 @@ values
 
 insert into public.profiles (id, full_name, city, district, self_level, plays_singles)
 values ('00000000-0000-0000-0000-00000000000b', 'Kerem Test', 'İstanbul', 'Beşiktaş', 'advanced', true);
-insert into public.profile_private (user_id, invite_code)
-values ('00000000-0000-0000-0000-00000000000b', 'KEREM1');
+-- Gizli satır profil oluşunca kendiliğinden açılır (davet kodu, Faz 6); test kodu sabitlenir.
+update public.profile_private set invite_code = 'KEREM1'
+where user_id = '00000000-0000-0000-0000-00000000000b';
 
 select ok(
   (select relrowsecurity from pg_class where oid = 'public.profiles'::regclass),
@@ -83,7 +84,7 @@ select throws_ok(
   'davet kodu artık profilde değil'
 );
 select is_empty(
-  'select 1 from public.profile_private',
+  $$select 1 from public.profile_private where user_id <> '00000000-0000-0000-0000-00000000000a'$$,
   'başkasının gizli alanlarını göremez'
 );
 select throws_ok(

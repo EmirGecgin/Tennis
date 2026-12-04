@@ -45,6 +45,7 @@ const profile = (overrides: Partial<ProfileRow>): ProfileRow => ({
   role: 'player',
   is_supporter: false,
   last_active_at: null,
+  suspended_until: null,
   created_at: '2026-12-01T00:00:00Z',
   updated_at: '2026-12-01T00:00:00Z',
   ...overrides,

@@ -12,7 +12,7 @@ const GALLERY_MAX_SIDE = 1280;
 const GALLERY_MAX_BYTES = 1024 * 1024;
 
 export const COACH_COLUMNS =
-  'user_id, headline, description, price_min, price_max, districts, certifications, gallery, verification_status, verification_note, verification_requested_at, verified_at, is_listed, listed_until, is_featured_until, is_founding_coach, rating_avg, rating_count, created_at, updated_at';
+  'user_id, headline, description, price_min, price_max, districts, certifications, gallery, verification_status, verification_note, verification_requested_at, verified_at, is_listed, listed_until, is_featured_until, is_founding_coach, admin_hidden_at, rating_avg, rating_count, created_at, updated_at';
 
 export type CoachErrorReason = 'notCoach' | 'invalidDistricts' | 'unknown';
 

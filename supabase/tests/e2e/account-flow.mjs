@@ -59,7 +59,8 @@ assert.equal((await fetch(publicUrl)).status, 200, 'başkası fotoğrafı sileme
 // Faz 3'ten beri profil kartları herkese açık; gizli alanlar ayrı tabloda ve kapalı.
 const peek = await b.client.from('profiles').select('full_name').eq('id', a.id).single();
 assert.equal(peek.data?.full_name, 'Elif Test');
-const secret = await b.client.from('profile_private').select('user_id');
+// Kendi gizli satırı var (davet kodu); başkasınınki görünmez.
+const secret = await b.client.from('profile_private').select('user_id').neq('user_id', b.id);
 assert.deepEqual(secret.data, []);
 await b.client.from('profiles').update({ full_name: 'Ele Geçirildi' }).eq('id', a.id);
 const mine = await a.client.from('profiles').select('full_name').eq('id', a.id).single();

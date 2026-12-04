@@ -73,6 +73,7 @@ const stored: CoachProfileRow = {
   listed_until: null,
   is_featured_until: null,
   is_founding_coach: false,
+  admin_hidden_at: null,
   rating_avg: 0,
   rating_count: 0,
   created_at: '2026-12-01T10:00:00Z',

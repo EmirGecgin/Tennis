@@ -5,6 +5,25 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      app_config: {
+        Row: {
+          key: string;
+          updated_at: string;
+          value: NonNullable<Json>;
+        };
+        ComputedFields: never;
+        Insert: {
+          key: string;
+          updated_at?: string;
+          value: NonNullable<Json>;
+        };
+        Update: {
+          key?: string;
+          updated_at?: string;
+          value?: NonNullable<Json>;
+        };
+        Relationships: [];
+      };
       blocks: {
         Row: {
           blocked_id: string;
@@ -75,6 +94,7 @@ export type Database = {
       };
       coach_profiles: {
         Row: {
+          admin_hidden_at: string | null;
           certifications: NonNullable<Json>;
           created_at: string;
           description: string;
@@ -98,6 +118,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          admin_hidden_at?: string | null;
           certifications?: NonNullable<Json>;
           created_at?: string;
           description: string;
@@ -120,6 +141,7 @@ export type Database = {
           verified_at?: string | null;
         };
         Update: {
+          admin_hidden_at?: string | null;
           certifications?: NonNullable<Json>;
           created_at?: string;
           description?: string;
@@ -364,6 +386,42 @@ export type Database = {
           },
           {
             foreignKeyName: 'elo_history_user_id_fkey';
+            columns: ['user_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      feedback: {
+        Row: {
+          app_version: string | null;
+          body: string;
+          created_at: string;
+          id: string;
+          platform: string | null;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          app_version?: string | null;
+          body: string;
+          created_at?: string;
+          id?: string;
+          platform?: string | null;
+          user_id?: string | null;
+        };
+        Update: {
+          app_version?: string | null;
+          body?: string;
+          created_at?: string;
+          id?: string;
+          platform?: string | null;
+          user_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'feedback_user_id_fkey';
             columns: ['user_id'];
             isOneToOne: false;
             referencedRelation: 'profiles';
@@ -726,6 +784,7 @@ export type Database = {
           notify_matches: boolean;
           notify_messages: boolean;
           notify_requests: boolean;
+          suspension_reason: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -738,6 +797,7 @@ export type Database = {
           notify_matches?: boolean;
           notify_messages?: boolean;
           notify_requests?: boolean;
+          suspension_reason?: string | null;
           updated_at?: string;
           user_id: string;
         };
@@ -749,6 +809,7 @@ export type Database = {
           notify_matches?: boolean;
           notify_messages?: boolean;
           notify_requests?: boolean;
+          suspension_reason?: string | null;
           updated_at?: string;
           user_id?: string;
         };
@@ -786,6 +847,7 @@ export type Database = {
           plays_singles: boolean;
           role: Database['public']['Enums']['user_role'];
           self_level: Database['public']['Enums']['self_level'];
+          suspended_until: string | null;
           trust_score: number;
           updated_at: string;
         };
@@ -806,6 +868,7 @@ export type Database = {
           plays_singles?: boolean;
           role?: Database['public']['Enums']['user_role'];
           self_level: Database['public']['Enums']['self_level'];
+          suspended_until?: string | null;
           trust_score?: number;
           updated_at?: string;
         };
@@ -825,6 +888,7 @@ export type Database = {
           plays_singles?: boolean;
           role?: Database['public']['Enums']['user_role'];
           self_level?: Database['public']['Enums']['self_level'];
+          suspended_until?: string | null;
           trust_score?: number;
           updated_at?: string;
         };
@@ -875,8 +939,12 @@ export type Database = {
           id: string;
           reason: Database['public']['Enums']['report_reason'];
           reporter_id: string | null;
+          resolution_note: string | null;
+          resolved_at: string | null;
+          resolved_by: string | null;
           status: Database['public']['Enums']['report_status'];
           target_id: string;
+          target_snapshot: Json | null;
           target_type: Database['public']['Enums']['report_target'];
           updated_at: string;
         };
@@ -887,8 +955,12 @@ export type Database = {
           id?: string;
           reason: Database['public']['Enums']['report_reason'];
           reporter_id?: string | null;
+          resolution_note?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
           status?: Database['public']['Enums']['report_status'];
           target_id: string;
+          target_snapshot?: Json | null;
           target_type: Database['public']['Enums']['report_target'];
           updated_at?: string;
         };
@@ -898,8 +970,12 @@ export type Database = {
           id?: string;
           reason?: Database['public']['Enums']['report_reason'];
           reporter_id?: string | null;
+          resolution_note?: string | null;
+          resolved_at?: string | null;
+          resolved_by?: string | null;
           status?: Database['public']['Enums']['report_status'];
           target_id?: string;
+          target_snapshot?: Json | null;
           target_type?: Database['public']['Enums']['report_target'];
           updated_at?: string;
         };
@@ -907,6 +983,13 @@ export type Database = {
           {
             foreignKeyName: 'reports_reporter_id_fkey';
             columns: ['reporter_id'];
+            isOneToOne: false;
+            referencedRelation: 'profiles';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'reports_resolved_by_fkey';
+            columns: ['resolved_by'];
             isOneToOne: false;
             referencedRelation: 'profiles';
             referencedColumns: ['id'];
@@ -965,6 +1048,141 @@ export type Database = {
     };
     Functions: {
       adjust_trust: { Args: { delta: number; target: string }; Returns: undefined };
+      admin_can_see_message_image: { Args: { path: string }; Returns: boolean };
+      admin_counts: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          disputed_matches: number;
+          feedback_7d: number;
+          open_reports: number;
+          pending_coaches: number;
+          pending_courts: number;
+        }[];
+      };
+      admin_disputed_matches: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          court_name: string;
+          dispute_reason: string;
+          disputed_at: string;
+          match_id: string;
+          no_show_user: string;
+          player_a: string;
+          player_a_name: string;
+          player_b: string;
+          player_b_name: string;
+          scheduled_at: string;
+          score: Json;
+          submitted_at: string;
+          submitted_by: string;
+          type: Database['public']['Enums']['match_request_type'];
+          unfinished: boolean;
+          winner: string;
+        }[];
+      };
+      admin_feedback: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          app_version: string;
+          body: string;
+          created_at: string;
+          feedback_id: string;
+          full_name: string;
+          platform: string;
+          user_id: string;
+        }[];
+      };
+      admin_pending_coaches: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          avatar_url: string;
+          certifications: Json;
+          description: string;
+          districts: string[];
+          full_name: string;
+          headline: string;
+          price_max: number;
+          price_min: number;
+          user_id: string;
+          verification_requested_at: string;
+        }[];
+      };
+      admin_pending_courts: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          address: string;
+          court_count: number;
+          court_id: string;
+          created_at: string;
+          district: string;
+          has_indoor: boolean;
+          has_outdoor: boolean;
+          lat: number;
+          lng: number;
+          name: string;
+          phone: string;
+          submission_note: string;
+          submitted_by: string;
+          submitter_name: string;
+          surfaces: Database['public']['Enums']['court_surface'][];
+          website: string;
+        }[];
+      };
+      admin_reports: {
+        Args: { report_status?: Database['public']['Enums']['report_status'] };
+        Returns: {
+          created_at: string;
+          details: string;
+          reason: Database['public']['Enums']['report_reason'];
+          report_id: string;
+          reporter_id: string;
+          reporter_name: string;
+          resolution_note: string;
+          resolved_at: string;
+          status: Database['public']['Enums']['report_status'];
+          target_id: string;
+          target_image: string;
+          target_open_reports: number;
+          target_rating: number;
+          target_removed: boolean;
+          target_text: string;
+          target_type: Database['public']['Enums']['report_target'];
+          target_user_id: string;
+          target_user_name: string;
+        }[];
+      };
+      admin_resolve_dispute: {
+        Args: { outcome: string; target_match: string };
+        Returns: undefined;
+      };
+      admin_resolve_report: {
+        Args: { action: string; note?: string; report: string };
+        Returns: undefined;
+      };
+      admin_review_court: { Args: { approve: boolean; court: string }; Returns: undefined };
+      admin_set_coach_hidden: { Args: { coach: string; hidden: boolean }; Returns: undefined };
+      admin_suspend_user: {
+        Args: { reason: string; target: string; until: string };
+        Returns: undefined;
+      };
+      admin_unsuspend_user: { Args: { target: string }; Returns: undefined };
+      admin_users: {
+        Args: { query: string };
+        Returns: {
+          avatar_url: string;
+          created_at: string;
+          district: string;
+          elo: number;
+          full_name: string;
+          open_reports: number;
+          role: Database['public']['Enums']['user_role'];
+          suspended_until: string;
+          suspension_reason: string;
+          trust_score: number;
+          user_id: string;
+        }[];
+      };
+      assert_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
       can_review_coach: { Args: { coach: string }; Returns: boolean };
       can_see_open_request: {
         Args: {
@@ -988,6 +1206,7 @@ export type Database = {
           user_id: string;
         }[];
       };
+      clear_expired_suspensions: { Args: Record<PropertyKey, never>; Returns: number };
       confirm_match_result: {
         Args: { confirmer?: string; target_match: string };
         Returns: undefined;
@@ -997,6 +1216,8 @@ export type Database = {
       elo_k_factor: { Args: { target: string }; Returns: number };
       expire_match_requests: { Args: Record<PropertyKey, never>; Returns: number };
       finalize_no_show: { Args: { confirmer?: string; target_match: string }; Returns: undefined };
+      generate_invite_code: { Args: Record<PropertyKey, never>; Returns: string };
+      is_active_user: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_blocked_with: { Args: { other: string }; Returns: boolean };
       is_conversation_member: { Args: { conversation: string }; Returns: boolean };
@@ -1075,6 +1296,20 @@ export type Database = {
           unread_count: number;
         }[];
       };
+      my_invite: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          code: string;
+          invited_count: number;
+        }[];
+      };
+      my_suspension: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          reason: string;
+          suspended_until: string;
+        }[];
+      };
       notify: {
         Args: {
           notification_kind: Database['public']['Enums']['notification_kind'];
@@ -1110,11 +1345,16 @@ export type Database = {
         Returns: undefined;
       };
       record_coach_view: { Args: { coach: string }; Returns: undefined };
+      redeem_invite_code: { Args: { code: string }; Returns: undefined };
       register_push_token: { Args: { platform: string; token: string }; Returns: undefined };
       report_no_show: { Args: { match_id: string }; Returns: undefined };
       report_target_exists: {
         Args: { kind: Database['public']['Enums']['report_target']; target: string };
         Returns: boolean;
+      };
+      report_target_summary: {
+        Args: { kind: Database['public']['Enums']['report_target']; target: string };
+        Returns: Json;
       };
       request_coach_verification: { Args: Record<PropertyKey, never>; Returns: undefined };
       request_push_dispatch: { Args: Record<PropertyKey, never>; Returns: undefined };
@@ -1126,6 +1366,7 @@ export type Database = {
         Args: { action: string; match_id: string; reason?: string };
         Returns: undefined;
       };
+      revert_match_elo: { Args: { target_match: string }; Returns: undefined };
       review_coach_verification: {
         Args: { approve: boolean; coach: string; note?: string };
         Returns: undefined;
