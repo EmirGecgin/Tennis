@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 
+import { InviteError, redeemInviteCode } from '@/api/invite';
 import * as api from '@/api/profile';
 import { useCreateProfile, useUpdateProfile } from '@/hooks/use-profile';
 import type { ProfileInput } from '@/lib/validation/profile';
@@ -13,6 +14,11 @@ jest.mock('@/api/profile', () => ({
   removeAvatar: jest.fn(async () => {}),
   updateProfile: jest.fn(),
   uploadAvatar: jest.fn(async () => 'kullanici/yeni.jpg'),
+}));
+
+jest.mock('@/api/invite', () => ({
+  ...jest.requireActual('@/api/invite'),
+  redeemInviteCode: jest.fn(async () => {}),
 }));
 
 const mocked = jest.mocked(api);
@@ -57,6 +63,43 @@ describe('profil oluşturma hatası', () => {
     mocked.getProfile.mockRejectedValue(new Error('ağ'));
     expect(await save(useCreateProfile)).toBeUndefined();
     expect(mocked.removeAvatar).not.toHaveBeenCalled();
+  });
+});
+
+describe('davet kodu', () => {
+  async function create(inviteCode: string) {
+    const { result } = await renderHook(() => useCreateProfile('kullanici'), { wrapper });
+    let outcome: unknown;
+    await act(async () => {
+      outcome = await result.current
+        .mutateAsync({ values, photo: null, inviteCode })
+        .catch((error: unknown) => error);
+    });
+    return outcome;
+  }
+
+  it('profil oluştuktan sonra kod işlenir', async () => {
+    mocked.createProfile.mockResolvedValue(row(null));
+    expect(await create('K7PX2M')).toEqual(row(null));
+    expect(redeemInviteCode).toHaveBeenCalledWith('K7PX2M');
+  });
+
+  it('kod bulunamazsa hata döner; ikinci denemede profil sunucudan okunur', async () => {
+    mocked.createProfile.mockResolvedValueOnce(row(null));
+    jest.mocked(redeemInviteCode).mockRejectedValueOnce(new InviteError('notFound'));
+    const error = await create('ZZZZZZ');
+    expect(error).toBeInstanceOf(InviteError);
+
+    mocked.createProfile.mockRejectedValueOnce(new Error('duplicate'));
+    mocked.getProfile.mockResolvedValue(row(null));
+    expect(await create('')).toEqual(row(null));
+    expect(redeemInviteCode).toHaveBeenCalledTimes(1);
+  });
+
+  it('kod önceki denemede işlendiyse başarı sayılır', async () => {
+    mocked.createProfile.mockResolvedValue(row(null));
+    jest.mocked(redeemInviteCode).mockRejectedValueOnce(new InviteError('alreadyUsed'));
+    expect(await create('K7PX2M')).toEqual(row(null));
   });
 });
 

@@ -5,17 +5,19 @@ import { useTranslation } from 'react-i18next';
 import { BackHandler } from 'react-native';
 import Animated, { FadeInLeft, FadeInRight } from 'react-native-reanimated';
 
+import { InviteError } from '@/api/invite';
 import { StepContent } from '@/components/onboarding/step-content';
 import { firstInvalidStep, STEPS } from '@/components/onboarding/steps';
 import { Screen } from '@/components/system/screen';
 import { ScreenHeader } from '@/components/system/screen-header';
-import { Button, StepProgress, Text } from '@/components/ui';
+import { Button, Input, StepProgress, Text } from '@/components/ui';
 import { useSignOut } from '@/hooks/use-auth';
 import { useCreateProfile } from '@/hooks/use-profile';
 import { useUser } from '@/hooks/use-session';
 import { countSlots } from '@/lib/availability';
 import { haptics } from '@/lib/haptics';
 import type { PickedImage } from '@/lib/image';
+import { isValidInviteCode, normalizeInviteCode } from '@/lib/invite';
 import { DEFAULT_CITY } from '@/lib/locations';
 import { profileFormSchema, type ProfileFormValues } from '@/lib/validation/profile';
 
@@ -39,6 +41,8 @@ export default function OnboardingScreen() {
   const [index, setIndex] = React.useState(0);
   const [direction, setDirection] = React.useState(1);
   const [photo, setPhoto] = React.useState<PickedImage | null>(null);
+  const [inviteCode, setInviteCode] = React.useState('');
+  const [inviteInvalid, setInviteInvalid] = React.useState(false);
   const { control, trigger, handleSubmit, subscribe, getFieldState } = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
     defaultValues: emptyProfile,
@@ -85,8 +89,16 @@ export default function OnboardingScreen() {
 
   const submit = handleSubmit(
     (values) => {
+      if (!isValidInviteCode(inviteCode)) {
+        setInviteInvalid(true);
+        return;
+      }
       createProfile.mutate(
-        { values: profileFormSchema.parse(values), photo },
+        {
+          values: profileFormSchema.parse(values),
+          photo,
+          inviteCode: normalizeInviteCode(inviteCode) || undefined,
+        },
         { onSuccess: () => haptics.success() },
       );
     },
@@ -99,6 +111,13 @@ export default function OnboardingScreen() {
     if (isLast) await submit();
     else goTo(index + 1);
   };
+
+  const inviteError = createProfile.error instanceof InviteError ? createProfile.error : null;
+  const inviteMessage = inviteInvalid
+    ? t('onboarding.invite.errors.format')
+    : inviteError
+      ? t(`onboarding.invite.errors.${inviteError.reason}`)
+      : undefined;
 
   let primaryLabel = t('onboarding.next');
   if (isLast) primaryLabel = t('onboarding.finish');
@@ -133,7 +152,7 @@ export default function OnboardingScreen() {
       }
       footer={
         <>
-          {createProfile.error ? (
+          {createProfile.error && !inviteError ? (
             <Text variant="caption" accessibilityLiveRegion="polite" className="text-danger">
               {t('onboarding.saveError')}
             </Text>
@@ -161,6 +180,25 @@ export default function OnboardingScreen() {
           onPhotoChange={setPhoto}
           onSubmitStep={next}
         />
+        {/* Davet kodu isteğe bağlı (karar 7); profil oluşunca işlenir. */}
+        {step.key === 'role' ? (
+          <Input
+            label={t('onboarding.invite.label')}
+            placeholder={t('onboarding.invite.placeholder')}
+            hint={t('onboarding.invite.hint')}
+            value={inviteCode}
+            onChangeText={(value) => {
+              setInviteCode(value);
+              setInviteInvalid(false);
+              if (inviteError) createProfile.reset();
+            }}
+            error={inviteMessage}
+            autoCapitalize="characters"
+            autoCorrect={false}
+            maxLength={8}
+            editable={!saving}
+          />
+        ) : null}
       </Animated.View>
     </Screen>
   );

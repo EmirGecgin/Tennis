@@ -7,6 +7,7 @@ import { CoachPanelCard } from '@/components/coaches/coach-panel-card';
 import { Screen } from '@/components/system/screen';
 import { ScreenHeader } from '@/components/system/screen-header';
 import { MatchRecord } from '@/components/matches/match-record';
+import { InviteCard } from '@/components/profile/invite-card';
 import { ProfileSummary } from '@/components/profile/profile-summary';
 import { Button, Icon, PressableScale } from '@/components/ui';
 import { useProfile } from '@/hooks/use-profile';
@@ -48,6 +49,7 @@ export default function ProfileScreen() {
         />
       </View>
       {profile.role === 'coach' ? <CoachPanelCard userId={profile.id} /> : null}
+      <InviteCard userId={profile.id} />
     </Screen>
   );
 }

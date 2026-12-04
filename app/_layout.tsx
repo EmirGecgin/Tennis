@@ -8,6 +8,7 @@ import * as React from 'react';
 
 import { AppProviders } from '@/components/system/app-providers';
 import { ProfileLoadError } from '@/components/system/profile-load-error';
+import { useUpdateRequired } from '@/hooks/use-app-config';
 import { useSignOut } from '@/hooks/use-auth';
 import { useProfile } from '@/hooks/use-profile';
 import { useNotificationsRealtime } from '@/hooks/use-notifications';
@@ -31,12 +32,15 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   const user = session.status === 'ready' ? session.user : null;
   const profile = useProfile(user?.id);
   const signOut = useSignOut();
-  const state = entryState({
+  const updateRequired = useUpdateRequired();
+  const entry = entryState({
     sessionReady: session.status === 'ready',
     signedIn: Boolean(user),
     profile: profile.data,
     profileFailed: profile.isError,
   });
+  // Eski sürüm her şeyin önüne geçer; giriş yapmamış kişi de güncellemeye yönlenir.
+  const state = updateRequired ? 'update' : entry;
 
   useSuspensionExpiry(profile.data?.suspended_until, profile.refetch);
   useTouchLastActive(state === 'member');
@@ -44,17 +48,21 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
   useNotificationsRealtime(state === 'member' && user ? user.id : null);
 
   // Açılış ekranı yalnızca ilk karar verilene kadar kalır.
-  const ready = fontsReady && state !== 'loading';
+  const ready = fontsReady && (updateRequired || state !== 'loading');
   React.useEffect(() => {
     if (ready) SplashScreen.hide();
   }, [ready]);
 
   // Profil beklenirken giriş ekranları açık kalır; kod ekranı yükleniyor gösterir.
-  const showAuth = state !== 'onboarding' && state !== 'member' && state !== 'suspended';
+  const showAuth =
+    state !== 'onboarding' && state !== 'member' && state !== 'suspended' && state !== 'update';
 
   return (
     <>
       <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Protected guard={state === 'update'}>
+          <Stack.Screen name="(update)" options={{ gestureEnabled: false }} />
+        </Stack.Protected>
         <Stack.Protected guard={showAuth}>
           <Stack.Screen name="(auth)" />
         </Stack.Protected>
@@ -112,7 +120,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           <Stack.Screen name="dev/catalog" />
         </Stack.Protected>
       </Stack>
-      {state === 'error' ? (
+      {entry === 'error' && !updateRequired ? (
         <ProfileLoadError onRetry={() => profile.refetch()} onSignOut={() => signOut.mutate()} />
       ) : null}
     </>

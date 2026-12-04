@@ -193,6 +193,19 @@
     },
     "role": {
       "title": "Kortta rolün ne?"
+    },
+    "invite": {
+      "label": "Davet kodu (isteğe bağlı)",
+      "placeholder": "Örn. K7PX2M",
+      "hint": "Seni bir arkadaşın davet ettiyse kodunu yaz.",
+      "errors": {
+        "format": "Davet kodu 6 karakter olmalı.",
+        "notFound": "Bu davet kodu bulunamadı. Düzelt ya da boş bırak.",
+        "self": "Kendi davet kodunu kullanamazsın.",
+        "tooLate": "Davet kodu yalnızca katılırken girilir.",
+        "alreadyUsed": "Bir davet kodu zaten kullanıldı.",
+        "unknown": "Davet kodu işlenemedi. Tekrar dene ya da boş bırak."
+      }
     }
   },
   "profileForm": {
@@ -1402,5 +1415,25 @@
       "description": "Mesajın bize ulaştı.",
       "action": "Tamam"
     }
+  },
+  "invite": {
+    "title": "Arkadaşını davet et",
+    "description": "Kodunu paylaş, arkadaşın katılırken girsin.",
+    "codeLabel": "Davet kodun",
+    "codeA11y": "Davet kodun: {{code}}",
+    "share": "Paylaş",
+    "count_one": "Kodunla {{count}} kişi katıldı",
+    "count_other": "Kodunla {{count}} kişi katıldı",
+    "none": "Henüz kodunla katılan yok.",
+    "message": "Kortta'da tenis oynayalım! Katılırken davet kodumu gir: {{code}}",
+    "messageWithLink": "Kortta'da tenis oynayalım! Katılırken davet kodumu gir: {{code}}\n{{url}}"
+  },
+  "update": {
+    "title": "Güncelleme gerekli",
+    "body": "Bu sürüm artık desteklenmiyor. Devam etmek için uygulamayı güncelle.",
+    "bodyNoLink": "Bu sürüm artık desteklenmiyor. Devam etmek için uygulamayı mağazadan güncelle.",
+    "action": "Uygulamayı güncelle",
+    "openError": "Mağaza açılamadı. Uygulamayı mağazadan kendin güncelleyebilirsin.",
+    "version": "Yüklü sürüm: {{version}}"
   }
 }
