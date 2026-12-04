@@ -1,4 +1,4 @@
-# Kortta (tenis uygulaması)
+# Tenisle (tenis uygulaması)
 
 Hocanı ve rakibini bulduğun yer. Tek doğru kaynak: [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -131,4 +131,4 @@ göründüğü için ligatür kapalıdır.
 | `supabase/`          | Migration, Edge Function, testler, seed                  |
 | `design/references/` | Referans ekran görüntüleri                               |
 
-Uygulama adı (Kortta) yalnızca `src/config/app-identity.json` içinde tanımlıdır; kodda başka yere elle yazılmaz.
+Uygulama adı (Tenisle) yalnızca `src/config/app-identity.json` içinde tanımlıdır; kodda başka yere elle yazılmaz.

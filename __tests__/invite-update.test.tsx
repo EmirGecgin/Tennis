@@ -59,14 +59,14 @@ describe('Davet kartı', () => {
       .spyOn(Share, 'share')
       .mockResolvedValue({ action: 'sharedAction', activityType: undefined });
     jest.mocked(useMyInvite).mockReturnValue(query({ code: 'K7PX2M', invitedCount: 2 }));
-    jest.mocked(useAppConfig).mockReturnValue(config('https://apps.apple.com/app/kortta'));
+    jest.mocked(useAppConfig).mockReturnValue(config('https://apps.apple.com/app/tenisle'));
     await render(<InviteCard userId="me" />, { wrapper });
     expect(screen.getByText('K7PX2M')).toBeTruthy();
     expect(screen.getByText('Kodunla 2 kişi katıldı')).toBeTruthy();
     await fireEvent.press(screen.getByText(tr.invite.share));
     expect(share).toHaveBeenCalledWith({
       message:
-        "Kortta'da tenis oynayalım! Katılırken davet kodumu gir: K7PX2M\nhttps://apps.apple.com/app/kortta",
+        "Tenisle'de tenis oynayalım! Katılırken davet kodumu gir: K7PX2M\nhttps://apps.apple.com/app/tenisle",
     });
   });
 
@@ -80,7 +80,7 @@ describe('Davet kartı', () => {
     expect(screen.getByText(tr.invite.none)).toBeTruthy();
     await fireEvent.press(screen.getByText(tr.invite.share));
     expect(share).toHaveBeenCalledWith({
-      message: "Kortta'da tenis oynayalım! Katılırken davet kodumu gir: K7PX2M",
+      message: "Tenisle'de tenis oynayalım! Katılırken davet kodumu gir: K7PX2M",
     });
   });
 
@@ -95,12 +95,12 @@ describe('Davet kartı', () => {
 describe('Güncelleme gerekli', () => {
   it('mağaza düğmesi bağlantıyı açar', async () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue();
-    jest.mocked(useAppConfig).mockReturnValue(config('https://apps.apple.com/app/kortta'));
+    jest.mocked(useAppConfig).mockReturnValue(config('https://apps.apple.com/app/tenisle'));
     await render(<UpdateRequiredScreen />, { wrapper });
     expect(screen.getByText(tr.update.title)).toBeTruthy();
     expect(screen.getByText('Yüklü sürüm: 0.1.0')).toBeTruthy();
     await fireEvent.press(screen.getByText(tr.update.action));
-    expect(open).toHaveBeenCalledWith('https://apps.apple.com/app/kortta');
+    expect(open).toHaveBeenCalledWith('https://apps.apple.com/app/tenisle');
   });
 
   it('mağaza adresi yoksa düğme yok, mağazaya yönlendirir', async () => {

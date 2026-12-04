@@ -3,6 +3,7 @@ import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
+import { APP_NAME } from '@/lib/constants';
 import { palette } from '@/theme';
 
 export type PushPermission = 'granted' | 'denied' | 'undetermined';
@@ -42,7 +43,7 @@ export function configureNotifications() {
   });
   if (Platform.OS === 'android') {
     void Notifications.setNotificationChannelAsync('default', {
-      name: 'Kortta',
+      name: APP_NAME,
       // Paket bu enum'u ara dosyadan yeniden dışa aktarıyor; eslint çözemiyor.
       // eslint-disable-next-line import/namespace
       importance: Notifications.AndroidImportance.HIGH,

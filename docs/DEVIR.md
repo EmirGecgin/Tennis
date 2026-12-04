@@ -58,7 +58,7 @@
 - `app/notification-settings.tsx` (Ayarlar > Bildirimler): izin kartı (kapalıysa sistem ayarlarına, sorulmadıysa izin iste) ve 4 kategori anahtarı (`ui/SwitchRow`, `set_notification_prefs` RPC; iyimser, hata olursa geri alınır).
 - `src/api/notifications.ts` (liste, sayı, okundu, tercihler; `markNotificationRead` push.ts'ten buraya taşındı), `src/hooks/use-notifications.ts`, `src/lib/notification-text.ts` (tür → başlık/gövde, liste zamanı), `components/notifications/notification-row.tsx`.
 - Simülatörde zil rozeti, liste, satıra dokununca sohbet açılması ve okundu, tercih kaydı (`profile_private.notify_matches`) denendi.
-- **Dikkat:** bu denemede simülatörün bildirim izni "izin verildi" oldu (büyük olasılıkla bir sistem izin penceresine dokunuşla). Sıfırlamak için uygulamayı simülatörden silip yeniden kur ya da Ayarlar > Bildirimler > Kortta'dan kapat.
+- **Dikkat:** bu denemede simülatörün bildirim izni "izin verildi" oldu (büyük olasılıkla bir sistem izin penceresine dokunuşla). Sıfırlamak için uygulamayı simülatörden silip yeniden kur ya da Ayarlar > Bildirimler > Tenisle'den kapat.
 
 **Faz 6A adım 4 (moderasyon veritabanı):** `supabase/migrations/20261207090000_moderation.sql`, testi `moderation.test.sql`.
 - **Askıya alma:** `profiles.suspended_until`, `profile_private.suspension_reason`. `is_active_user()`. Askıdaki kişi yazamaz: tek tetikleyici `enforce_active_user` (teklif, sohbet, mesaj, maç, yorum, hoca ilanı, kort önerisi, şikâyet). JWT `security definer` fonksiyonların içinde de aynı olduğu için RPC yolunu da yakalar. Profil düzenleme RLS'de kapalı. Geri bildirim ve son aktiflik serbest. Hata `42501` + ipucu `suspended`.

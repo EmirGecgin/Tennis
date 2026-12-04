@@ -2,6 +2,7 @@ import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import tr from '@/i18n/tr.json';
+import { APP_NAME } from '@/lib/constants';
 
 export const defaultNS = 'translation';
 export const resources = { tr: { translation: tr } } as const;
@@ -16,7 +17,8 @@ i18n.use(initReactI18next).init({
   fallbackLng: 'tr',
   defaultNS,
   initAsync: false,
-  interpolation: { escapeValue: false },
+  // `{{appName}}` her metinde kendiliğinden dolar (ek: "{{appName}}'de"; ad değişirse ekleri kontrol et).
+  interpolation: { escapeValue: false, defaultVariables: { appName: APP_NAME } },
 });
 
 export default i18n;

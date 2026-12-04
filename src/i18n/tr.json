@@ -1213,7 +1213,7 @@
       "permission": {
         "off": {
           "title": "Telefonun bildirimlere kapalı",
-          "description": "Bu ayarlar ancak telefonun Kortta'ya izin verince işe yarar.",
+          "description": "Bu ayarlar ancak telefonun {{appName}}'ye izin verince işe yarar.",
           "action": "Telefon ayarlarını aç"
         },
         "ask": {
@@ -1432,8 +1432,8 @@
     "count_one": "Kodunla {{count}} kişi katıldı",
     "count_other": "Kodunla {{count}} kişi katıldı",
     "none": "Henüz kodunla katılan yok.",
-    "message": "Kortta'da tenis oynayalım! Katılırken davet kodumu gir: {{code}}",
-    "messageWithLink": "Kortta'da tenis oynayalım! Katılırken davet kodumu gir: {{code}}\n{{url}}"
+    "message": "{{appName}}'de tenis oynayalım! Katılırken davet kodumu gir: {{code}}",
+    "messageWithLink": "{{appName}}'de tenis oynayalım! Katılırken davet kodumu gir: {{code}}\n{{url}}"
   },
   "update": {
     "title": "Güncelleme gerekli",
