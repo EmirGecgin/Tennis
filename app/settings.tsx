@@ -8,11 +8,13 @@ import { Screen } from '@/components/system/screen';
 import { ScreenHeader } from '@/components/system/screen-header';
 import { Button, ListItem, Sheet, Text, type SheetRef } from '@/components/ui';
 import { useDeleteAccount, useSignOut } from '@/hooks/use-auth';
+import { useProfile } from '@/hooks/use-profile';
 import { useUser } from '@/hooks/use-session';
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
   const user = useUser();
+  const profile = useProfile(user?.id);
   const signOut = useSignOut();
   const deleteAccount = useDeleteAccount();
   const deleteSheet = React.useRef<SheetRef>(null);
@@ -44,6 +46,17 @@ export default function SettingsScreen() {
           divider={false}
         />
       </View>
+
+      {profile.data?.role === 'admin' ? (
+        <View>
+          <Text variant="label">{t('settings.admin')}</Text>
+          <ListItem
+            title={t('settings.adminPanel')}
+            onPress={() => router.push('/admin')}
+            divider={false}
+          />
+        </View>
+      ) : null}
 
       <View>
         <Text variant="label">{t('settings.legal')}</Text>

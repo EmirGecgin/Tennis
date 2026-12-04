@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 const IMAGE_SIZE = 220;
 
-function MessageImage({ path }: { path: string }) {
+export function MessageImage({ path }: { path: string }) {
   const { t } = useTranslation();
   const url = useMessageImageUrl(path);
   if (!url.data) {

@@ -18,10 +18,10 @@
 
 | | |
 |---|---|
-| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) ve 2 (push gönderimi) bitti. Yeni iOS simülatör build'i `bd74a477` kuruldu ve denendi (2026-12-04): uygulama açılıyor, teklif sonrası izin kartı çıkıyor, "Şimdi değil" kapatıyor, bildirim satırı yazılıyor. Bildirime dokununca yönlendirme simülatörde denenmedi (sistem izin penceresini Emir onaylamalı; mantık birim testli). Adım 3 (bildirim merkezi ve tercihler) ve 4 (moderasyon veritabanı) bitti (2026-12-04). Sıradaki adım 5: admin ekranları |
+| Aktif faz | **Faz 6A — devam ediyor.** Plan onaylı (2026-12-03): [plans/faz-6.md](plans/faz-6.md). Adım 1 (bildirim veritabanı) ve 2 (push gönderimi) bitti. Yeni iOS simülatör build'i `bd74a477` kuruldu ve denendi (2026-12-04): uygulama açılıyor, teklif sonrası izin kartı çıkıyor, "Şimdi değil" kapatıyor, bildirim satırı yazılıyor. Bildirime dokununca yönlendirme simülatörde denenmedi (sistem izin penceresini Emir onaylamalı; mantık birim testli). Adım 3 (bildirim merkezi ve tercihler), 4 (moderasyon veritabanı) ve 5 (admin ekranları) bitti (2026-12-04). Sıradaki adım 6 |
 | Git | Faz 5 `main`'de (`main` = `origin/main`). Faz 6 branch'i `phase-6-mvp` açıldı, yalnızca plan commit'i var (pushlanmadı) |
 | Repo | <https://github.com/EmirGecgin/Tennis> (private), kök klasör **`/Users/emirgecgin/Developer/Tennis/Tennis`** (2026-12-03'te Masaüstü'nden taşındı; Tuzak 31). Oturumu `~/Developer/Tennis` klasöründe aç |
-| Testler | `npm run check` → 284 test, tip, lint, format geçiyor; `npm run test:db` 384 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39, moderation 76); `npm run test:e2e` beş akış (hesap, eşleşme, maç sonucu, hoca, bildirim), 37 adım; `expo-doctor` 20/20 |
+| Testler | `npm run check` → 298 test, tip, lint, format geçiyor; `npm run test:db` 384 (profiles 41, districts 8, courts 38, matchmaking 63, matches 66, coaches 53, notifications 39, moderation 76); `npm run test:e2e` beş akış (hesap, eşleşme, maç sonucu, hoca, bildirim), 37 adım; `expo-doctor` 20/20 |
 | Bulut | Faz 5 dahil tüm migration'lar bulutta (2026-12-03, `coach_profiles` + `coach_social`, seed yok; `migration list --linked` yerel ile aynı). Güncellenen `delete-account` deploy edildi. Not: CLI ajan modunda bulut işleminde `--yes` ister, o da ancak Emir'in onayıyla verilir |
 
 **Faz 6A adım 1 (bildirim veritabanı):** `supabase/migrations/20261206090000_notifications.sql`:
@@ -77,6 +77,15 @@
 - **Davet kodu:** profil oluşunca `profile_private` satırı ve 6 karakterlik kod kendiliğinden açılır (var olanlara da üretildi; 0/O/1/I/L yok). `redeem_invite_code` profil açıldıktan sonra 7 gün içinde ve bir kez kullanılabilir. `my_invite()` kod ve getirilen kişi sayısını döner.
 - **Açık:** silinen mesajın fotoğraf dosyası storage'da kalıyor (SQL'den silinemiyor, `protect_objects_delete`); 6B'de `delete-account` ile birlikte bir temizlik görevi düşünülecek.
 - **Yerel veri:** testler için `db reset` yapıldı; simülatördeki yerel Zeynep oturumu düşmüş olabilir (yeniden giriş: Tuzak 36).
+
+**Faz 6A adım 5 (admin ekranları):**
+- Giriş: Ayarlar > "Yönetim" bölümü yalnızca `role = 'admin'` olana görünür. `app/admin/*` rotaları `_layout.tsx`'te ayrı bir `Stack.Protected` içinde (üye + admin); sunucu tarafı yine `assert_admin()`.
+- `app/admin/index.tsx`: bölümler ve bekleyen sayı rozetleri (`admin_counts`).
+- Şikâyetler: liste (açık / işlem yapıldı / reddedildi), ayrıntıda içerik ya da kopyası, kaldır / reddet (not isteğe bağlı), hoca ilanını geri aç, "Kullanıcıyı yönet".
+- Hoca doğrulama (onay; ret notu zorunlu, hocaya gösterilir), kort önerileri (onay / ret, haritada aç), itirazlı maçlar (puan kartı; sonuç geçerli / maçı iptal et), kullanıcılar (arama, 2 harften itibaren; askıya al 1 / 7 / 30 gün ya da kalıcı + kişiye gösterilen neden; askıyı kaldır; admin askıya alınamaz), geri bildirimler.
+- Kod: `src/api/admin.ts` (RPC sarmalayıcıları; üretilen tipler boş olabilen kolonları dolu saydığı için `WithNull`), `src/hooks/use-admin.ts` (`['admin', …]` anahtarları, her işlemden sonra `['admin']` tazelenir), `src/lib/admin.ts` (askı süresi, "kalıcı" = 100 yıl, tarih biçimi), `components/admin/confirm-sheet.tsx` + `admin-query.tsx`. Test: `__tests__/admin.test.tsx` (14).
+- Simülatörde yerel Zeynep geçici olarak admin yapılıp örnek şikâyet, kort önerisi ve itirazlı maçla denendi: mesaj kaldırma (kopya "işlem yapıldı"da kalıyor), askıya alma ve kaldırma, maçı iptal, kort ayrıntısı. Sonra `db reset` ile yerel veri seed'e döndü (Zeynep yine oyuncu; simülatör oturumu düşmüş olabilir, yeniden giriş: Tuzak 36).
+- **Not:** ekranlar şimdilik yalnızca yereldeki migration'la çalışır; bulut uygulaması adım 9'da.
 
 **Faz 5'te yapılanlar (adım 1–2):**
 - `supabase/migrations/20261205090000_coach_profiles.sql`: `coach_profiles` (yalnızca `role = 'coach'` açar; kolon yetkisiyle doğrulama/puan/öne çıkarma/abonelik alanları istemciye kapalı; ilçeler hocanın şehrinden, tetikleyici sıralar ve tekrarı atar), `coach-gallery` bucket'ı (herkese açık; doğrulama belgesi bucket'ı yok), `request_coach_verification()`, `review_coach_verification(coach, approve, note)` (admin ya da oturumsuz SQL konsolu; admin ekranı Faz 6'da), `coach_profile_views` + `record_coach_view()`.

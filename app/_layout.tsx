@@ -81,6 +81,21 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           <Stack.Screen name="coach/review" />
           <Stack.Screen name="coach/verify" />
         </Stack.Protected>
+        {/* Yönetim yalnızca admin'e açık; asıl koruma sunucuda (`assert_admin`). */}
+        <Stack.Protected guard={state === 'member' && profile.data?.role === 'admin'}>
+          <Stack.Screen name="admin/index" />
+          <Stack.Screen name="admin/reports" />
+          <Stack.Screen name="admin/report/[id]" />
+          <Stack.Screen name="admin/coaches" />
+          <Stack.Screen name="admin/coach/[id]" />
+          <Stack.Screen name="admin/courts" />
+          <Stack.Screen name="admin/court/[id]" />
+          <Stack.Screen name="admin/disputes" />
+          <Stack.Screen name="admin/dispute/[id]" />
+          <Stack.Screen name="admin/users" />
+          <Stack.Screen name="admin/user/[id]" />
+          <Stack.Screen name="admin/feedback" />
+        </Stack.Protected>
         <Stack.Screen name="auth/callback" />
         <Stack.Screen name="legal/privacy" />
         <Stack.Screen name="legal/terms" />

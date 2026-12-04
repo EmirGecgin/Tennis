@@ -323,7 +323,9 @@
     "developer": "Geliştirici",
     "blocked": "Engellenenler",
     "privacy": "Gizlilik ve güvenlik",
-    "notifications": "Bildirimler"
+    "notifications": "Bildirimler",
+    "admin": "Yönetim",
+    "adminPanel": "Yönetim paneli"
   },
   "legal": {
     "privacy": "Gizlilik politikası",
@@ -1198,6 +1200,179 @@
           "description": "İzin verirsen aşağıda seçtiklerin telefonuna gelir.",
           "action": "Bildirimleri aç"
         }
+      }
+    }
+  },
+  "admin": {
+    "title": "Yönetim",
+    "sections": {
+      "reports": "Şikâyetler",
+      "coaches": "Hoca doğrulama",
+      "courts": "Kort önerileri",
+      "disputes": "İtirazlı maçlar",
+      "users": "Kullanıcılar",
+      "feedback": "Geri bildirimler"
+    },
+    "feedbackRecent": "Son 7 günde {{count}}",
+    "pendingA11y": "{{count}} bekleyen",
+    "error": {
+      "title": "Yüklenemedi",
+      "description": "Bağlantını kontrol edip tekrar dene."
+    },
+    "actionError": "İşlem yapılamadı. Kayıt başka bir yönetici tarafından kapatılmış olabilir; liste yenilendi.",
+    "gone": {
+      "title": "Bu kayıt artık listede yok",
+      "description": "Başka bir yönetici kapatmış olabilir."
+    },
+    "unknownUser": "Silinmiş kullanıcı",
+    "reports": {
+      "status": {
+        "open": "Açık",
+        "actioned": "İşlem yapıldı",
+        "dismissed": "Reddedildi"
+      },
+      "target": {
+        "user": "Kullanıcı",
+        "coach": "Hoca ilanı",
+        "message": "Mesaj",
+        "review": "Yorum",
+        "listing": "İlan",
+        "article": "Yazı",
+        "question": "Soru"
+      },
+      "empty": {
+        "title": "Açık şikâyet yok",
+        "description": "Yeni şikâyet gelince burada görünür."
+      },
+      "emptyClosed": {
+        "title": "Kayıt yok",
+        "description": "Kapatılan şikâyetler burada görünür."
+      },
+      "sameTarget_one": "{{count}} açık şikâyet",
+      "sameTarget_other": "{{count}} açık şikâyet",
+      "reportedBy": "Şikâyet eden: {{name}}",
+      "owner": "İçerik sahibi",
+      "content": "İçerik",
+      "noText": "Metin yok",
+      "removed": "Kaldırıldı; bu, kanıt için saklanan kopya.",
+      "rating": "{{count}} yıldız",
+      "reason": "Neden",
+      "details": "Açıklama",
+      "note": "Yönetici notu",
+      "noteLabel": "Not (isteğe bağlı, yalnızca yöneticiler görür)",
+      "remove": {
+        "message": "Mesajı kaldır",
+        "review": "Yorumu kaldır",
+        "coach": "İlanı listeden kaldır",
+        "user": "İşlem yapıldı olarak kapat"
+      },
+      "removeBody": {
+        "message": "Mesaj sohbetten silinir; kopyası şikâyette kalır.",
+        "review": "Yorum silinir, hocanın puanı yeniden hesaplanır.",
+        "coach": "İlan listede görünmez, hoca geri açamaz.",
+        "user": "Kullanıcıya dokunulmaz; gerekiyorsa ayrıca askıya al."
+      },
+      "dismiss": "Şikâyeti reddet",
+      "dismissBody": "İçerik kalır. Bu hedefin bütün açık şikâyetleri kapanır.",
+      "manageUser": "Kullanıcıyı yönet",
+      "restoreCoach": "İlanı yeniden aç"
+    },
+    "coaches": {
+      "empty": {
+        "title": "Bekleyen doğrulama yok",
+        "description": "Hocalar doğrulama isteyince burada görünür."
+      },
+      "requested": "Talep: {{when}}",
+      "price": "Ücret",
+      "districts": "İlçeler",
+      "certifications": "Sertifikalar",
+      "noCertifications": "Sertifika yazmamış.",
+      "viewProfile": "İlanı gör",
+      "approve": "Doğrula",
+      "approveBody": "Hocanın ilanında doğrulanmış rozeti görünür ve hocaya bildirim gider.",
+      "reject": "Onaylama",
+      "rejectBody": "Not hocaya gösterilir; bilgilerini düzeltip yeniden isteyebilir.",
+      "noteLabel": "Hocaya not",
+      "noteRequired": "Nedenini kısaca yaz."
+    },
+    "courts": {
+      "empty": {
+        "title": "Bekleyen kort önerisi yok",
+        "description": "Oyuncular kort önerince burada görünür."
+      },
+      "submittedBy": "Öneren: {{name}}",
+      "address": "Adres",
+      "surfaces": "Zemin",
+      "indoor": "Kapalı",
+      "outdoor": "Açık",
+      "courtCount_one": "{{count}} kort",
+      "courtCount_other": "{{count}} kort",
+      "phone": "Telefon",
+      "website": "İnternet sitesi",
+      "note": "Öneri notu",
+      "location": "Konum",
+      "openMap": "Haritada aç",
+      "approve": "Onayla",
+      "approveBody": "Kort herkesin listesinde görünür. Fotoğrafı sonra eklersin.",
+      "reject": "Reddet",
+      "rejectBody": "Öneri silinir."
+    },
+    "disputes": {
+      "empty": {
+        "title": "İtirazlı maç yok",
+        "description": "Bir oyuncu sonuca itiraz edince burada görünür."
+      },
+      "reason": "İtiraz nedeni",
+      "submittedBy": "Sonucu giren: {{name}}",
+      "noShow": "{{name}}, {{other}} gelmedi dedi.",
+      "noScore": "Skor girilmemiş.",
+      "unfinished": "Yarım kaldı",
+      "confirm": "Sonuç geçerli",
+      "confirmBody": "Sonuç onaylanmış gibi işlenir; Elo ve güven puanı güncellenir.",
+      "void": "Maçı iptal et",
+      "voidBody": "Maç sonuçsuz kapanır; Elo işlendiyse geri alınır."
+    },
+    "users": {
+      "searchLabel": "Ad ile ara",
+      "searchPlaceholder": "Örn. Zeynep",
+      "hint": "Aramak için en az 2 harf yaz.",
+      "empty": {
+        "title": "Bu adla kullanıcı yok",
+        "description": "Adın bir kısmını yazmayı dene."
+      },
+      "suspended": "Askıda",
+      "suspendedUntil": "{{when}} tarihine kadar askıda",
+      "suspendedPermanent": "Kalıcı olarak askıda",
+      "reason": "Askı nedeni",
+      "openReports_one": "{{count}} açık şikâyet",
+      "openReports_other": "{{count}} açık şikâyet",
+      "joined": "Katıldı: {{when}}",
+      "stats": "Elo {{elo}} · Güven {{trust}}",
+      "suspend": "Askıya al",
+      "suspendBody": "Bekleyen teklifleri kapanır, yaklaşan maçları iptal olur. Giriş yapınca yalnızca askı ekranını görür.",
+      "duration": "Süre",
+      "durations": {
+        "1d": "1 gün",
+        "7d": "7 gün",
+        "30d": "30 gün",
+        "permanent": "Kalıcı"
+      },
+      "reasonLabel": "Neden (kişiye gösterilir)",
+      "reasonRequired": "Nedenini birkaç kelimeyle yaz.",
+      "unsuspend": "Askıyı kaldır",
+      "unsuspendBody": "Kişi hemen her şeyi yeniden kullanabilir.",
+      "adminNote": "Yöneticiler askıya alınamaz.",
+      "viewReports": "Şikâyetlere bak"
+    },
+    "feedback": {
+      "empty": {
+        "title": "Geri bildirim yok",
+        "description": "Kullanıcılar Ayarlar'dan yazınca burada görünür."
+      },
+      "platform": {
+        "ios": "iOS",
+        "android": "Android",
+        "web": "Web"
       }
     }
   }
