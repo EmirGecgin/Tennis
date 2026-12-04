@@ -24,7 +24,7 @@ Her adım ayrı commit(ler) olur.
 6. ✅ **Askıya alınan kullanıcı deneyimi.** Giriş yapınca "Hesabın askıya alındı" ekranı (neden ve bitiş tarihi), başka hiçbir yere geçemez.
 7. ✅ **Geri bildirim, davet, zorunlu güncelleme.** Ayarlar > Geri bildirim gönder; Profil > Arkadaşını davet et (paylaşım); açılışta sürüm kontrolü ve "Güncelleme gerekli" ekranı.
 8. ✅ **Cilalama.** Bütün ekranlarda iskelet / boş / hata durumlarının taranması, çevrimdışı uyarı şeridi (karar 10), açık moddaki kontrast açığı (`textMuted`, `danger`).
-9. 🔄 **Kapanış (6A).** (yerel kısım bitti; bulut bekliyor) `check`, `test:db`, `test:e2e` (bildirim ve moderasyon akışları), simülatörde açık/karanlık, buluta migration + fonksiyonlar, DEVIR ve "Durum".
+9. 🔄 **Kapanış (6A).** (bulut uygulandı; push sırrı ve main birleştirme bekliyor) `check`, `test:db`, `test:e2e` (bildirim ve moderasyon akışları), simülatörde açık/karanlık, buluta migration + fonksiyonlar, DEVIR ve "Durum".
 
 ## Veritabanı
 
