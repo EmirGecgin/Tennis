@@ -1,8 +1,46 @@
-# Tenisle (tenis uygulaması)
+<div align="center">
 
-Hocanı ve rakibini bulduğun yer. Tek doğru kaynak: [docs/ROADMAP.md](docs/ROADMAP.md).
+<img src="docs/screenshots/icon.png" width="96" alt="Tenisle ikonu">
 
-Expo SDK 58, React Native, TypeScript, Expo Router, NativeWind, Supabase.
+# Tenisle
+
+**Hocanı ve rakibini bulduğun yer.**
+
+Seviyene uygun tenis oyuncusu ve hoca bulma, kort keşfi ve maç takibi için mobil uygulama.
+
+Expo · React Native · TypeScript · Supabase
+
+</div>
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="docs/screenshots/kesfet.png" alt="Keşfet ekranı"><br><b>Keşfet</b></td>
+    <td width="33%" align="center"><img src="docs/screenshots/hocalar.png" alt="Hocalar ekranı"><br><b>Hocalar</b></td>
+    <td width="33%" align="center"><img src="docs/screenshots/kortlar.png" alt="Kort haritası"><br><b>Kortlar</b></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img src="docs/screenshots/maclar.png" alt="Maçlar ekranı"><br><b>Maçlar</b></td>
+    <td width="33%" align="center"><img src="docs/screenshots/profil.png" alt="Profil ekranı"><br><b>Profil</b></td>
+    <td></td>
+  </tr>
+</table>
+
+<sub>Ekran görüntülerindeki kişiler, kortlar ve fiyatlar örnek veridir.</sub>
+
+## Özellikler
+
+- **Oyuncu eşleşmesi:** seviye, ilçe ve boş saatlere göre öneri, maç teklifi ve sohbet
+- **Maç takibi:** iki taraflı skor onayı, Elo puanı, güven puanı, paylaşılabilir skor kartı
+- **Hocalar:** ilan, fiyat aralığı, yorum ve puan, doğrulama rozeti, deneme dersi isteği
+- **Kortlar:** harita ve liste, zemine göre filtre, yol tarifi, kort önerisi
+- **Bildirim ve güvenlik:** push bildirimleri, engelleme, şikâyet ve yönetim paneli
+
+## Teknoloji
+
+Expo SDK 58, React Native, TypeScript, Expo Router, NativeWind, TanStack Query ve Supabase
+(Postgres, RLS, Realtime, Storage, Edge Functions).
+
+Proje geliştirme aşamasında; yol haritası [docs/ROADMAP.md](docs/ROADMAP.md) dosyasında.
 
 ## Gerekenler
 
